@@ -429,7 +429,7 @@ Fake country, duplicate new accounts ya borrowed billing identity se promotion e
 
 ## 13. Day 1 se Day 30 calendar
 
-Day 1 aapki actual starting date hai. Roz ka normal workload Section 3 wala hai. Neeche listed 24 posts primary placements hain; optional cross-posts target ka hissa nahi. “Main task” ke din bhi replies aur tracking ka chhota block rakhein. Publishing column mein `—` ka matlab setup/review day hai.
+Day 1 aapki actual starting date hai. Roz ka normal workload Section 3 wala hai. Neeche listed 24 posts primary placements hain; optional cross-posts target ka hissa nahi. “Main task” ke din bhi replies aur tracking ka chhota block rakhein. Publishing column mein `-` ka matlab setup/review day hai.
 
 **IDs:** `EN/RU/PT/FR/ES/NL-1` mobile website, `-2` automation, `-3` AI integration, `-4` SEO. `-5` e-commerce aur `-6` branding copy bank mein next month/optional replacement hain; 24 core posts ke upar 12 extra mandatory posts nahi.
 

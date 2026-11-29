@@ -47,7 +47,7 @@ const processSteps = [
   {
     icon: <Code className="w-10 h-10" />,
     title: "3. Development & Testing",
-    description: "Our expert developers bring the designs to life using clean, efficient code and modern technologies. We conduct rigorous testing throughout this phase—from unit tests to full end-to-end testing—to ensure a flawless final product."
+    description: "Our expert developers bring the designs to life using clean, efficient code and modern technologies. We conduct rigorous testing throughout this phase-from unit tests to full end-to-end testing-to ensure a flawless final product."
   },
   {
     icon: <Rocket className="w-10 h-10" />,

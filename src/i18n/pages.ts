@@ -14,7 +14,7 @@ export async function resolvePage(locale: string, path: string[] = [], routes: P
   let key = pathname, params: Record<string, string> = {};
   if (path[0] === 'services' && path.length === 2) { key = '/services/[slug]'; params = { slug: path[1] }; }
   if (path[0] === 'services' && path.length === 3) { key = '/services/[slug]/[location]'; params = { slug: path[1], location: path[2] }; }
-  if (['blog', 'portfolio'].includes(path[0]) && path.length === 2) { key = `/${path[0]}/[slug]`; params = { slug: path[1] }; }
+  if (['blog', 'portfolio', 'careers'].includes(path[0]) && path.length === 2) { key = `/${path[0]}/[slug]`; params = { slug: path[1] }; }
   if (path[0] === 'blog' && path[1] === 'posts' && path.length === 3) { key = '/blog/posts/[slug]'; params = { slug: path[2] }; }
   const loader = routes[key];
   if (!loader) notFound();

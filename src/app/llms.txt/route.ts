@@ -1,4 +1,5 @@
 import { caseStudies, services, blogPosts } from '@/lib/data';
+import { getCanadaJobs } from '@/lib/canada-jobs';
 import { availablePublishedIndex } from '@/lib/blog/queries';
 import { blogUrl } from '@/lib/blog/config';
 import { absoluteUrl, siteUrl } from '@/lib/site';
@@ -23,6 +24,10 @@ export async function GET() {
     ...databasePosts.map(post => `- [${plain(post.slug)}](${blogUrl(post.locale, post.slug)}) (${plain(post.locale)})`),
   ].join('\n');
 
+  const careerLinks = getCanadaJobs()
+    .map((job) => `- [${plain(job.title)}](${canonical(`/careers/${job.slug}`)}): ${plain(job.summary)}`)
+    .join('\n');
+
   const body = `# AzeemLab
 
 > AzeemLab is a digital agency for thoughtful web design, dependable development, search visibility, branding, e-commerce and practical AI systems.
@@ -41,6 +46,8 @@ Careers: ${canonical('/careers')}
 Portfolio: ${canonical('/portfolio')}
 Insights & blog: ${canonical('/blog')}
 Services overview: ${canonical('/services')}
+Canada regional solutions: ${canonical('/canada')}
+Regina legacy system modernization: ${canonical('/canada/regina/legacy-system-modernization')}
 Service pricing (USD starting rates and included scope, available in all site languages): ${canonical('/pricing/plan_detail/business')}
 
 ## Services
@@ -54,6 +61,10 @@ ${caseStudyLinks}
 ## Insights
 
 ${articleLinks}
+
+## Open Canadian B2B Sales Positions
+
+${careerLinks}
 
 ## Source guidance
 

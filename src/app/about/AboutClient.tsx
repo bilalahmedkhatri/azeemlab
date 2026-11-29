@@ -14,7 +14,7 @@ export default function AboutPage() {
     {
       icon: <Eye className="w-10 h-10" strokeWidth={2} />,
       title: 'Transparency',
-      description: 'Clear and honest communication at every step. No hidden costs, no surprises—just straightforward collaboration.'
+      description: 'Clear and honest communication at every step. No hidden costs, no surprises just straightforward collaboration.'
     },
     {
       icon: <Lightbulb className="w-10 h-10" strokeWidth={2} />,
@@ -66,7 +66,7 @@ export default function AboutPage() {
                     We started with a vision to democratize world-class digital services, making them accessible to businesses of all sizes. Today, we're proud to have helped hundreds of companies transform their online presence and achieve measurable growth.
                   </p>
                   <p>
-                    Our team combines creative excellence with data-driven strategy to deliver solutions that don't just look good—they perform.
+                    Our team combines creative excellence with data-driven strategy to deliver solutions that don't just look good-they perform.
                   </p>
                 </div>
               </div>

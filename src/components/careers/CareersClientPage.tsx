@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../ui/Button';
+import { getCanadaJobs } from '@/lib/canada-jobs';
 import {
     MapPin,
     Clock,
@@ -18,7 +20,8 @@ import {
     ChevronRight,
     CheckCircle2,
     X,
-    Send
+    Send,
+    Languages
 } from 'lucide-react';
 
 interface JobListing {
@@ -34,6 +37,7 @@ interface JobListing {
 }
 
 const jobListings: JobListing[] = [];
+const canadaJobs = getCanadaJobs();
 
 const perks = [
     {
@@ -310,7 +314,51 @@ export default function CareersClientPage() {
                         </p>
                     </motion.div>
 
-                    {jobListings.length > 0 ? (
+                    {canadaJobs.length > 0 ? (
+                        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {canadaJobs.map((job) => (
+                                <Link
+                                    key={job.id}
+                                    href={`/careers/${job.slug}`}
+                                    className="group bg-white rounded-xl p-6 md:p-7 border border-slate-200/70 hover:border-sky-500/60 shadow-[12px_18px_38px_-12px_rgba(15,23,42,0.12),0_4px_12px_rgba(15,23,42,0.05)] hover:shadow-[16px_22px_44px_-12px_rgba(15,23,42,0.18),0_6px_16px_rgba(15,23,42,0.07)] transition-all duration-200 flex flex-col justify-between"
+                                >
+                                    <div>
+                                        <div className="flex items-center justify-between gap-3 mb-3">
+                                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                                                <MapPin className="w-3.5 h-3.5 text-sky-600" />
+                                                {job.city}, {job.provinceCode}
+                                            </span>
+                                            <span
+                                                className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded ${
+                                                    job.frenchRequired
+                                                        ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                                                        : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                                }`}
+                                            >
+                                                <Languages className="w-3 h-3" />
+                                                {job.frenchRequired ? 'FR + EN Bilingual' : 'English'}
+                                            </span>
+                                        </div>
+                                        <h3 className="font-heading text-lg font-bold text-slate-900 group-hover:text-sky-600 transition-colors mb-2 leading-snug">
+                                            {job.title}
+                                        </h3>
+                                        <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-5">
+                                            {job.summary}
+                                        </p>
+                                    </div>
+                                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
+                                        <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                                            {job.commissionRate} Commission · Contractor
+                                        </span>
+                                        <span className="inline-flex items-center gap-1 font-semibold text-sky-600 group-hover:translate-x-0.5 transition-transform">
+                                            View Role
+                                            <ChevronRight className="w-4 h-4" />
+                                        </span>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    ) : jobListings.length > 0 ? (
                         <div className="max-w-5xl mx-auto space-y-6">
                             {jobListings.map((job, index) => (
                                 <motion.div

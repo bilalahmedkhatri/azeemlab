@@ -1,4 +1,4 @@
-# Automation guide expansion — 30 October 2026
+# Automation guide expansion - 30 October 2026
 
 Target: `/blog/ai-automation-for-business-guide`, including all nine existing locales.
 

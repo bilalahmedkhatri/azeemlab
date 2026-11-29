@@ -15,16 +15,17 @@ import {
   ArrowRight,
   FileText,
   Clock,
-  Send,
   Users,
   TrendingUp,
   Star,
   Link2,
+  Mail,
+  Copy,
+  Check,
+  ArrowUpRight,
 } from "lucide-react";
 import { staggerContainer, staggerItem, fadeInUp } from "@/lib/animations";
 import { CTASection } from "@/components/sections/CTASection";
-import { Input, TextArea, Select } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
 const benefits = [
@@ -132,7 +133,7 @@ const processSteps = [
     icon: <PenLine className="w-6 h-6" />,
     title: "Pitch Your Idea",
     description:
-      "Submit your topic idea and a brief outline using the form below. We review all pitches within 3 business days.",
+      "Send your topic idea and a brief outline to editorial@azeemlab.com. We review all pitches within 3 business days.",
   },
   {
     number: "02",
@@ -164,95 +165,27 @@ const processSteps = [
   },
 ];
 
-const topicOptions = [
-  { value: "", label: "Select a topic category" },
-  { value: "web-design", label: "Web Design and Development" },
-  { value: "ai-automation", label: "AI and Automation" },
-  { value: "seo-growth", label: "SEO and Digital Growth" },
-  { value: "ecommerce", label: "E-commerce" },
-  { value: "branding", label: "Branding and Strategy" },
-  { value: "other", label: "Other (describe in outline)" },
+const EDITORIAL_EMAIL = "editorial@azeemlab.com";
+const PITCH_MAILTO =
+  "mailto:editorial@azeemlab.com?subject=Guest%20Post%20Pitch%3A%20%5BYour%20Proposed%20Title%5D";
+
+const emailChecklist = [
+  "Proposed article title & target category",
+  "Brief outline (3–5 bullet points)",
+  "Your website URL & 2–3 sentence author bio",
+  "Original, human-written, unpublished draft confirmation",
 ];
 
-interface FormState {
-  name: string;
-  email: string;
-  website: string;
-  topicTitle: string;
-  topicCategory: string;
-  outline: string;
-  bio: string;
-}
-
-interface FormErrors {
-  name?: string;
-  email?: string;
-  topicTitle?: string;
-  topicCategory?: string;
-  outline?: string;
-}
-
 export default function GuestPostClientPage() {
-  const [form, setForm] = useState<FormState>({
-    name: "",
-    email: "",
-    website: "",
-    topicTitle: "",
-    topicCategory: "",
-    outline: "",
-    bio: "",
-  });
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
+  const [copied, setCopied] = useState(false);
 
-  const validate = (): boolean => {
-    const e: FormErrors = {};
-    if (!form.name.trim() || form.name.trim().length < 2)
-      e.name = "Please enter your full name.";
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      e.email = "Please enter a valid email address.";
-    if (!form.topicTitle.trim() || form.topicTitle.trim().length < 5)
-      e.topicTitle = "Please provide a working title for your article.";
-    if (!form.topicCategory)
-      e.topicCategory = "Please select a topic category.";
-    if (!form.outline.trim() || form.outline.trim().length < 50)
-      e.outline = "Please provide at least a brief outline (3-5 bullet points).";
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-    if (errors[name as keyof FormErrors]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validate()) return;
-    setStatus("submitting");
-    setErrorMsg("");
+  const handleCopyEmail = async () => {
     try {
-      const res = await fetch("/api/guest-post/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setStatus("error");
-        setErrorMsg(data.error || "Your pitch could not be delivered. Please email editorial@azeemlab.com.");
-        return;
-      }
-      setStatus("success");
+      await navigator.clipboard.writeText(EDITORIAL_EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
     } catch {
-      setStatus("error");
-      setErrorMsg("Your pitch could not be delivered. Please email editorial@azeemlab.com.");
+      // Fallback ignored if clipboard permission is unavailable
     }
   };
 
@@ -516,7 +449,7 @@ export default function GuestPostClientPage() {
         </div>
       </section>
 
-      {/* Submission Form */}
+      {/* Direct Editorial Submission */}
       <section className="py-20 bg-white" id="submit">
         <div className="container mx-auto px-6">
           <motion.div
@@ -527,145 +460,124 @@ export default function GuestPostClientPage() {
             viewport={{ once: true }}
           >
             <div className="inline-flex items-center gap-2 bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium mb-4">
-              <Send className="w-4 h-4" />
-              Submit Your Pitch
+              <Mail className="w-4 h-4" />
+              Direct Editorial Desk
             </div>
             <h2 className="font-heading text-4xl font-bold text-neutral-dark mb-4">
               Ready to Contribute?
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Fill in the form below with your pitch details. We respond to all submissions within 3 business days.
+              Send your pitch directly to our editorial team by email. We review every submission manually and respond within 3 business days.
             </p>
           </motion.div>
 
           <motion.div
-            className="max-w-2xl mx-auto"
+            className="max-w-4xl mx-auto"
             variants={fadeInUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
           >
-            {status === "success" ? (
-              <div className="text-center py-16 px-8 bg-green-50 border border-green-200 rounded-2xl">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <CheckCircle2 className="w-8 h-8 text-green-600" />
-                </div>
-                <h3 className="font-heading text-2xl font-bold text-green-900 mb-3">
-                  Pitch Received
-                </h3>
-                <p className="text-green-700 leading-relaxed">
-                  Thank you for submitting your guest post pitch. Our editorial team will review it and get back to you within 3 business days.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 bg-gray-50 border border-gray-100 rounded-2xl p-8">
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <Input
-                    label="Full Name"
-                    name="name"
-                    id="gp-name"
-                    placeholder="Your full name"
-                    value={form.name}
-                    onChange={handleChange}
-                    error={errors.name}
-                    required
-                  />
-                  <Input
-                    label="Email Address"
-                    name="email"
-                    id="gp-email"
-                    type="email"
-                    placeholder="your@email.com"
-                    value={form.email}
-                    onChange={handleChange}
-                    error={errors.email}
-                    required
-                  />
-                </div>
+            <div className="grid lg:grid-cols-5 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+              {/* Primary Email Action Panel */}
+              <div className="lg:col-span-3 p-8 sm:p-10 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <span className="w-1 h-4 bg-accent rounded-full" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Editorial Submissions
+                    </span>
+                  </div>
 
-                <Input
-                  label="Your Website (optional)"
-                  name="website"
-                  id="gp-website"
-                  type="url"
-                  placeholder="https://yourwebsite.com"
-                  value={form.website}
-                  onChange={handleChange}
-                />
+                  <a
+                    href={PITCH_MAILTO}
+                    className="inline-flex items-center gap-2 font-heading text-2xl sm:text-3xl font-bold text-neutral-dark hover:text-accent transition-colors break-all mb-3"
+                  >
+                    {EDITORIAL_EMAIL}
+                    <ArrowUpRight className="w-5 h-5 shrink-0 text-accent" />
+                  </a>
 
-                <Input
-                  label="Proposed Article Title"
-                  name="topicTitle"
-                  id="gp-topic-title"
-                  placeholder="e.g. How We Reduced Page Load Time by 60% for an E-commerce Client"
-                  value={form.topicTitle}
-                  onChange={handleChange}
-                  error={errors.topicTitle}
-                  required
-                />
-
-                <Select
-                  label="Topic Category"
-                  name="topicCategory"
-                  id="gp-category"
-                  options={topicOptions}
-                  value={form.topicCategory}
-                  onChange={handleChange}
-                  error={errors.topicCategory}
-                  required
-                />
-
-                <TextArea
-                  label="Brief Outline"
-                  name="outline"
-                  id="gp-outline"
-                  placeholder="Provide 3-5 bullet points covering the main sections of your article. Tell us what makes your angle unique and what the reader will take away."
-                  value={form.outline}
-                  onChange={handleChange}
-                  error={errors.outline}
-                  rows={6}
-                  required
-                />
-
-                <TextArea
-                  label="Author Bio (optional)"
-                  name="bio"
-                  id="gp-bio"
-                  placeholder="2-3 sentences about yourself, your role, and your expertise."
-                  value={form.bio}
-                  onChange={handleChange}
-                  rows={3}
-                />
-
-                {status === "error" && (
-                  <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
-                    {errorMsg}
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+                    No web forms required. Email your topic pitch or draft directly to our editors for faster review and direct communication.
                   </p>
-                )}
 
-                <Button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="w-full"
-                >
-                  {status === "submitting" ? (
-                    <span className="flex items-center gap-2 justify-center">
-                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      Sending Pitch...
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-2 justify-center">
-                      <Send className="w-4 h-4" />
-                      Submit Pitch
-                    </span>
-                  )}
-                </Button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={PITCH_MAILTO}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-accent text-white font-medium text-sm hover:bg-accent/90 transition-colors"
+                    >
+                      <Mail className="w-4 h-4" />
+                      Send Pitch via Email
+                    </a>
 
-                <p className="text-xs text-gray-400 text-center">
-                  By submitting, you confirm this is original, unpublished content. We respond within 3 business days.
-                </p>
-              </form>
-            )}
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      aria-live="polite"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-slate-200 bg-slate-50 text-neutral-dark font-medium text-sm hover:bg-slate-100 transition-colors cursor-pointer"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-4 h-4 text-emerald-600" />
+                          <span>Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4 text-slate-500" />
+                          <span>Copy Email</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Policy SLA Strip */}
+                <div className="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-200">
+                  <div>
+                    <div className="font-heading font-bold text-neutral-dark text-base sm:text-lg tabular-nums">
+                      3 Days
+                    </div>
+                    <div className="text-xs text-slate-500">Review SLA</div>
+                  </div>
+                  <div>
+                    <div className="font-heading font-bold text-neutral-dark text-base sm:text-lg tabular-nums">
+                      1,200+
+                    </div>
+                    <div className="text-xs text-slate-500">Min. Words</div>
+                  </div>
+                  <div>
+                    <div className="font-heading font-bold text-neutral-dark text-base sm:text-lg tabular-nums">
+                      1 Link
+                    </div>
+                    <div className="text-xs text-slate-500">Dofollow Credit</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Policy Checklist Panel */}
+              <div className="lg:col-span-2 bg-[#F7F8FA] border-t lg:border-t-0 lg:border-l border-slate-200 p-8 sm:p-10 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-heading font-bold text-neutral-dark text-lg mb-2">
+                    What to Include
+                  </h3>
+                  <p className="text-xs text-slate-500 mb-6">
+                    Following our editorial policy helps us approve your pitch faster.
+                  </p>
+                  <ul className="space-y-3.5">
+                    {emailChecklist.map((item, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <CheckCircle2 className="w-4 h-4 text-accent mt-0.5 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
+                  By emailing a pitch, you confirm the article is original, unpublished, and complies with our editorial guidelines.
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
