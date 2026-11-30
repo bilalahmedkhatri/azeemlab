@@ -5,10 +5,9 @@ import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowUpRight,
-  Building2,
-  CheckCircle2,
-  Globe,
-  Languages,
+  Clock,
+  Linkedin,
+  Mail,
   MapPin,
   Briefcase,
   Sparkles,
@@ -19,7 +18,7 @@ import {
   getCanadaJobSlugs,
   buildCanadaJobJsonLd,
 } from '@/lib/canada-jobs';
-import { createPageMetadata } from '@/lib/site';
+import { createPageMetadata, absoluteUrl } from '@/lib/site';
 import { JSONLD } from '@/components/SEO/JSONLD';
 import { CanadaJobApplyCard } from '@/components/careers/CanadaJobApplyCard';
 
@@ -51,6 +50,45 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+function formatPosted(dateStr: string) {
+  const date = new Date(dateStr);
+  if (Number.isNaN(date.getTime())) return dateStr;
+  return date.toLocaleDateString('en-CA', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+
+// Renders a sentence as prose, bolding a leading "Label:" when present.
+function withLead(text: string) {
+  const idx = text.indexOf(': ');
+  if (idx > 0 && idx <= 60 && !text.slice(0, idx).includes('.')) {
+    return (
+      <>
+        <span className="font-semibold text-slate-900">{text.slice(0, idx)}:</span>{' '}
+        {text.slice(idx + 2)}
+      </>
+    );
+  }
+  return text;
+}
+
+function ProseItems({ items }: { items: string[] }) {
+  return (
+    <div className="mt-4 space-y-3">
+      {items.map((item) => (
+        <p key={item} className="text-[15px] leading-relaxed text-slate-700">
+          {withLead(item)}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+const sectionClass = 'mt-10 border-t border-slate-200 pt-10 first:mt-0 first:border-0 first:pt-0';
+const headingClass = 'font-heading text-xl font-bold text-slate-900';
+
 export default async function CareerDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const job = getCanadaJobBySlug(slug);
@@ -63,327 +101,229 @@ export default async function CareerDetailPage({ params }: PageProps) {
   const otherJobs = allJobs.filter((item) => item.slug !== job.slug);
   const jsonLd = buildCanadaJobJsonLd(job);
 
+  const shareUrl = absoluteUrl(`/careers/${job.slug}`);
+  const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+  const shareMail = `mailto:?subject=${encodeURIComponent(job.title)}&body=${encodeURIComponent(shareUrl)}`;
+
   return (
     <div className="min-h-screen bg-[#F7F8FA] pt-20">
       <JSONLD id={`job-schema-${job.slug}`} data={jsonLd} />
 
-      {/* Authoritative Dark Hero (Russian Enterprise Standard) */}
-      <section className="relative overflow-hidden bg-[#0A0E17] text-slate-50 border-b border-white/10">
-        {/* Subtle ambient backdrop for glassmorphism */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 w-[420px] h-[420px] rounded-full bg-sky-500/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-1/4 w-[320px] h-[320px] rounded-full bg-indigo-500/15 blur-3xl"
-        />
-        <div className="relative container mx-auto px-6 py-14 md:py-20 max-w-6xl">
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+      {/* Light professional header */}
+      <section className="border-b border-slate-200 bg-white">
+        <div className="container mx-auto max-w-6xl px-6 py-8 md:py-12">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="transition-colors hover:text-slate-900">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/careers" className="hover:text-white transition-colors">
+                <Link href="/careers" className="transition-colors hover:text-slate-900">
                   Careers
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="text-sky-400 font-medium">
-                {job.city}, {job.provinceCode}
-              </li>
+              <li className="font-medium text-slate-700">{job.city}</li>
             </ol>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8">
-              <div className="flex items-start gap-3.5 mb-4">
-                <span
-                  className="w-1 h-10 bg-rose-500 rounded-full shrink-0 mt-1"
-                  aria-hidden="true"
-                />
-                <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.15]">
-                  {job.title}
-                </h1>
-              </div>
+          <div className="mt-5 flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-wider text-sky-700">
+                {job.department}
+              </p>
+              <h1 className="mt-2 font-heading text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-[2.6rem]">
+                {job.title}
+              </h1>
 
-              {/* Direct AEO/GEO Summary Block */}
-              <p className="text-base md:text-lg text-slate-300 leading-relaxed max-w-3xl mt-5">
+              <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
+                <li className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-4 w-4 text-slate-400" />
+                  {job.city}, {job.provinceCode}
+                </li>
+                <li className="inline-flex items-center gap-1.5">
+                  <Briefcase className="h-4 w-4 text-slate-400" />
+                  Independent Contractor
+                </li>
+                <li className="inline-flex items-center gap-1.5">
+                  <Sparkles className="h-4 w-4 text-slate-400" />
+                  {job.commissionRate} uncapped commission
+                </li>
+                <li className="inline-flex items-center gap-1.5">
+                  <Clock className="h-4 w-4 text-slate-400" />
+                  Posted {formatPosted(job.seo.datePosted)}
+                </li>
+              </ul>
+
+              <p className="mt-5 text-[15px] leading-relaxed text-slate-700 md:text-base">
                 {job.summary}
               </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="#apply"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-colors"
-                >
-                  <span>Apply Now</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <Link
-                  href="/careers"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-white/15 hover:border-white/30 text-slate-200 font-medium text-sm transition-colors"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>All Canadian Cities</span>
-                </Link>
-              </div>
             </div>
 
-            {/* Elevated Floating KPI Spec Card */}
-            <aside className="lg:col-span-4 bg-[#11192C] border border-white/10 rounded-xl p-6 shadow-[18px_26px_50px_-12px_rgba(0,0,0,0.8),0_6px_18px_rgba(2,6,23,0.5)]">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-slate-400 mb-4">
-                Position Specifications
+            <div className="flex shrink-0 flex-col gap-3 md:items-end">
+              <a
+                href="#apply"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-700"
+              >
+                Apply Now
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <Link
+                href="/careers"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                All openings
+              </Link>
+              <div className="flex items-center gap-2 text-slate-500 md:justify-end">
+                <span className="text-xs font-medium">Share</span>
+                <a
+                  href={shareLinkedIn}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Share on LinkedIn"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-500 transition-colors hover:border-sky-300 hover:text-sky-600"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
+                <a
+                  href={shareMail}
+                  aria-label="Share by email"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-500 transition-colors hover:border-sky-300 hover:text-sky-600"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
               </div>
-              <dl className="space-y-4 text-sm">
-                <div className="flex items-start justify-between gap-4 pb-3 border-b border-white/10">
-                  <dt className="text-slate-400 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-sky-400 shrink-0" />
-                    <span>Commission</span>
-                  </dt>
-                  <dd className="font-mono font-bold text-white tabular-nums text-right">
-                    {job.commissionRate} Uncapped
-                  </dd>
-                </div>
-
-                <div className="flex items-start justify-between gap-4 pb-3 border-b border-white/10">
-                  <dt className="text-slate-400 flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-sky-400 shrink-0" />
-                    <span>Territory</span>
-                  </dt>
-                  <dd className="text-slate-100 font-medium text-right">
-                    {job.city}, {job.provinceCode}
-                  </dd>
-                </div>
-
-                <div className="flex items-start justify-between gap-4 pb-3 border-b border-white/10">
-                  <dt className="text-slate-400 flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-sky-400 shrink-0" />
-                    <span>Engagement</span>
-                  </dt>
-                  <dd className="text-slate-100 font-medium text-right">
-                    Independent Contractor
-                  </dd>
-                </div>
-
-                <div className="flex items-start justify-between gap-4">
-                  <dt className="text-slate-400 flex items-center gap-2">
-                    <Languages className="w-4 h-4 text-sky-400 shrink-0" />
-                    <span>Language</span>
-                  </dt>
-                  <dd className="text-right">
-                    <span
-                      className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded ${
-                        job.frenchRequired
-                          ? 'bg-amber-500/15 text-amber-300 border border-amber-400/30'
-                          : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
-                      }`}
-                    >
-                      {job.frenchRequired ? 'FR + EN Bilingual' : 'English'}
-                    </span>
-                  </dd>
-                </div>
-              </dl>
-            </aside>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Main Content & Application Grid */}
-      <main className="container mx-auto px-6 py-12 md:py-16 max-w-6xl">
-        {job.bilingualNote && (
-          <div
-            role="note"
-            className="mb-8 bg-amber-50 border border-amber-200 rounded-xl p-5 flex items-start gap-3.5"
-          >
-            <Languages className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-            <div>
-              <div className="text-sm font-bold text-slate-900">
-                Bilingual Requirement ({job.languageRequirement})
-              </div>
-              <p className="text-sm text-slate-700 mt-1 leading-relaxed">
-                {job.bilingualNote}
-              </p>
-            </div>
-          </div>
-        )}
+      <main className="bg-white">
+        <div className="container mx-auto max-w-6xl px-6 py-10 md:py-14">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Flowing content column */}
+            <div className="lg:col-span-8">
+              <section className={sectionClass}>
+                <h2 className={headingClass}>About AzeemLab &amp; this territory</h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-700">
+                  {job.aboutRole}
+                </p>
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-700">
+                  <span className="font-semibold text-slate-900">
+                    Priority local industries in {job.city}:
+                  </span>{' '}
+                  {job.targetIndustries.join(', ')}.
+                </p>
+              </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left 7 Columns: Role Details */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* About the Role */}
-            <section className="bg-white border border-slate-200/70 rounded-xl p-6 md:p-8 shadow-[12px_18px_38px_-12px_rgba(15,23,42,0.12),0_4px_12px_rgba(15,23,42,0.05)]">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-1 h-6 bg-rose-600 rounded-full" aria-hidden="true" />
-                <h2 className="font-heading text-xl font-bold text-slate-900">
-                  About AzeemLab &amp; This Territory
-                </h2>
-              </div>
-              <p className="text-[15px] text-slate-700 leading-relaxed">
-                {job.aboutRole}
-              </p>
+              <section className={sectionClass}>
+                <h2 className={headingClass}>What you&apos;ll do</h2>
+                <ProseItems items={job.responsibilities} />
+              </section>
 
-              <div className="mt-6 pt-5 border-t border-slate-100">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
-                  Priority Local Industries in {job.city}
-                </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {job.targetIndustries.map((industry) => (
-                    <li
-                      key={industry}
-                      className="flex items-center gap-2 text-sm text-slate-700 bg-slate-50 border border-slate-200/70 rounded-lg px-3 py-2"
+              <section className={sectionClass}>
+                <h2 className={headingClass}>Services you&apos;ll be selling</h2>
+                <div className="mt-4 space-y-3">
+                  {job.servicesToSell.map((service) => (
+                    <p
+                      key={service.name}
+                      className="text-[15px] leading-relaxed text-slate-700"
                     >
-                      <Building2 className="w-4 h-4 text-sky-600 shrink-0" />
-                      <span>{industry}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-
-            {/* Key Responsibilities */}
-            <section className="bg-white border border-slate-200/70 rounded-xl p-6 md:p-8 shadow-[12px_18px_38px_-12px_rgba(15,23,42,0.12),0_4px_12px_rgba(15,23,42,0.05)]">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-1 h-6 bg-sky-600 rounded-full" aria-hidden="true" />
-                <h2 className="font-heading text-xl font-bold text-slate-900">
-                  Key Responsibilities
-                </h2>
-              </div>
-              <ul className="space-y-3">
-                {job.responsibilities.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-[15px] text-slate-700 leading-relaxed">
-                    <CheckCircle2 className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* Services You Will Be Selling */}
-            <section className="bg-white border border-slate-200/70 rounded-xl p-6 md:p-8 shadow-[12px_18px_38px_-12px_rgba(15,23,42,0.12),0_4px_12px_rgba(15,23,42,0.05)]">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-1 h-6 bg-indigo-600 rounded-full" aria-hidden="true" />
-                <h2 className="font-heading text-xl font-bold text-slate-900">
-                  Services You Will Be Selling
-                </h2>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {job.servicesToSell.map((service) => (
-                  <div
-                    key={service.name}
-                    className="border border-slate-200/80 bg-slate-50/70 rounded-lg p-4"
-                  >
-                    <h3 className="font-heading text-sm font-bold text-slate-900 mb-1.5">
-                      {service.name}
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                      <span className="font-semibold text-slate-900">
+                        {service.name}.
+                      </span>{' '}
                       {service.description}
                     </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* What We Offer & Requirements */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <section className="bg-white border border-slate-200/70 rounded-xl p-6 shadow-[12px_18px_38px_-12px_rgba(15,23,42,0.12),0_4px_12px_rgba(15,23,42,0.05)]">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="w-1 h-5 bg-emerald-600 rounded-full" aria-hidden="true" />
-                  <h2 className="font-heading text-lg font-bold text-slate-900">
-                    What We Offer
-                  </h2>
-                </div>
-                <ul className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
-                  {job.offers.map((offer) => (
-                    <li key={offer} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
-                      <span>{offer}</span>
-                    </li>
                   ))}
-                </ul>
+                </div>
               </section>
 
-              <section className="bg-white border border-slate-200/70 rounded-xl p-6 shadow-[12px_18px_38px_-12px_rgba(15,23,42,0.12),0_4px_12px_rgba(15,23,42,0.05)]">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="w-1 h-5 bg-slate-800 rounded-full" aria-hidden="true" />
-                  <h2 className="font-heading text-lg font-bold text-slate-900">
-                    Who You Are
-                  </h2>
-                </div>
-                <ul className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
-                  {job.requirements.map((req) => (
-                    <li key={req} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-slate-700 shrink-0 mt-1" />
-                      <span>{req}</span>
-                    </li>
+              <section className={sectionClass}>
+                <h2 className={headingClass}>Compensation &amp; what we offer</h2>
+                <ProseItems items={job.offers} />
+              </section>
+
+              <section className={sectionClass}>
+                <h2 className={headingClass}>Who you are</h2>
+                <ProseItems items={job.requirements} />
+                {job.bilingualNote && (
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">
+                    <span className="font-semibold text-slate-900">
+                      Bilingual requirement:
+                    </span>{' '}
+                    {job.bilingualNote}
+                  </p>
+                )}
+              </section>
+
+              <section className={sectionClass}>
+                <h2 className={headingClass}>How the application works</h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-700">
+                  Submit your application using the form, and our team will review your
+                  background and schedule a short intro call. From there we align on
+                  territory and commission, then you start earning on every closed deal.
+                </p>
+              </section>
+
+              <section className={sectionClass}>
+                <h2 className={headingClass}>Frequently asked questions ({job.city})</h2>
+                <dl className="mt-4 space-y-5">
+                  {job.faqs.map((faq) => (
+                    <div key={faq.question}>
+                      <dt className="text-[15px] font-semibold text-slate-900">
+                        {faq.question}
+                      </dt>
+                      <dd className="mt-1 text-[15px] leading-relaxed text-slate-700">
+                        {faq.answer}
+                      </dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
               </section>
             </div>
 
-            {/* AEO FAQ Section */}
-            <section className="bg-white border border-slate-200/70 rounded-xl p-6 md:p-8 shadow-[12px_18px_38px_-12px_rgba(15,23,42,0.12),0_4px_12px_rgba(15,23,42,0.05)]">
-              <div className="flex items-center gap-3 mb-5">
-                <span className="w-1 h-6 bg-sky-600 rounded-full" aria-hidden="true" />
-                <h2 className="font-heading text-xl font-bold text-slate-900">
-                  Frequently Asked Questions ({job.city})
-                </h2>
-              </div>
-              <dl className="space-y-5 divide-y divide-slate-100">
-                {job.faqs.map((faq, idx) => (
-                  <div key={faq.question} className={idx > 0 ? 'pt-5' : ''}>
-                    <dt className="font-heading text-base font-semibold text-slate-900">
-                      {faq.question}
-                    </dt>
-                    <dd className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                      {faq.answer}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
+            {/* Sticky apply sidebar */}
+            <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1">
+              <CanadaJobApplyCard
+                jobTitle={job.title}
+                department={job.department}
+                cityLabel={`${job.city}, ${job.provinceCode}`}
+                frenchRequired={job.frenchRequired}
+              />
+            </aside>
           </div>
 
-          {/* Right 5 Columns: Sticky Application Form + Other Cities */}
-          <aside className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-            <CanadaJobApplyCard
-              jobTitle={job.title}
-              department={job.department}
-              cityLabel={`${job.city}, ${job.provinceCode}`}
-              frenchRequired={job.frenchRequired}
-            />
-
-            <div className="bg-white border border-slate-200/70 rounded-xl p-6 shadow-[12px_18px_38px_-12px_rgba(15,23,42,0.12),0_4px_12px_rgba(15,23,42,0.05)]">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4">
-                <Globe className="w-4 h-4 text-sky-600" />
-                <span>Other Canadian Openings</span>
-              </div>
-              <ul className="divide-y divide-slate-100">
+          {/* Related openings — plain divided list, no cards */}
+          {otherJobs.length > 0 && (
+            <section className="mt-14 border-t border-slate-200 pt-10">
+              <h2 className={headingClass}>Other open roles</h2>
+              <ul className="mt-4 divide-y divide-slate-200">
                 {otherJobs.map((other) => (
                   <li key={other.slug}>
                     <Link
                       href={`/careers/${other.slug}`}
-                      className="py-3 flex items-center justify-between gap-3 group"
+                      className="group flex items-center justify-between gap-4 py-4"
                     >
                       <div>
-                        <div className="text-sm font-semibold text-slate-900 group-hover:text-sky-600 transition-colors">
-                          {other.city}, {other.provinceCode}
+                        <div className="text-[15px] font-semibold text-slate-900 transition-colors group-hover:text-sky-700">
+                          {other.title}
                         </div>
-                        <div className="text-xs text-slate-500">
-                          {other.frenchRequired ? 'Bilingual (FR/EN)' : 'English'} · {other.commissionRate} Commission
+                        <div className="mt-1 text-sm text-slate-500">
+                          {other.city}, {other.provinceCode} · {other.commissionRate}{' '}
+                          commission
                         </div>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-sky-600 shrink-0 transition-colors" />
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-sky-600" />
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
-          </aside>
+            </section>
+          )}
         </div>
       </main>
     </div>
