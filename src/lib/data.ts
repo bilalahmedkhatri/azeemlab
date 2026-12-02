@@ -1063,12 +1063,13 @@ export const caseStudies: CaseStudy[] = [
     slug: 'sikander-arts-karachi',
     title: 'Sikander Arts | Professional Painting Contractor',
     client: 'Sikander Arts',
+    url: 'https://sikanderart.com',
     category: 'Full Stack Development & 3D Tools',
     heroImage: '/static/portfolio/sikanderart.jpeg',
     challenge:
       'A leading painting contractor in Karachi needed a digital platform to showcase their premium services and provide clients with accurate, interactive cost estimations.',
     solution:
-      'Developed a high-performance website featuring an interactive 3D room visualiser and a custom cost estimator. Built with Next.js and Tailwind CSS for a premium, professional user experience tailored for the local market.',
+      'Developed a high-performance website featuring an interactive 3D room visualiser and a custom cost estimator. Delivered as a [custom front-end build](/services/web-design) using Next.js and Tailwind CSS for a premium, professional user experience tailored for the local market.',
     results: [
       { metric: 'Location', value: 'Karachi', description: 'Primary service area' },
       { metric: 'Feature', value: '3D Tool', description: 'Interactive estimation' },
@@ -1221,6 +1222,66 @@ export const caseStudies: CaseStudy[] = [
       { text: 'AI chatbot integration case study', href: '/portfolio/smartconcierge-ai-chatbot' },
       { text: 'how we built an AI chatbot for a website', href: '/portfolio/smartconcierge-ai-chatbot' },
     ],
+  },
+  {
+    id: '18',
+    slug: 'bondsgame-gaming-portal',
+    title: 'BondsGame | Independent Gaming Reviews & Hardware Benchmarks',
+    client: 'BondsGame',
+    url: 'https://bondsgame.click',
+    category: 'Gaming Media Platform',
+    heroImage: '/static/portfolio/bondsgame.png',
+    challenge:
+      'An independent games publication needed a fast, search-friendly platform capable of carrying dense editorial content, structured game reviews, benchmark data and hardware comparisons without the weight of a large generic CMS. Readers had to move quickly between breaking news, in-depth reviews, and technical benchmark tables on any device.',
+    solution:
+      'Built a [responsive editorial platform](/services/web-design) with dedicated category feeds for news, reviews and guides, a structured game catalogue holding scores, platforms and release details, and benchmark and GPU comparison tables rendered as clean, readable data. Article-level metadata, image handling and internal linking support a [search-friendly content structure](/services/seo), while a newsletter capture and lightweight community poll keep readers engaged between visits.',
+    results: [
+      { metric: 'Platform', value: 'Live', description: 'Public gaming portal in production' },
+      { metric: 'Coverage', value: 'PC, PS5, Xbox, Switch', description: 'Multi-platform reviews and news' },
+      { metric: 'Sections', value: 'Reviews, Benchmarks, News', description: 'Structured editorial and hardware data' },
+    ],
+    images: ['/static/portfolio/bondsgame.png'],
+    tags: ['Gaming', 'Editorial', 'Web Platform'],
+  },
+  {
+    id: '19',
+    slug: 'e-sahulat-financial-tools',
+    title: 'E-Sahulat | SmartTools Financial Calculator Platform',
+    client: 'E-Sahulat',
+    url: 'https://e-sahulat.com',
+    category: 'Financial Tools Platform',
+    heroImage: '/static/portfolio/e-sahulat.png',
+    challenge:
+      'Financial planning depends on many separate calculators, and a fragmented set of tools erodes trust and consistency. The goal was a single, fast hub that covers mortgages, loans, student debt, credit, tax and salary, investing and health with reliable, consistent math and a clear editorial layer that explains the numbers.',
+    solution:
+      'Delivered a unified [financial web application](/services/web-design) built on shared calculation engines so figures stay consistent across tools, with currency, number-format and unit preferences, an expert mode for detailed explanations, and companion guides for each money topic. The layout is responsive, and every tool is paired with [search-friendly guide content](/services/seo) so a visitor can move from a quick estimate into the surrounding guidance without losing context.',
+    results: [
+      { metric: 'Platform', value: 'Live', description: 'Public financial tools site' },
+      { metric: 'Scope', value: '30+ Calculators', description: 'Mortgage, loans, tax, investing, health' },
+      { metric: 'Features', value: 'Guides + Preferences', description: 'Editorial content and saved settings' },
+    ],
+    images: ['/static/portfolio/e-sahulat.png'],
+    tags: ['Finance', 'Calculators', 'Web Application'],
+  },
+  {
+    id: '20',
+    slug: 'genzee-ai-content-studio',
+    title: 'GenZee | AI Voice & Content Automation Studio',
+    client: 'GenZee',
+    url: 'https://genzee.video',
+    category: 'AI Content Automation',
+    heroImage: '/static/portfolio/genzee.png',
+    challenge:
+      'Creators were juggling separate tools for scripting, voiceover, planning and publishing, and every switch between them added friction. The brief was a single workspace that could turn an AI-generated campaign plan into scheduled, voiced, ready-to-publish video content without breaking the creative flow.',
+    solution:
+      'Built a unified studio that ingests structured JSON campaign plans from external AI models and turns them into daily calendars, hooks and scripts. It synthesises [multi-model neural voiceovers](/services/ai-integrations), previews posts inside realistic Facebook and Instagram feed mockups, and supports [content publishing automation](/services/ai-automation) with one-click and scheduled posts to connected pages and accounts, alongside a live in-browser speech preview.',
+    results: [
+      { metric: 'Platform', value: 'Live', description: 'AI content studio in production' },
+      { metric: 'Voice Models', value: '54+ Voices', description: 'Multi-model neural speech synthesis' },
+      { metric: 'Publishing', value: 'Facebook & Instagram', description: 'One-click and scheduled posts' },
+    ],
+    images: ['/static/portfolio/genzee.png'],
+    tags: ['AI', 'Content Automation', 'Web Application'],
   },
 ];
 

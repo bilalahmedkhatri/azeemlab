@@ -1,4 +1,5 @@
 import { caseStudies, services, blogPosts } from '@/lib/data';
+import { stripPortfolioLinks } from '@/lib/portfolio-content';
 import { getCanadaJobs } from '@/lib/canada-jobs';
 import { availablePublishedIndex } from '@/lib/blog/queries';
 import { blogUrl } from '@/lib/blog/config';
@@ -13,7 +14,7 @@ export async function GET() {
     .map((service) => `- [${service.title}](${canonical(`/services/${service.slug}`)}): ${service.description}`)
     .join('\n');
   const caseStudyLinks = caseStudies
-    .map((project) => `- [${project.title}](${canonical(`/portfolio/${project.slug}`)}): ${project.challenge}`)
+    .map((project) => `- [${project.title}](${canonical(`/portfolio/${project.slug}`)}): ${stripPortfolioLinks(project.challenge)}`)
     .join('\n');
   const databasePosts = await availablePublishedIndex();
   const plain = (value: string) => value.replace(/\s+/g, ' ').replace(/[\[\]]/g, '').trim();

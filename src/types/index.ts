@@ -145,6 +145,7 @@ export interface CaseStudy {
   slug: string;
   title: string;
   client: string;
+  url?: string;
   category: string;
   heroImage: string;
   challenge: string;

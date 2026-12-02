@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { caseStudies } from '@/lib/data';
+import { stripPortfolioLinks } from '@/lib/portfolio-content';
 import { motion } from 'framer-motion';
 import { ArrowRight, TrendingUp, Zap, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
@@ -54,7 +55,7 @@ export const PortfolioSection: React.FC = () => {
               </div>
               <div className="p-8 flex flex-col justify-center">
                 <p className="text-muted-foreground mb-6">
-                  {featuredCase.challenge}
+                  {stripPortfolioLinks(featuredCase.challenge)}
                 </p>
                 <div className="space-y-4 mb-8">
                   {featuredCase.results.map((result, index) => (

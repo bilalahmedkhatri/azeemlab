@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { services, caseStudies, blogPosts } from '@/lib/data';
 import { getCanadaJobSlugs } from '@/lib/canada-jobs';
+import { canadaCityPaths } from '@/lib/canada-cities';
 import { availablePublishedIndex } from '@/lib/blog/queries';
 import { blogUrl } from '@/lib/blog/config';
 import { absoluteUrl } from '@/lib/site';
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     '/', '/about', '/services', '/portfolio', '/blog', '/careers', '/process', '/partners', '/guest-post', '/contact', '/privacy', '/terms', '/pricing/plan_detail/business',
     '/canada', '/canada/regina/legacy-system-modernization',
+    ...canadaCityPaths(),
     ...services.map(service => `/services/${service.slug}`),
     ...services.flatMap(service => (service.locationPages || []).map(location => `/services/${service.slug}/${location.slug}`)),
     ...caseStudies.map(project => `/portfolio/${project.slug}`),

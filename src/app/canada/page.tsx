@@ -5,17 +5,19 @@ import {
   ArrowUpRight,
   Bot,
   CheckCircle2,
-  Code2,
-  Layers,
-  Clock,
   Palette,
   Plus,
   Search,
   ShoppingCart,
-  Workflow,
 } from 'lucide-react';
 import { createPageMetadata, absoluteUrl } from '@/lib/site';
-import { HeroVariantC } from '@/components/canada/HeroVariantC';
+import {
+  packageTiers,
+  serviceBands,
+  carePlan,
+  pricingFootnote,
+  formatCad,
+} from '@/lib/pricing';
 
 export const metadata: Metadata = createPageMetadata(
   '/canada',
@@ -64,7 +66,7 @@ const targetCities = [
     province: 'SK',
     fullName: 'Saskatchewan',
     status: 'Live',
-    href: '/canada/regina/legacy-system-modernization',
+    href: '/canada/regina',
     tax: '11%',
     taxDetail: '5% GST + 6% PST',
     privacy: 'PIPEDA',
@@ -75,8 +77,8 @@ const targetCities = [
     name: 'Moncton',
     province: 'NB',
     fullName: 'New Brunswick',
-    status: 'Phase 2',
-    href: null,
+    status: 'Live',
+    href: '/canada/moncton',
     tax: '15%',
     taxDetail: 'HST',
     privacy: 'PIPEDA + en-CA/fr-CA',
@@ -87,8 +89,8 @@ const targetCities = [
     name: 'Kelowna',
     province: 'BC',
     fullName: 'British Columbia',
-    status: 'Phase 3',
-    href: null,
+    status: 'Live',
+    href: '/canada/kelowna',
     tax: '12%',
     taxDetail: '5% GST + 7% PST',
     privacy: 'BC PIPA',
@@ -99,8 +101,8 @@ const targetCities = [
     name: 'Halifax',
     province: 'NS',
     fullName: 'Nova Scotia',
-    status: 'Phase 4',
-    href: null,
+    status: 'Live',
+    href: '/canada/halifax',
     tax: '14%',
     taxDetail: 'HST',
     privacy: 'PIPEDA',
@@ -111,8 +113,8 @@ const targetCities = [
     name: 'Victoria',
     province: 'BC',
     fullName: 'British Columbia',
-    status: 'Phase 5',
-    href: null,
+    status: 'Live',
+    href: '/canada/victoria',
     tax: '12%',
     taxDetail: '5% GST + 7% PST',
     privacy: 'BC PIPA',
@@ -156,15 +158,49 @@ const faqs = [
     answer:
       'Yes. Every engagement is structured around one-time milestone payments with 100% client ownership of the Git repository, documentation, and cloud deployment. No recurring per-seat SaaS lock-in.',
   },
+  {
+    question: 'How much does a website or AI project cost in Canada?',
+    answer:
+      'Websites start at CAD $3,900 for up to 5 pages and CAD $7,900 for a 10-page site with CMS, SEO and one AI feature. Custom portals and legacy modernization start at CAD $18,000. AI integrations and workflow automation start at CAD $2,500. Ongoing care plans start at CAD $500/month. Every quote is confirmed in writing before work begins; hosting, third-party tools and AI usage are separate.',
+  },
 ];
 
-const statusColor: Record<string, string> = {
-  'Live': '#00999E',
-  'Phase 2': '#2563EB',
-  'Phase 3': '#7C3AED',
-  'Phase 4': '#E11D48',
-  'Phase 5': '#F59E0B',
-};
+function SectionHead({
+  number,
+  label,
+  title,
+  action,
+  children,
+}: {
+  number: string;
+  label: string;
+  title: string;
+  action?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className="ca-scroll-reveal">
+      <div className="ca-rule h-px w-full bg-[#141414]" />
+      <div className="flex items-center justify-between gap-4 pt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#5F5D57]">
+        <span>{number} / {label}</span>
+        <span>AzeemLab · Canada</span>
+      </div>
+      <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-3xl">
+          <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.03em] md:text-[44px]">
+            {title}
+          </h2>
+          {children && (
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5F5D57] md:text-[15px]">
+              {children}
+            </p>
+          )}
+        </div>
+        {action}
+      </div>
+    </div>
+  );
+}
 
 export default function CanadaHubPage() {
   const pageUrl = absoluteUrl('/en/canada');
@@ -210,117 +246,239 @@ export default function CanadaHubPage() {
     ],
   };
 
+  const kpis = [
+    { val: '5 + 6', label: 'City hubs + CMA markets' },
+    { val: '48h', label: 'Proposal turnaround' },
+    { val: '100%', label: 'Source code ownership' },
+    { val: '$0', label: 'Per-seat SaaS fees' },
+  ];
+
+  const deliverySteps = [
+    { n: '01', t: 'Discover', d: 'Audit legacy SQL/ERP schemas, provincial tax rules, and operational bottlenecks in a fixed-scope 48h analysis.' },
+    { n: '02', t: 'Design', d: 'Build responsive prototypes, RBAC data models, and zero-downtime API bridges reviewed before a line of production code is written.' },
+    { n: '03', t: 'Develop', d: 'Ship Next.js, PostgreSQL, and AI workflow automation with automated regression tests and weekly milestones.' },
+    { n: '04', t: 'Deploy', d: 'Launch with team training, documentation, and 100% Git repository handover. No lock-in. No monthly seat fees.' },
+  ];
+
+  const marketStats = [
+    { val: '1.19M', label: 'Canadian SMBs with 10-499 employees', src: 'StatCan 2023' },
+    { val: '62%', label: 'Still rely on on-premise ERP or spreadsheets', src: 'IDC Canada 2024' },
+    { val: '$4.2B', label: 'Canadian SMB software spend projected 2026', src: 'IDC Canada' },
+    { val: '38%', label: 'SMBs outside Toronto/Vancouver/Montreal', src: 'StatCan CMA data' },
+  ];
+
+  const slaRows = [
+    { label: 'Proposal turnaround', val: '48 hours' },
+    { label: 'Sprint cadence', val: '2 weeks' },
+    { label: 'Time-zone overlap (CST)', val: '4h daily' },
+    { label: 'Bug response SLA', val: '< 24h' },
+    { label: 'Code handover', val: 'Every milestone' },
+  ];
+
   return (
-    <div className="min-h-screen bg-white text-[#111318]">
+    <div className="min-h-screen bg-[#F4F2EC] text-[#141414]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* HERO - Variant C: dark split + canada-hero.jpg */}
-      <section className="pt-24 pb-0 px-4 md:px-6">
-        <div className="container mx-auto max-w-7xl">
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-mono text-slate-400">
-            <Link href="/" className="hover:text-[#111318] transition-colors">Home</Link>
-            <span className="text-slate-300">/</span>
-            <span className="text-[#111318] font-semibold">Canada</span>
+      {/* ─── HERO ─── */}
+      <section className="px-4 pt-24 md:px-6">
+        <div className="mx-auto max-w-7xl">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A877E]">
+            <Link href="/" className="transition-colors hover:text-[#141414]">Home</Link>
+            <span>/</span>
+            <span className="text-[#141414]">Canada</span>
           </nav>
-          <HeroVariantC />
-        </div>
-      </section>
 
-      {/* KPI strip - below hero, full width white bg */}
-      <section className="py-10 border-b border-slate-200">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
-            {[
-              { val: '5+6', label: 'Target and CMA cities', color: '#111318' },
-              { val: '48h', label: 'Proposal turnaround', color: '#111318' },
-              { val: '100%', label: 'Source code ownership', color: '#111318' },
-              { val: '$0', label: 'Per-seat SaaS fees', color: '#00999E' },
-            ].map((kpi) => (
-              <div key={kpi.label} className="flex flex-col">
-                <div className="text-[36px] font-extrabold tabular-nums tracking-tight leading-none" style={{ color: kpi.color }}>
+          <div className="grid gap-10 border-b border-[#D6D2C6] pb-12 lg:grid-cols-12 lg:gap-0">
+            <div className="ca-hero-in lg:col-span-7 lg:pr-12">
+              <div className="flex items-center gap-3">
+                <span className="ca-rule h-px w-10 bg-[#0D5C59]" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#5F5D57]">
+                  Remote Delivery · Russia and Pakistan Hubs
+                </span>
+              </div>
+
+              <h1 className="mt-7 font-heading text-[44px] font-bold leading-[0.96] tracking-[-0.045em] sm:text-[58px] md:text-[68px]">
+                Custom software and AI automation for Canada
+              </h1>
+
+              <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-[#5F5D57]">
+                We help mid-sized Canadian businesses replace spreadsheets and aging ERPs with responsive web design,
+                custom AI development, and AI workflow automation. Zero per-seat SaaS lock-in.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-3 bg-[#0D5C59] px-6 py-3.5 text-sm font-semibold text-[#F4F2EC] transition-colors hover:bg-[#093F3D]"
+                >
+                  <span>Request 48h Proposal</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+                <Link
+                  href="#capabilities"
+                  className="inline-flex items-center gap-3 border border-[#141414] px-6 py-3.5 text-sm font-semibold text-[#141414] transition-colors hover:bg-[#141414] hover:text-[#F4F2EC]"
+                >
+                  <span>See Canadian capabilities</span>
+                </Link>
+              </div>
+            </div>
+
+            <aside className="ca-hero-in lg:col-span-5 lg:border-l lg:border-[#D6D2C6] lg:pl-10" style={{ animationDelay: '120ms' }}>
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#5F5D57]">
+                <span>Canada desk</span>
+                <span>CAD · 2026</span>
+              </div>
+
+              <div className="mt-4 divide-y divide-[#D6D2C6] border-y border-[#141414]">
+                {targetCities.map((city, i) => (
+                  <Link
+                    key={city.name}
+                    href={city.href}
+                    className="group flex items-baseline justify-between gap-4 px-2 py-3 -mx-2 transition-colors hover:bg-[#EAE7DE]"
+                  >
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-mono text-[10px] tabular-nums text-[#8A877E]">0{i + 1}</span>
+                      <span className="text-sm font-semibold">{city.name}, {city.province}</span>
+                    </span>
+                    <span className="flex items-center gap-3 font-mono text-[11px] tabular-nums text-[#5F5D57]">
+                      {city.tax}
+                      <span className="h-1.5 w-1.5 bg-[#0D5C59]" aria-hidden />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-4 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#5F5D57]">
+                <span>5 live city hubs</span>
+                <Link href="#cities" className="underline decoration-[#B9B5A7] underline-offset-4 transition-colors hover:text-[#0D5C59]">
+                  Open matrix
+                </Link>
+              </div>
+            </aside>
+          </div>
+
+          {/* KPI strip */}
+          <div className="grid grid-cols-2 border-b border-[#D6D2C6] sm:grid-cols-4">
+            {kpis.map((kpi, i) => (
+              <div
+                key={kpi.label}
+                className={[
+                  'py-6',
+                  i % 2 === 0 ? '' : 'border-l border-[#D6D2C6] pl-5',
+                  i >= 2 ? 'border-t border-[#D6D2C6] sm:border-t-0' : '',
+                  i > 0 ? 'sm:border-l sm:border-[#D6D2C6] sm:pl-5' : '',
+                ].join(' ')}
+              >
+                <div className={`text-[32px] font-extrabold leading-none tracking-tight tabular-nums ${kpi.val === '$0' ? 'text-[#0D5C59]' : ''}`}>
                   {kpi.val}
                 </div>
-                <div className="text-[11px] text-slate-500 mt-1.5">{kpi.label}</div>
+                <div className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5F5D57]">
+                  {kpi.label}
+                </div>
               </div>
+            ))}
+          </div>
+
+          {/* In-page index */}
+          <div className="flex flex-wrap gap-x-8 gap-y-2 border-b border-[#D6D2C6] py-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#5F5D57]">
+            {[
+              ['#capabilities', '01 Capabilities'],
+              ['#cities', '02 Cities'],
+              ['#delivery', '03 Delivery'],
+              ['#pricing', '04 Pricing'],
+              ['#faq', '05 FAQ'],
+            ].map(([href, label]) => (
+              <Link key={href} href={href} className="transition-colors hover:text-[#0D5C59]">
+                {label}
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── SERVICES BENTO ─── */}
-      <section className="py-20 bg-[#F6F7F8]">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div>
-              <div className="flex items-start gap-3 mb-3">
-                <span className="mt-1.5 h-6 w-[3px] rounded-full bg-[#E11D48] shrink-0" />
-                <h2 className="font-heading text-3xl md:text-[38px] font-bold tracking-tight text-[#111318] leading-tight">
-                  Existing AzeemLab Capabilities<br className="hidden md:block" /> Mapped to Canada
-                </h2>
-              </div>
-              <p className="text-sm text-slate-500 ml-6">Core platform disciplines. Same team. Canadian context.</p>
-            </div>
-            <Link href="/services" className="text-sm font-semibold text-[#111318] hover:text-[#00999E] inline-flex items-center gap-1 shrink-0">
-              <span>View all services</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
+      {/* ─── CAPABILITIES ─── */}
+      <section id="capabilities" className="px-4 py-16 md:px-6 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead
+            number="01"
+            label="Capabilities"
+            title="Existing AzeemLab capabilities, mapped to Canada"
+            action={
+              <Link href="/services" className="group inline-flex items-center gap-2 border-b border-[#141414] pb-1 text-sm font-semibold transition-colors hover:text-[#0D5C59]">
+                <span>View all services</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            }
+          >
+            Core platform disciplines. Same team. Canadian context.
+          </SectionHead>
 
-          <div className="grid gap-5 md:grid-cols-2 mb-5">
-            <Link href="/services/web-design" className="group rounded-[24px] bg-white p-8 border border-slate-200/80 hover:border-slate-400 transition-all flex flex-col justify-between min-h-[280px]">
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="inline-flex items-center gap-2 rounded-lg bg-[#F6F7F8] px-3 py-1.5 text-xs font-mono font-semibold text-[#111318]">
-                    <Code2 className="w-4 h-4 text-[#00999E]" />
-                    <span>web-design</span>
-                  </span>
-                  <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#111318] transition-colors" />
-                </div>
-                <h3 className="text-2xl font-bold text-[#111318] mb-2">Responsive Web Design and Front End Development</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  Fast, SEO-optimised Next.js and React portals built for Canadian SMBs replacing legacy spreadsheets and desktop tools.
-                </p>
+          <div className="ca-scroll-reveal mt-10 grid border-t border-[#141414] lg:grid-cols-2">
+            <Link
+              href="/services/web-design"
+              className="group flex flex-col border-b border-[#D6D2C6] p-6 transition-colors hover:bg-[#EAE7DE] lg:border-b-0 lg:border-r lg:p-9"
+            >
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#5F5D57]">
+                <span>01 / web-design</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </div>
-              <div className="rounded-xl bg-[#F6F7F8] p-4 font-mono text-xs text-slate-600 flex items-center justify-between">
+              <h3 className="mt-10 text-2xl font-bold leading-tight md:text-[28px]">
+                Responsive Web Design and Front End Development
+              </h3>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5F5D57]">
+                Fast, SEO-optimised Next.js and React portals built for Canadian SMBs replacing legacy spreadsheets and desktop tools.
+              </p>
+              <div className="mt-auto flex items-center justify-between gap-4 border-t border-[#D6D2C6] pt-3 font-mono text-[10px] text-[#5F5D57]">
                 <span>custom responsive websites · Next.js</span>
-                <span className="text-[#00999E] font-bold">98/100 Lighthouse</span>
+                <span className="text-[#0D5C59]">98/100 Lighthouse</span>
               </div>
             </Link>
 
-            <Link href="/services/ai-automation" className="group rounded-[24px] bg-[#111318] text-white p-8 border border-slate-800 hover:border-slate-600 transition-all flex flex-col justify-between min-h-[280px]">
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-mono font-semibold text-[#FFDD2D]">
-                    <Workflow className="w-4 h-4" />
-                    <span>ai-automation</span>
-                  </span>
-                  <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" />
-                </div>
-                <h3 className="text-2xl font-bold mb-2">AI Workflow Automation for Business</h3>
-                <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                  Connect CRM, ERP, and accounting tools to automate lead management, bill-of-lading document processing, and invoice routing across Canadian operations.
-                </p>
+            <Link
+              href="/services/ai-automation"
+              className="group flex flex-col bg-[#EAE7DE] p-6 transition-colors hover:bg-[#E3DFD4] lg:p-9"
+            >
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#5F5D57]">
+                <span className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 bg-[#0D5C59]" aria-hidden />
+                  02 / ai-automation
+                </span>
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </div>
-              <div className="rounded-xl bg-white/5 border border-white/10 p-4 font-mono text-xs text-slate-300 flex items-center justify-between">
+              <h3 className="mt-10 text-2xl font-bold leading-tight md:text-[28px]">
+                AI Workflow Automation for Business
+              </h3>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5F5D57]">
+                Connect CRM, ERP, and accounting tools to automate lead management, bill-of-lading document processing, and invoice routing across Canadian operations.
+              </p>
+              <div className="mt-auto flex items-center justify-between gap-4 border-t border-[#C9C4B6] pt-3 font-mono text-[10px] text-[#5F5D57]">
                 <span>custom AI workflow automation · OCR</span>
-                <span className="text-[#FFDD2D] font-bold">Zero Double-Entry</span>
+                <span className="text-[#0D5C59]">Zero Double-Entry</span>
               </div>
             </Link>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="ca-scroll-reveal grid border-l border-[#D6D2C6] sm:grid-cols-2 lg:grid-cols-4">
             {compactServices.map((svc) => {
               const Icon = svc.icon;
               return (
-                <Link key={svc.slug} href={svc.slug} className="group rounded-[20px] bg-white p-6 border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-sm font-bold text-[#111318] mb-1.5 leading-snug">{svc.title}</h3>
-                    <p className="text-xs text-slate-500 leading-relaxed mb-4">{svc.desc}</p>
+                <Link
+                  key={svc.slug}
+                  href={svc.slug}
+                  className="group flex flex-col border-b border-r border-[#D6D2C6] p-5 transition-colors hover:bg-[#EAE7DE]"
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon className="h-4 w-4 text-[#5F5D57] transition-colors group-hover:text-[#0D5C59]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#B9B5A7] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
-                  <div className="font-mono text-[10px] text-slate-400 pt-3 border-t border-slate-100">{svc.keyword}</div>
+                  <h3 className="mt-6 text-sm font-bold leading-snug">{svc.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5F5D57]">{svc.desc}</p>
+                  <div className="mt-auto border-t border-[#E3DFD4] pt-2.5 font-mono text-[10px] text-[#8A877E]">
+                    {svc.keyword}
+                  </div>
                 </Link>
               );
             })}
@@ -328,326 +486,388 @@ export default function CanadaHubPage() {
         </div>
       </section>
 
-      {/* CITIES MATRIX - Russian enterprise data panel */}
-      <section className="py-20 bg-[#111318] text-white">
-        <div className="container mx-auto px-6 max-w-7xl">
+      {/* ─── CITIES ─── */}
+      <section id="cities" className="border-y border-[#141414] bg-[#EAE7DE] px-4 py-16 md:px-6 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead
+            number="02"
+            label="Cities"
+            title="Five Canadian cities. One engineering standard."
+          >
+            Live city hubs, provincial tax and privacy compliance, and remote delivery from Russia and Pakistan engineering hubs.
+          </SectionHead>
 
-          {/* Section header */}
-          <div className="flex items-start gap-3 mb-14">
-            <span className="mt-2 h-6 w-[3px] rounded-full bg-[#00999E] shrink-0" />
-            <div>
-              <h2 className="font-heading text-3xl md:text-[38px] font-bold tracking-tight">
-                5 Target Canadian Cities
-              </h2>
-              <p className="text-sm text-slate-400 mt-2 font-mono">
-                Provincial tax and privacy compliance matrix · Remote delivery from Russia and Pakistan engineering hubs
-              </p>
-            </div>
-          </div>
-
-          {/* Regina featured row - full width, editorial style */}
-          <div className="mb-6 rounded-2xl border border-[#00999E]/25 bg-[#0C1017] overflow-hidden">
-            <div className="grid lg:grid-cols-[1fr_auto] gap-0">
-              {/* Left content */}
-              <div className="p-8 lg:border-r border-white/[0.06]">
-                <div className="flex flex-wrap items-center gap-4 mb-6">
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-heading text-2xl font-bold text-white">Regina,</span>
-                    <span className="font-heading text-2xl font-bold text-[#FFDD2D]">Saskatchewan</span>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-400">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
+          {/* Regina featured */}
+          <div className="ca-scroll-reveal mt-10 border border-[#141414] border-l-[4px] border-l-[#0D5C59] bg-[#F4F2EC]">
+            <div className="grid lg:grid-cols-[1fr_260px]">
+              <div className="p-6 md:p-8">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                  <h3 className="font-heading text-2xl font-bold">Regina, Saskatchewan</h3>
+                  <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0D5C59]">
+                    <span className="h-1.5 w-1.5 bg-[#0D5C59]" aria-hidden />
                     Live
                   </span>
                 </div>
 
-                {/* Data row */}
-                <div className="grid grid-cols-3 gap-6 mb-6 pb-6 border-b border-white/[0.06]">
-                  <div>
-                    <div className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mb-1">Sales Tax</div>
-                    <div className="text-3xl font-extrabold tabular-nums text-[#FFDD2D]">11%</div>
-                    <div className="text-xs font-mono text-slate-500 mt-1">5% GST + 6% PST</div>
+                <div className="mt-6 grid grid-cols-3 border-y border-[#D6D2C6]">
+                  <div className="py-4 pr-4">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A877E]">Sales Tax</div>
+                    <div className="mt-1 text-3xl font-extrabold tabular-nums">11%</div>
+                    <div className="mt-1 font-mono text-[10px] text-[#5F5D57]">5% GST + 6% PST</div>
                   </div>
-                  <div>
-                    <div className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mb-1">Privacy</div>
-                    <div className="text-lg font-bold text-white">PIPEDA</div>
-                    <div className="text-xs font-mono text-slate-500 mt-1">Federal standard</div>
+                  <div className="border-l border-[#D6D2C6] px-4 py-4">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A877E]">Privacy</div>
+                    <div className="mt-1 text-lg font-bold">PIPEDA</div>
+                    <div className="mt-1 font-mono text-[10px] text-[#5F5D57]">Federal standard</div>
                   </div>
-                  <div>
-                    <div className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mb-1">Primary Sector</div>
-                    <div className="text-lg font-bold text-white">Agribusiness</div>
-                    <div className="text-xs font-mono text-slate-500 mt-1">Mfg. + GTH logistics</div>
+                  <div className="border-l border-[#D6D2C6] px-4 py-4">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A877E]">Primary Sector</div>
+                    <div className="mt-1 text-lg font-bold">Agribusiness</div>
+                    <div className="mt-1 font-mono text-[10px] text-[#5F5D57]">Mfg. + GTH logistics</div>
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-300 leading-relaxed max-w-xl">
+                <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#5F5D57]">
                   Approx. $1B/yr advanced manufacturing and Global Transportation Hub (GTH) legacy ERP modernization.
-                  Regina is AzeemLab's first live Canadian engagement blueprint.
+                  Regina is AzeemLab&apos;s first live Canadian engagement blueprint.
                 </p>
               </div>
 
-              {/* Right CTA panel */}
-              <div className="flex flex-col items-center justify-center gap-5 p-8 bg-[#0A0F14] min-w-[220px]">
-                <div className="text-center">
-                  <div className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mb-2">Blueprint Page</div>
-                  <div className="text-xs text-slate-400 leading-relaxed">Full tech stack, pricing, and research references</div>
-                </div>
+              <div className="flex flex-col justify-center gap-3 border-t border-[#D6D2C6] p-6 lg:border-l lg:border-t-0">
+                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A877E]">Blueprint</div>
+                <Link
+                  href="/canada/regina"
+                  className="group inline-flex items-center justify-between gap-3 bg-[#0D5C59] px-4 py-3 text-sm font-semibold text-[#F4F2EC] transition-colors hover:bg-[#093F3D]"
+                >
+                  <span>Open Regina Hub</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
                 <Link
                   href="/canada/regina/legacy-system-modernization"
-                  className="inline-flex items-center justify-between gap-3 w-full rounded-xl bg-[#00999E] hover:bg-[#007F84] px-5 py-3.5 text-sm font-semibold text-white transition-colors"
+                  className="inline-flex items-center justify-between gap-3 border-b border-[#B9B5A7] pb-1 text-xs font-semibold text-[#5F5D57] transition-colors hover:border-[#0D5C59] hover:text-[#0D5C59]"
                 >
-                  <span>Open Regina Blueprint</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                  <span>Legacy modernization blueprint</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* Phase 2-5 cities - horizontal data table rows */}
-          <div className="rounded-2xl border border-white/[0.06] bg-[#0C1017] overflow-hidden">
-            {/* Table header */}
-            <div className="grid grid-cols-[2fr_1fr_1fr_1.5fr_2fr] gap-0 border-b border-white/[0.08] px-6 py-3">
-              {['City / Province', 'Phase', 'Tax Rate', 'Privacy', 'Primary Focus'].map((h) => (
-                <div key={h} className="text-[10px] font-mono uppercase tracking-widest text-slate-600">{h}</div>
-              ))}
-            </div>
-
-            {/* City rows */}
-            {targetCities.slice(1).map((city, i) => (
-              <div
-                key={city.name}
-                className={`grid grid-cols-[2fr_1fr_1fr_1.5fr_2fr] gap-0 px-6 py-5 items-start ${i < targetCities.slice(1).length - 1 ? 'border-b border-white/[0.05]' : ''
-                  } hover:bg-white/[0.02] transition-colors`}
-              >
-                {/* City name */}
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="h-4 w-[2px] rounded-full shrink-0"
-                      style={{ background: statusColor[city.status] ?? '#666' }}
-                    />
-                    <span className="font-bold text-white text-sm">{city.name}</span>
-                  </div>
-                  <div className="text-xs font-mono text-slate-500 mt-1 ml-[10px]">{city.fullName}</div>
-                </div>
-
-                {/* Phase */}
-                <div>
-                  <span
-                    className="text-xs font-mono font-semibold px-2.5 py-1 rounded-full border"
-                    style={{
-                      color: statusColor[city.status] ?? '#888',
-                      borderColor: `${statusColor[city.status] ?? '#888'}44`,
-                      background: `${statusColor[city.status] ?? '#888'}11`,
-                    }}
-                  >
-                    {city.status}
-                  </span>
-                </div>
-
-                {/* Tax */}
-                <div>
-                  <div className="text-xl font-extrabold tabular-nums text-[#FFDD2D]">{city.tax}</div>
-                  <div className="text-[10px] font-mono text-slate-600 mt-0.5">{city.taxDetail}</div>
-                </div>
-
-                {/* Privacy */}
-                <div className="text-xs font-mono text-slate-400">{city.privacy}</div>
-
-                {/* Focus */}
-                <div className="text-xs text-slate-400 leading-relaxed">{city.focus}</div>
-              </div>
-            ))}
+          {/* City table */}
+          <div className="ca-scroll-reveal mt-6 overflow-x-auto border border-[#141414]">
+            <table className="w-full min-w-[880px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-[#141414] bg-[#F4F2EC]">
+                  {['City / Province', 'Status', 'Tax Rate', 'Privacy', 'Primary Focus'].map((h) => (
+                    <th key={h} className="px-5 py-3 font-mono text-[10px] font-normal uppercase tracking-[0.18em] text-[#5F5D57]">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {targetCities.slice(1).map((city) => (
+                  <tr key={city.name} className="border-b border-[#C9C4B6] transition-colors last:border-b-0 hover:bg-[#F4F2EC]">
+                    <td className="px-5 py-4">
+                      <Link href={city.href ?? '/canada'} className="font-bold transition-colors hover:text-[#0D5C59]">
+                        {city.name}
+                      </Link>
+                      <div className="font-mono text-[10px] text-[#8A877E]">{city.fullName}</div>
+                    </td>
+                    <td className="px-5 py-4">
+                      <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#0D5C59]">
+                        <span className="h-1.5 w-1.5 bg-[#0D5C59]" aria-hidden />
+                        {city.status}
+                      </span>
+                    </td>
+                    <td className="px-5 py-4">
+                      <div className="text-lg font-bold tabular-nums">{city.tax}</div>
+                      <div className="font-mono text-[10px] text-[#8A877E]">{city.taxDetail}</div>
+                    </td>
+                    <td className="px-5 py-4 font-mono text-[11px] text-[#5F5D57]">{city.privacy}</td>
+                    <td className="px-5 py-4 text-xs leading-relaxed text-[#5F5D57]">{city.focus}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      {/* ─── CMA EXPANSION TABLE ─── */}
-      <section className="py-14 bg-white border-b border-slate-200">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      {/* ─── CMA EXPANSION ─── */}
+      <section className="px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="ca-scroll-reveal flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <h2 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-[#111318]">
-                Additional Mid-Sized Canadian CMAs
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#5F5D57]">Index / CMA</div>
+              <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.02em] md:text-3xl">
+                Additional mid-sized Canadian CMAs
               </h2>
-              <p className="text-xs text-slate-500 mt-1">Phase 2 Expansion: 100k to 500k population markets</p>
             </div>
-            <span className="font-mono text-xs text-slate-400 shrink-0">Source: Statistics Canada 2021 Census</span>
+            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A877E]">
+              Phase 2 expansion · 100k to 500k population · StatCan 2021
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-[#F6F7F8] text-xs font-mono uppercase text-slate-400 border-b border-slate-200">
-                  <tr>
-                    <th className="px-6 py-3.5">Census Metropolitan Area</th>
-                    <th className="px-6 py-3.5">2021 CMA Pop.</th>
-                    <th className="px-6 py-3.5">Primary Industrial / Tech Angle</th>
-                    <th className="px-6 py-3.5">Sales Tax</th>
+          <div className="ca-scroll-reveal mt-6 overflow-x-auto border-y border-[#141414]">
+            <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#141414]">
+                  {['Census Metropolitan Area', '2021 CMA Pop.', 'Primary Industrial / Tech Angle', 'Sales Tax'].map((h) => (
+                    <th key={h} className="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-[#5F5D57]">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {expansionCmas.map((row) => (
+                  <tr key={row.city} className="border-b border-[#D6D2C6] transition-colors last:border-b-0 hover:bg-[#EAE7DE]">
+                    <td className="px-4 py-4 font-bold">{row.city}</td>
+                    <td className="px-4 py-4 font-mono text-xs tabular-nums text-[#5F5D57]">{row.pop}</td>
+                    <td className="px-4 py-4 text-xs leading-relaxed text-[#5F5D57]">{row.sector}</td>
+                    <td className="px-4 py-4 font-mono text-[11px] font-semibold text-[#0D5C59]">{row.tax}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── DELIVERY ─── */}
+      <section id="delivery" className="px-4 py-16 md:px-6 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-0">
+            <div className="lg:col-span-7 lg:pr-12">
+              <SectionHead number="03" label="Delivery" title="How we deliver for Canadian clients">
+                A fixed-scope process built for legacy replacement, tax compliance, and source-code ownership.
+              </SectionHead>
+
+              <div className="ca-scroll-reveal mt-8 border-t border-[#141414]">
+                {deliverySteps.map((step) => (
+                  <div key={step.n} className="grid grid-cols-[auto_1fr] gap-6 border-b border-[#D6D2C6] py-6">
+                    <div className="font-mono text-[11px] tabular-nums text-[#8A877E]">{step.n}</div>
+                    <div>
+                      <h3 className="text-lg font-bold">{step.t}</h3>
+                      <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-[#5F5D57]">{step.d}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <aside className="lg:col-span-5 lg:border-l lg:border-[#D6D2C6] lg:pl-10">
+              <div className="ca-scroll-reveal lg:sticky lg:top-24">
+                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#5F5D57]">Market context</div>
+                <h3 className="mt-3 font-heading text-xl font-bold leading-tight md:text-2xl">
+                  Why mid-sized Canadian cities are underserved by enterprise software
+                </h3>
+
+                <div className="mt-6 grid grid-cols-2 border-y border-[#141414]">
+                  {marketStats.map((stat, i) => (
+                    <div
+                      key={stat.label}
+                      className={[
+                        'p-4',
+                        i % 2 === 0 ? 'border-r border-[#D6D2C6]' : '',
+                        i >= 2 ? 'border-t border-[#D6D2C6]' : '',
+                      ].join(' ')}
+                    >
+                      <div className="text-2xl font-extrabold tabular-nums text-[#0D5C59]">{stat.val}</div>
+                      <div className="mt-1 text-[11px] leading-tight text-[#5F5D57]">{stat.label}</div>
+                      <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#8A877E]">{stat.src}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-6 font-mono text-[10px] uppercase tracking-[0.22em] text-[#5F5D57]">Delivery SLA</div>
+                <dl className="mt-2 divide-y divide-[#D6D2C6] border-b border-[#D6D2C6]">
+                  {slaRows.map((row) => (
+                    <div key={row.label} className="flex items-center justify-between gap-4 py-2 text-xs">
+                      <dt className="text-[#5F5D57]">{row.label}</dt>
+                      <dd className="font-mono font-semibold tabular-nums">{row.val}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="mt-6 font-mono text-[10px] uppercase tracking-[0.22em] text-[#5F5D57]">Core stack</div>
+                <p className="mt-2 font-mono text-[11px] leading-relaxed text-[#5F5D57]">
+                  Next.js 15 · TypeScript · PostgreSQL · Tailwind CSS · Framer Motion · OpenAI API · Vercel · AWS S3
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── PRICING ─── */}
+      <section id="pricing" className="border-t border-[#141414] px-4 py-16 md:px-6 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead number="04" label="Pricing / CAD" title="Clear starting prices for Canadian projects">
+            One-time, milestone-based pricing in Canadian dollars. Every engagement starts with a written scope, so you know what is included before work begins.
+          </SectionHead>
+
+          <div className="ca-scroll-reveal mt-10 grid border-t border-[#141414] lg:grid-cols-3">
+            {packageTiers.map((tier, i) => (
+              <div
+                key={tier.name}
+                className={[
+                  'flex flex-col p-6 md:p-8',
+                  i > 0 ? 'border-t border-[#D6D2C6] lg:border-l lg:border-t-0' : '',
+                  tier.featured ? 'bg-[#EAE7DE]' : '',
+                ].join(' ')}
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-xl font-bold">{tier.name}</h3>
+                  {tier.featured && (
+                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#0D5C59]">
+                      Recommended
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2 min-h-[48px] text-sm leading-relaxed text-[#5F5D57]">{tier.tagline}</p>
+
+                <div className="mt-6">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A877E]">{tier.priceLabel}</div>
+                  <div className="mt-1 text-4xl font-extrabold tracking-tight tabular-nums">{formatCad(tier.price)}</div>
+                </div>
+
+                <ul className="mt-6 space-y-2.5 text-sm text-[#5F5D57]">
+                  {tier.includes.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D5C59]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  href="/contact"
+                  className={[
+                    'group mt-8 inline-flex items-center justify-between gap-3 px-5 py-3.5 text-sm font-semibold transition-colors',
+                    tier.featured
+                      ? 'bg-[#0D5C59] text-[#F4F2EC] hover:bg-[#093F3D]'
+                      : 'border border-[#141414] text-[#141414] hover:bg-[#141414] hover:text-[#F4F2EC]',
+                  ].join(' ')}
+                >
+                  <span>Discuss this package</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          <div className="ca-scroll-reveal mt-8 grid gap-6 lg:grid-cols-[1fr_300px]">
+            <div className="overflow-x-auto border-y border-[#141414]">
+              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-[#141414]">
+                    {['Service', 'Starting from', 'Typical range'].map((h) => (
+                      <th key={h} className="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-[#5F5D57]">
+                        {h}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-700">
-                  {expansionCmas.map((row) => (
-                    <tr key={row.city} className="hover:bg-[#F6F7F8]/60 transition-colors">
-                      <td className="px-6 py-4 font-bold text-[#111318]">{row.city}</td>
-                      <td className="px-6 py-4 font-mono tabular-nums text-slate-500">{row.pop}</td>
-                      <td className="px-6 py-4 text-slate-600">{row.sector}</td>
-                      <td className="px-6 py-4 font-mono text-xs font-semibold text-[#00999E]">{row.tax}</td>
+                <tbody>
+                  {serviceBands.map((band) => (
+                    <tr key={band.slug} className="border-b border-[#D6D2C6] transition-colors last:border-b-0 hover:bg-[#EAE7DE]">
+                      <td className="px-4 py-4">
+                        <Link href={`/services/${band.slug}`} className="font-bold transition-colors hover:text-[#0D5C59]">
+                          {band.label}
+                        </Link>
+                        <div className="mt-0.5 text-xs text-[#8A877E]">{band.note}</div>
+                      </td>
+                      <td className="px-4 py-4 whitespace-nowrap font-mono font-semibold">{formatCad(band.starter)}</td>
+                      <td className="px-4 py-4 whitespace-nowrap font-mono text-xs text-[#5F5D57]">{band.range}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+
+            <aside className="flex flex-col border border-[#141414] p-6">
+              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A877E]">Ongoing care</div>
+              <h3 className="mt-2 text-lg font-bold">{carePlan.label}</h3>
+              <div className="mt-1 text-3xl font-extrabold tabular-nums">
+                {formatCad(carePlan.price)}
+                <span className="text-sm font-normal text-[#8A877E]"> /mo</span>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-[#5F5D57]">{carePlan.note}</p>
+              <Link
+                href="/contact"
+                className="group mt-auto inline-flex w-full items-center justify-between gap-3 border border-[#141414] px-4 py-3 text-sm font-semibold transition-colors hover:bg-[#141414] hover:text-[#F4F2EC]"
+              >
+                <span>Ask about a care plan</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </aside>
           </div>
+
+          <p className="mt-5 max-w-3xl text-xs leading-relaxed text-[#8A877E]">{pricingFootnote}</p>
         </div>
       </section>
 
-      {/* DELIVERY PROCESS - Vertical timeline */}
-      <section className="py-20 bg-[#F6F7F8]">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="grid gap-12 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-7">
-              <h2 className="font-heading text-3xl font-bold text-[#111318] mb-8">
-                How We Deliver for Canadian Clients
-              </h2>
+      {/* ─── FAQ ─── */}
+      <section id="faq" className="border-t border-[#D6D2C6] px-4 py-16 md:px-6">
+        <div className="mx-auto max-w-4xl">
+          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#5F5D57]">05 / FAQ</div>
+          <h2 className="mt-3 font-heading text-3xl font-bold tracking-[-0.03em] md:text-[40px]">
+            Frequently Asked Questions
+          </h2>
 
-              <div className="space-y-0">
-                {[
-                  { n: '01', t: 'Discover', d: 'Audit legacy SQL/ERP schemas, provincial tax rules, and operational bottlenecks in a fixed-scope 48h analysis.', icon: Search },
-                  { n: '02', t: 'Design', d: 'Build responsive prototypes, RBAC data models, and zero-downtime API bridges reviewed before a line of production code is written.', icon: Layers },
-                  { n: '03', t: 'Develop', d: 'Ship Next.js, PostgreSQL, and AI workflow automation with automated regression tests and weekly milestones.', icon: Code2 },
-                  { n: '04', t: 'Deploy', d: 'Launch with team training, documentation, and 100% Git repository handover. No lock-in. No monthly seat fees.', icon: Clock },
-                ].map((step, i, arr) => {
-                  const Icon = step.icon;
-                  return (
-                    <div key={step.n} className="flex gap-5">
-                      <div className="flex flex-col items-center">
-                        <div className="w-10 h-10 rounded-full bg-[#111318] flex items-center justify-center shrink-0">
-                          <Icon className="w-4 h-4 text-white" />
-                        </div>
-                        {i < arr.length - 1 && <div className="w-px flex-1 bg-slate-300 my-2" style={{ minHeight: 32 }} />}
-                      </div>
-                      <div className="pb-8">
-                        <div className="flex items-baseline gap-2 mb-1">
-                          <span className="font-mono text-[11px] text-slate-400 tabular-nums">{step.n}</span>
-                          <h3 className="text-base font-bold text-[#111318]">{step.t}</h3>
-                        </div>
-                        <p className="text-sm text-slate-600 leading-relaxed">{step.d}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Canadian SMB Market Data Panel */}
-            <div className="lg:col-span-5 rounded-[24px] bg-[#111318] text-white p-7 space-y-6 sticky top-24">
-
-              {/* Header */}
-              <div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2">Canadian SMB Market Context</div>
-                <h3 className="text-lg font-bold text-white leading-tight">
-                  Why Mid-Sized Canadian Cities Are Underserved by Enterprise Software
-                </h3>
-              </div>
-
-              {/* Key market stats */}
-              <div className="grid grid-cols-2 gap-px bg-white/[0.06] rounded-xl overflow-hidden border border-white/[0.06]">
-                {[
-                  { val: '1.19M', label: 'Canadian SMBs with 10-499 employees', src: 'StatCan 2023' },
-                  { val: '62%', label: 'Still rely on on-premise ERP or spreadsheets', src: 'IDC Canada 2024' },
-                  { val: '$4.2B', label: 'Canadian SMB software spend projected 2026', src: 'IDC Canada' },
-                  { val: '38%', label: 'SMBs outside Toronto/Vancouver/Montreal', src: 'StatCan CMA data' },
-                ].map((stat) => (
-                  <div key={stat.label} className="bg-[#181B22] p-4">
-                    <div className="text-2xl font-extrabold tabular-nums text-[#FFDD2D]">{stat.val}</div>
-                    <div className="text-[11px] text-slate-400 leading-tight mt-1">{stat.label}</div>
-                    <div className="text-[10px] font-mono text-slate-600 mt-1">{stat.src}</div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Delivery SLA table */}
-              <div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-3">Delivery SLA for Canadian Clients</div>
-                <div className="space-y-2">
-                  {[
-                    { label: 'Proposal turnaround', val: '48 hours', color: '#00999E' },
-                    { label: 'Sprint cadence', val: '2 weeks', color: '#00999E' },
-                    { label: 'Time-zone overlap (CST)', val: '4h daily', color: '#00999E' },
-                    { label: 'Bug response SLA', val: '< 24h', color: '#FFDD2D' },
-                    { label: 'Code handover', val: 'Every milestone', color: '#FFDD2D' },
-                  ].map((row) => (
-                    <div key={row.label} className="flex items-center justify-between gap-4 text-xs border-b border-white/[0.05] pb-2 last:border-0">
-                      <span className="text-slate-400">{row.label}</span>
-                      <span className="font-mono font-bold tabular-nums" style={{ color: row.color }}>{row.val}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Tech stack tags */}
-              <div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-3">Core Tech Stack</div>
-                <div className="flex flex-wrap gap-2">
-                  {['Next.js 15', 'TypeScript', 'PostgreSQL', 'Tailwind CSS', 'Framer Motion', 'OpenAI API', 'Vercel', 'AWS S3'].map((tag) => (
-                    <span key={tag} className="rounded-lg bg-white/5 border border-white/[0.08] px-2.5 py-1 text-[11px] font-mono text-slate-400">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── FAQs ─── */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-6 max-w-4xl">
-          <h2 className="font-heading text-3xl font-bold text-[#111318] mb-8">Frequently Asked Questions</h2>
-          <div className="space-y-3">
+          <div className="ca-scroll-reveal mt-8 border-t border-[#141414]">
             {faqs.map((faq) => (
-              <details key={faq.question} className="rounded-2xl bg-[#F6F7F8] px-6 py-4 group border border-transparent hover:border-slate-200 transition-colors">
-                <summary className="cursor-pointer list-none font-semibold text-sm md:text-base text-[#111318] flex items-center justify-between gap-4">
-                  <span>{faq.question}</span>
-                  <span className="w-7 h-7 rounded-full bg-[#111318] text-white flex items-center justify-center shrink-0">
-                    <Plus className="w-4 h-4 transition-transform duration-200 group-open:rotate-45" />
+              <details key={faq.question} className="group border-b border-[#D6D2C6]">
+                <summary className="grid cursor-pointer list-none grid-cols-[auto_1fr_auto] items-center gap-4 py-5">
+                  <span className="font-mono text-[10px] text-[#8A877E]">Q</span>
+                  <span className="text-sm font-semibold md:text-base">{faq.question}</span>
+                  <span className="flex h-7 w-7 items-center justify-center border border-[#141414]">
+                    <Plus className="h-3.5 w-3.5 transition-transform duration-200 group-open:rotate-45" />
                   </span>
                 </summary>
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed pr-10">{faq.answer}</p>
+                <p className="pb-5 pl-8 pr-10 text-sm leading-relaxed text-[#5F5D57]">{faq.answer}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── CTA BLOCK ─── */}
-      <section className="pb-20 px-6">
-        <div className="container mx-auto max-w-7xl">
-          <div className="rounded-[28px] bg-[#FFDD2D] p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 text-[#111318]">
-            <div className="max-w-2xl">
-              <div className="font-mono text-xs font-bold uppercase tracking-wider mb-3 opacity-60">
-                AzeemLab Canada · 48h Fixed-Milestone Proposal
+      {/* ─── CTA ─── */}
+      <section id="contact" className="px-4 pb-20 md:px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="ca-scroll-reveal border border-[#0D5C59] bg-[#0D5C59] px-6 py-10 text-[#F4F2EC] md:px-12 md:py-12">
+            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+              <div className="max-w-2xl">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F4F2EC]/60">
+                  AzeemLab Canada · 48h Fixed-Milestone Proposal
+                </div>
+                <h2 className="mt-4 font-heading text-3xl font-bold leading-[1.04] tracking-[-0.03em] md:text-[40px]">
+                  Your Regina ERP audit or Moncton bilingual portal starts with a 48-hour scoping call.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#F4F2EC]/75 md:text-base">
+                  We review your legacy stack, map provincial tax and privacy requirements, and return a fixed-price milestone plan in CAD. No open-ended retainer, no seat fees.{' '}
+                  <Link href="/process" className="font-semibold text-[#F4F2EC] underline decoration-[#F4F2EC]/40 underline-offset-4 hover:decoration-[#F4F2EC]">See our engineering process</Link>{' '}
+                  or{' '}
+                  <Link href="/canada/regina/legacy-system-modernization" className="font-semibold text-[#F4F2EC] underline decoration-[#F4F2EC]/40 underline-offset-4 hover:decoration-[#F4F2EC]">read the Regina modernization blueprint</Link>.
+                </p>
               </div>
-              <h2 className="font-heading text-3xl md:text-[38px] font-extrabold tracking-tight mb-3 leading-tight">
-                Your Regina ERP audit or Moncton bilingual portal starts with a 48-hour scoping call.
-              </h2>
-              <p className="text-sm md:text-base opacity-80 leading-relaxed">
-                We review your legacy stack, map provincial tax and privacy requirements, and return a fixed-price milestone plan. No open-ended retainer, no seat fees.{' '}
-                <Link href="/process" className="font-bold underline">See our engineering process</Link>{' '}
-                or{' '}
-                <Link href="/canada/regina/legacy-system-modernization" className="font-bold underline">read the Regina modernization blueprint</Link>.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-[#111318] hover:bg-slate-800 px-7 py-4 text-sm font-semibold text-white transition-colors">
-                <span>Contact AzeemLab</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link href="/services" className="inline-flex items-center gap-2 rounded-xl bg-white/80 hover:bg-white px-7 py-4 text-sm font-semibold text-[#111318] transition-colors">
-                <span>All Services</span>
-              </Link>
+              <div className="flex flex-wrap gap-3 lg:shrink-0">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-3 bg-[#F4F2EC] px-6 py-3.5 text-sm font-semibold text-[#0D5C59] transition-colors hover:bg-white"
+                >
+                  <span>Contact AzeemLab</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-3 border border-[#F4F2EC]/50 px-6 py-3.5 text-sm font-semibold text-[#F4F2EC] transition-colors hover:border-[#F4F2EC] hover:bg-[#F4F2EC] hover:text-[#0D5C59]"
+                >
+                  <span>All Services</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>

@@ -5,10 +5,14 @@ export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.
 export const absoluteUrl = (path: string) => new URL(path, `${siteUrl}/`).href;
 
 export function createPageMetadata(path: string, title: string, description: string, image = '/og-image.png'): Metadata {
+  const isCanada = /(?:^|\/)canada(?:\/|$)/.test(path);
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(isCanada ? { languages: { 'en-CA': absoluteUrl(path) } } : {}),
+    },
     openGraph: { title, description, url: path, siteName: 'AzeemLab', type: 'website', images: [image] },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   };

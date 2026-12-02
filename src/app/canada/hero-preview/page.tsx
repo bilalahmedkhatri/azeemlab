@@ -38,12 +38,12 @@ export default function HeroPreviewPage() {
     <div className="min-h-screen bg-[#F0F2F5] py-16 px-4 md:px-8">
       {/* Header */}
       <div className="max-w-7xl mx-auto mb-14">
-        <div className="rounded-2xl bg-[#111318] text-white px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="rounded-2xl bg-blue-50 text-white px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="font-mono text-xs text-slate-400 uppercase tracking-widest mb-1">Internal Preview · Not Indexed</div>
             <h1 className="text-2xl font-bold">Canada Hero — 3 Variants</h1>
             <p className="text-sm text-slate-400 mt-1">
-              Review all three options below. Tell AzeemLab which variant to activate on <code className="text-[#FFDD2D]">/en/canada</code>.
+              Review all three options below. Tell AzeemLab which variant to activate on <code className="text-blue-500">/en/canada</code>.
             </p>
           </div>
           <div className="font-mono text-xs text-slate-500 shrink-0">

@@ -2,6 +2,10 @@ import type { CaseStudy } from '@/types';
 
 export type PortfolioSection = [string, string];
 
+export function stripPortfolioLinks(text: string): string {
+  return text.replace(/\[([^\]]+)\]\s*\([^)]+\)/g, '$1');
+}
+
 const sharedBlocks: Array<[string, string]> = [
   ['The brief in context', 'A case study is easier to understand when the starting point is specific. We describe the audience, the existing experience, the operational pressure and the decision the product needed to support. This keeps the project connected to a real business situation instead of presenting a collection of screens without a reason. It also gives a future team a useful reference when the product changes. The brief records what was known at the start, what needed investigation and which assumptions could affect delivery.'],
   ['How the problem was investigated', 'We reviewed the current journey, spoke through the main user tasks and separated symptoms from causes. A slow page might be a content, image or rendering problem; a weak conversion rate might be a trust, message or form problem. The investigation used representative examples and focused on the points where a user, operator or owner had to stop and guess. Findings were turned into decisions that could be reviewed before implementation, which reduced the risk of polishing the wrong part of the experience.'],

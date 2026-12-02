@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Card } from '@/components/ui/Card';
 import { caseStudies } from '@/lib/data';
+import { stripPortfolioLinks } from '@/lib/portfolio-content';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
 import { ArrowRight, TrendingUp, Award, ExternalLink } from 'lucide-react';
 
@@ -95,7 +96,7 @@ export default function PortfolioPage() {
                       </h3>
 
                       <p className="text-muted-foreground mb-6 line-clamp-2 leading-relaxed">
-                        {caseStudy.challenge}
+                        {stripPortfolioLinks(caseStudy.challenge)}
                       </p>
 
                       {/* Results Preview */}

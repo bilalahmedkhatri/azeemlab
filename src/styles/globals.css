@@ -190,6 +190,30 @@ h1,h2,h3,h4,h5,h6 {
 }
 .animate-fade-up { animation: fade-up .7s ease-out both; }
 
+/* Canada editorial page: native CSS reveals, no JS bundle */
+@keyframes ca-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ca-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ca-hero-in { animation: ca-rise .8s cubic-bezier(.22, 1, .36, 1) both; }
+  .ca-rule { transform-origin: left center; animation: ca-draw .9s cubic-bezier(.22, 1, .36, 1) both; }
+  @supports (animation-timeline: view()) {
+    .ca-scroll-reveal {
+      animation: ca-rise .8s cubic-bezier(.22, 1, .36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ca-hero-in, .ca-rule, .ca-scroll-reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
 :focus-visible { outline: 2px solid #476cff; outline-offset: 4px; }
 .skip-link { position: fixed; top: 10px; left: 10px; transform: translateY(-160%); z-index: 100; background: white; color: #17191d; padding: 10px 18px; border-radius: 8px; }
 .skip-link:focus { transform: translateY(0); }

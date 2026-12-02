@@ -10,7 +10,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 export function HeroVariantC() {
   return (
-    <div className="relative w-full overflow-hidden rounded-[28px] min-h-[520px] flex items-center bg-[#111318]">
+    <div className="relative w-full overflow-hidden rounded-[28px] min-h-[520px] flex items-center bg-blue-50">
 
       {/* Right panel - real hero image */}
       <div className="absolute right-0 top-0 bottom-0 w-full md:w-[55%] overflow-hidden rounded-r-[28px]">

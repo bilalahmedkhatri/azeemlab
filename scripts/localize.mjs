@@ -12,10 +12,10 @@ const catalogDir = path.join(root, 'translations');
 const locales = ['en', 'ru', 'nl', 'fr', 'es', 'pt-BR', 'zh-Hans', 'ko', 'ja'];
 const targetLanguages = { ru: 'ru', nl: 'nl', fr: 'fr', es: 'es', 'pt-BR': 'pt', 'zh-Hans': 'zh-CN', ko: 'ko', ja: 'ja' };
 const glossary = ['AzeemLab', 'Azeem Lab', 'azeemlab', 'Next.js', 'GreenLife', 'SmartConcierge', 'QuantumLeap', 'AI Letter Generator', 'LinkedIn', 'Facebook', 'Instagram', 'WhatsApp', 'OpenAI', 'ChatGPT', 'Gemini', 'Perplexity'];
-const protectedTokens = text => [...glossary.filter(term => text.includes(term)), ...(text.match(/\b\d{1,2}(?:am|pm)\b/gi) || []), ...(text.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || [])].sort((a, b) => b.length - a.length);
+const protectedTokens = text => [...glossary.filter(term => text.includes(term)), ...(text.match(/\/services\/[a-z0-9-]+/gi) || []), ...(text.match(/\b\d{1,2}(?:am|pm)\b/gi) || []), ...(text.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || [])].sort((a, b) => b.length - a.length);
 const numericPattern = /\d+(?:[.,]\d+|[ \u00a0\u202f]\d{3}(?!\d))*(?:\s*%|\+)?/g;
 const numbers = text => text.replace(/XQH\d+QX/g, '').match(numericPattern)?.map(n => n.replace(/\s/g, '')) || [];
-const contentLibs = new Set(['data.ts', 'navigation.ts', 'visuals.ts', 'site.ts', 'schema.ts', 'service-content.ts', 'portfolio-content.ts', 'search-content.ts']);
+const contentLibs = new Set(['data.ts', 'navigation.ts', 'visuals.ts', 'site.ts', 'schema.ts', 'service-content.ts', 'portfolio-content.ts', 'search-content.ts', 'canada-cities.ts']);
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
 const files = walk(src).filter(f => {
   const rel = path.relative(src, f).replaceAll('\\', '/');
@@ -224,3 +224,25 @@ for (const locale of locales) {
   fs.writeFileSync(path.join(out, locale, 'registry.ts'), `export const pageLoaders = {\n${entries.join('\n')}\n};\nexport const layoutLoaders = {\n${layouts.join('\n')}\n};\n`);
 }
 console.log(`Compiled ${locales.length} isolated locales from ${files.length} shared source modules; ${Object.keys(catalog).length} messages per locale.`);
+
+// Dev mode: regenerate src/generated on source edits and keep `next dev` running,
+// so source changes show up without restarting the server.
+if (process.argv.includes('--watch')) {
+  const { spawn, spawnSync } = await import('node:child_process');
+  const nextBin = path.join(root, 'node_modules', 'next', 'dist', 'bin', 'next');
+  const next = spawn(process.execPath, [nextBin, 'dev'], { stdio: 'inherit' });
+  let pending;
+  const rebuild = () => { clearTimeout(pending); pending = setTimeout(() => spawnSync(process.execPath, [process.argv[1]], { stdio: 'inherit' }), 250); };
+  fs.watch(src, { recursive: true }, (_event, filename) => {
+    const rel = String(filename || '').replaceAll('\\', '/');
+    if (!rel || rel.startsWith('generated/') || !/\.(?:tsx?|css)$/.test(rel)) return;
+    rebuild();
+  });
+  fs.watch(catalogDir, (_event, filename) => {
+    if (filename && filename !== 'en.json' && filename.endsWith('.json')) rebuild();
+  });
+  const stop = () => { next.kill('SIGINT'); setTimeout(() => process.exit(0), 500); };
+  process.on('SIGINT', stop);
+  process.on('SIGTERM', stop);
+  next.on('exit', code => process.exit(code ?? 0));
+}

@@ -20,7 +20,7 @@ export function CanadaHeroAnimations() {
       {floatingBoxes.map((box, i) => (
         <motion.div
           key={i}
-          className="absolute rounded-[4px] border border-[#111318]/[0.07] bg-[#111318]/[0.03]"
+          className="absolute rounded-[4px] border border-[#111318]/[0.07] bg-blue-50/[0.03]"
           style={{
             width: box.w,
             height: box.h,
