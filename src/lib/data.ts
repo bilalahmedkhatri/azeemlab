@@ -1516,6 +1516,7 @@ export const blogPosts = [
       { text: 'QuantumLeap AI platform case study', href: '/portfolio/quantumleap-ai-platform' },
       { text: 'GreenLife mobile results', href: '/portfolio/greenlife-ecommerce' },
       { text: 'front end development service', href: '/services/web-design' },
+      { text: 'responsive web portals for Canadian SMBs', href: '/canada' },
     ],
   },
   {
@@ -1568,6 +1569,7 @@ export const blogPosts = [
       { text: 'our AI integration services', href: '/services/ai-integrations' },
       { text: 'SmartConcierge AI chatbot case study', href: '/portfolio/smartconcierge-ai-chatbot' },
       { text: 'AI Letter Generator -live AI product', href: '/portfolio/ai-letter-generator' },
+      { text: 'AI integration and custom software delivery in Canada', href: '/canada' },
     ],
     // Structured FAQ within post -each Q targets a long-tail variant
     faqSection: [
@@ -1664,6 +1666,8 @@ export const blogPosts = [
       { text: 'LinkedIn automation bot case study', href: '/portfolio/linkedin-automation-bot' },
       { text: 'social media automation suite', href: '/portfolio/social-media-automation-suite' },
       { text: 'AI automation services', href: '/services/ai-automation' },
+      { text: 'custom software and AI workflow automation for Canadian SMBs', href: '/canada' },
+      { text: 'Regina legacy ERP and system modernization blueprint', href: '/canada/regina/legacy-system-modernization' },
     ],
     faqSection: [
       { q: 'What business tasks are best suited to AI automation?', a: 'High-frequency, rule-based tasks with some variability: customer support, lead follow-up, social posting, invoice processing, data entry, and reporting.' },
@@ -1696,6 +1700,7 @@ export const blogPosts = [
       { text: 'about AzeemLab', href: '/about' },
       { text: 'SmartConcierge chatbot results', href: '/portfolio/smartconcierge-ai-chatbot' },
       { text: 'QuantumLeap AI platform', href: '/portfolio/quantumleap-ai-platform' },
+      { text: 'Canada regional engineering and fixed-milestone delivery hub', href: '/canada' },
     ],
     ctaText: 'Book a Free AI Consultation',
     ctaHref: '/contact',

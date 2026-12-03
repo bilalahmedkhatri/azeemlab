@@ -255,12 +255,12 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {/* Location Links (NEW) */}
-      {service.locationPages && service.locationPages.length > 0 && (
+      {(service.locationPages?.length || ['web-design', 'ai-automation', 'ai-integrations', 'seo', 'ecommerce', 'branding'].includes(slug)) && (
         <section id="locations" className="py-24 border-t border-gray-100">
           <div className="container mx-auto px-6 text-center">
             <h2 className="text-3xl font-bold mb-12">Available in Your City</h2>
             <div className="flex flex-wrap justify-center gap-4">
-              {service.locationPages.map((loc) => (
+              {service.locationPages?.map((loc) => (
                 <Link
                   key={loc.slug}
                   href={`/services/${slug}/${loc.slug}`}
@@ -270,6 +270,22 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   {loc.city}
                 </Link>
               ))}
+              <Link
+                href="/canada"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-gray-200 hover:border-accent hover:text-accent transition-all font-semibold shadow-sm"
+              >
+                <Globe className="w-4 h-4" />
+                Canada SMB Solutions Hub
+              </Link>
+              {['web-design', 'ai-automation', 'ai-integrations', 'seo'].includes(slug) && (
+                <Link
+                  href="/canada/regina/legacy-system-modernization"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-gray-200 hover:border-accent hover:text-accent transition-all font-semibold shadow-sm"
+                >
+                  <MapPin className="w-4 h-4" />
+                  Regina, SK Legacy Modernization
+                </Link>
+              )}
             </div>
           </div>
         </section>

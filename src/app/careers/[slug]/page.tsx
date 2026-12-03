@@ -218,6 +218,17 @@ export default async function CareerDetailPage({ params }: PageProps) {
                   </span>{' '}
                   {job.targetIndustries.join(', ')}.
                 </p>
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-700">
+                  Explore our{' '}
+                  <Link href="/canada" className="font-semibold text-sky-700 underline underline-offset-4 hover:text-sky-900">
+                    Canada custom software and AI automation hub
+                  </Link>{' '}
+                  and our{' '}
+                  <Link href="/canada/regina/legacy-system-modernization" className="font-semibold text-sky-700 underline underline-offset-4 hover:text-sky-900">
+                    Regina legacy system modernization blueprint
+                  </Link>{' '}
+                  to see how AzeemLab structures fixed-milestone delivery for Canadian SMBs.
+                </p>
               </section>
 
               <section className={sectionClass}>
