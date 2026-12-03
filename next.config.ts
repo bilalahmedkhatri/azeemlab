@@ -7,8 +7,8 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   async redirects() {
     return [
-      { source: '/about-us', destination: '/about', permanent: true },
-      { source: '/services/seo-marketing', destination: '/services/seo', permanent: true },
+      { source: '/about-us', destination: '/en/about', permanent: true },
+      { source: '/services/seo-marketing', destination: '/en/services/seo', permanent: true },
     ];
   },
   images: {

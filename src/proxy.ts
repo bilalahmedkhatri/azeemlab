@@ -45,12 +45,22 @@ export function proxy(request: NextRequest) {
     headers.set('x-azeemlab-locale', segment);
     return NextResponse.next({ request: { headers } });
   }
-  const locale = detectLocale(request.cookies.get('AZEEMLAB_LOCALE')?.value, process.env.VERCEL === '1' ? request.headers.get('x-vercel-ip-country') : null, request.headers.get('accept-language') || '');
+  const isBot = CRAWLER.test(request.headers.get('user-agent') || '');
+  const locale = isBot
+    ? 'en'
+    : detectLocale(
+        request.cookies.get('AZEEMLAB_LOCALE')?.value,
+        process.env.VERCEL === '1' ? request.headers.get('x-vercel-ip-country') : null,
+        request.headers.get('accept-language') || ''
+      );
   const url = request.nextUrl.clone();
   url.pathname = localizedPath(locale, path);
-  const response = NextResponse.redirect(url, 307);
-  response.headers.set('Cache-Control', 'private, no-store');
-  response.headers.set('Vary', 'Cookie, Accept-Language, X-Vercel-IP-Country');
+  const isPermanentCanonical = isBot || (locale === 'en' && !request.cookies.get('AZEEMLAB_LOCALE')?.value);
+  const response = NextResponse.redirect(url, isPermanentCanonical ? 308 : 307);
+  if (!isPermanentCanonical) {
+    response.headers.set('Cache-Control', 'private, no-store');
+    response.headers.set('Vary', 'Cookie, Accept-Language, X-Vercel-IP-Country');
+  }
   return response;
 }
 export const config = { matcher: ['/((?!api(?:/|$)|_next(?:/|$)|.*\\.[^/]+$).*)'] };
