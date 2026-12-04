@@ -78,14 +78,25 @@ export async function listPosts(locale: string, page = 1, pageSize = blogConfig.
   return { posts: rows.slice(0, size), hasNext: rows.length > size && boundedPage < blogConfig.maxPage, page: boundedPage };
 }
 
+function normalizeSlug(raw: string): string | null {
+  if (!raw || raw.length > 600) return null;
+  try {
+    const decoded = decodeURIComponent(raw);
+    return decoded && decoded.length <= 200 ? decoded : null;
+  } catch {
+    return null;
+  }
+}
+
 // React cache only deduplicates within one server request. No cross-request
 // content cache can continue exposing a post after an admin unpublishes it.
 export const getPost = cache(async (locale: string, slug: string) => {
-  if (!supported(locale) || !slug || slug.length > 200) return null;
+  const normalizedSlug = normalizeSlug(slug);
+  if (!supported(locale) || !normalizedSlug) return null;
   await connection();
   return readQuery(async sql => {
     const rows = await sql.unsafe(`SELECT ${projection}, p.content_json ${joins}
-      WHERE p.status = 'published' AND p.locale = $1 AND p.slug = $2 LIMIT 1`, [locale, slug]) as unknown as PostRow[];
+      WHERE p.status = 'published' AND p.locale = $1 AND p.slug = $2 LIMIT 1`, [locale, normalizedSlug]) as unknown as PostRow[];
     const post = rows[0];
     if (!post) return null;
     const document = validateDocument(post.content_json, post.content_schema_version);

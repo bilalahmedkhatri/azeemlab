@@ -34,7 +34,7 @@ export function database() {
     globalDb.azeemlabBlogSql = postgres(connection, {
       prepare: false,
       max: pooled ? 3 : 5,
-      connect_timeout: 5,
+      connect_timeout: 15,
       idle_timeout: 20,
       max_lifetime: 300,
       ssl: ssl ? 'verify-full' : false,

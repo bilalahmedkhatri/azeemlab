@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Available in Canada Only | Azeem Lab</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #111827;
+      --accent-hover: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-link {
+      font-size: 0.925rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 620px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 36px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 540px) {
+      .card {
+        padding: 28px 22px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="https://www.azeemlab.com" class="brand">Azeem Lab</a>
+      <a href="https://www.azeemlab.com/services" class="nav-link">Services</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="page-title">
+      <h1 id="page-title">Available in Canada Only</h1>
+      <p class="description">
+        This page is tailored specifically for businesses and clients located in Canada,
+        including regional pricing, compliance notes, and local delivery details.
+        You can still explore Azeem Lab’s main website or reach out to our team for general
+        and international inquiries.
+      </p>
+      <p class="note">
+        Accessing from Canada? If you are using a VPN or your region was detected incorrectly,
+        try disabling your VPN or refreshing the page.
+      </p>
+      <div class="actions">
+        <a href="https://www.azeemlab.com" class="btn btn-primary">Go to Azeem Lab Home</a>
+        <a href="https://www.azeemlab.com/contact" class="btn btn-secondary">Contact Our Team</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Azeem Lab. All rights reserved.
+  </footer>
+</body>
+</html>
