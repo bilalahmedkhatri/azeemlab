@@ -101,7 +101,7 @@ export default function ReginaLegacyModernizationPage() {
         '@id': `${absoluteUrl('/en')}#organization`,
         name: 'AzeemLab',
         url: absoluteUrl('/en'),
-        email: 'contact@azeemlab.com',
+        email: 'merceralexrusskie@gmail.com',
         description:
           'Remote-first digital engineering agency delivering custom software development, legacy application modernization, AI workflow automation, and CRM/ERP integrations.',
         areaServed: {
@@ -259,7 +259,7 @@ export default function ReginaLegacyModernizationPage() {
                     </div>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed pt-1">
-                    <strong>Service-Area Disclosure:</strong> AzeemLab serves Regina remotely (<span className="font-mono">contact@azeemlab.com</span>) and does not maintain a physical Saskatchewan office.
+                    <strong>Service-Area Disclosure:</strong> AzeemLab serves Regina remotely (<span className="font-mono">merceralexrusskie@gmail.com</span>) and does not maintain a physical Saskatchewan office.
                   </p>
                 </div>
               </div>

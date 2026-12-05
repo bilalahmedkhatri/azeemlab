@@ -36,7 +36,7 @@ export function CityServiceContent({
           '@type': 'Organization',
           name: 'AzeemLab',
           url: absoluteUrl('/en'),
-          email: 'contact@azeemlab.com',
+          email: 'merceralexrusskie@gmail.com',
         },
         areaServed: {
           '@type': 'City',

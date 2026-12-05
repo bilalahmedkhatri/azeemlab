@@ -133,7 +133,7 @@ const processSteps = [
     icon: <PenLine className="w-6 h-6" />,
     title: "Pitch Your Idea",
     description:
-      "Send your topic idea and a brief outline to editorial@azeemlab.com. We review all pitches within 3 business days.",
+      "Send your topic idea and a brief outline to merceralexrusskie@gmail.com. We review all pitches within 3 business days.",
   },
   {
     number: "02",
@@ -165,9 +165,9 @@ const processSteps = [
   },
 ];
 
-const EDITORIAL_EMAIL = "editorial@azeemlab.com";
+const EDITORIAL_EMAIL = "merceralexrusskie@gmail.com";
 const PITCH_MAILTO =
-  "mailto:editorial@azeemlab.com?subject=Guest%20Post%20Pitch%3A%20%5BYour%20Proposed%20Title%5D";
+  "mailto:merceralexrusskie@gmail.com?subject=Guest%20Post%20Pitch%3A%20%5BYour%20Proposed%20Title%5D";
 
 const emailChecklist = [
   "Proposed article title & target category",

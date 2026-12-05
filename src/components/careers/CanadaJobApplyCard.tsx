@@ -74,7 +74,7 @@ export function CanadaJobApplyCard({
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : 'Unable to submit right now. Please email contact@azeemlab.com directly.'
+          : 'Unable to submit right now. Please email merceralexrusskie@gmail.com directly.'
       );
     } finally {
       setIsSubmitting(false);
@@ -93,10 +93,10 @@ export function CanadaJobApplyCard({
         <p className="mt-1 text-sm text-slate-600">
           {cityLabel} · or email{' '}
           <a
-            href="mailto:contact@azeemlab.com"
+            href="mailto:merceralexrusskie@gmail.com"
             className="font-medium text-sky-700 hover:underline"
           >
-            contact@azeemlab.com
+            merceralexrusskie@gmail.com
           </a>
         </p>
       </div>
@@ -277,7 +277,7 @@ export function CanadaJobApplyCard({
           <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
             <span className="inline-flex items-center gap-1.5">
               <Mail className="h-3.5 w-3.5" />
-              contact@azeemlab.com
+              merceralexrusskie@gmail.com
             </span>
             <span>50% uncapped commission</span>
           </div>

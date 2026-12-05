@@ -32,7 +32,7 @@ export function CityHubContent({ city }: { city: CanadaCity }) {
         '@id': `${absoluteUrl('/en')}#organization`,
         name: 'AzeemLab',
         url: absoluteUrl('/en'),
-        email: 'contact@azeemlab.com',
+        email: 'merceralexrusskie@gmail.com',
         description:
           'Remote-first digital agency offering web development, AI integration, automation, e-commerce, SEO and legacy modernization for Canadian businesses.',
       },

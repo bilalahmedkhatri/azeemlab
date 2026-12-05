@@ -136,7 +136,7 @@ const faqs = [
   {
     question: 'Does AzeemLab have a physical office in Canada?',
     answer:
-      'No. AzeemLab delivers remotely from engineering hubs in Russia and Pakistan (contact@azeemlab.com) with scheduled time-zone overlap for Canadian clients across Pacific, Central, Eastern, and Atlantic hours.',
+      'No. AzeemLab delivers remotely from engineering hubs in Russia and Pakistan (merceralexrusskie@gmail.com) with scheduled time-zone overlap for Canadian clients across Pacific, Central, Eastern, and Atlantic hours.',
   },
   {
     question: 'Which Canadian provinces and tax rules do your systems support?',
@@ -213,7 +213,7 @@ export default function CanadaHubPage() {
         '@id': `${absoluteUrl('/en')}#organization`,
         name: 'AzeemLab',
         url: absoluteUrl('/en'),
-        email: 'contact@azeemlab.com',
+        email: 'merceralexrusskie@gmail.com',
         description:
           'Remote-first digital agency offering responsive web design, front end development, custom AI development, AI workflow automation, e-commerce solutions, technical SEO, and legacy system modernization for Canadian SMBs.',
         areaServed: 'Canada (Remote Delivery)',
