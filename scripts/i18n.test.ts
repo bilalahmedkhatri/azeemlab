@@ -25,6 +25,17 @@ test('explicit URLs replace forged internal locale and never geo redirect', () =
   assert.equal(result.headers.get('x-middleware-request-x-azeemlab-locale'), 'en');
 });
 
+test('Canada pages remain available to visitors outside Canada', () => {
+  for (const userAgent of ['Mozilla/5.0', 'Googlebot']) {
+    const result = proxy(new NextRequest('https://www.azeemlab.com/ja/canada', {
+      headers: { 'x-vercel-ip-country': 'JP', 'user-agent': userAgent },
+    }));
+    assert.equal(result.status, 200);
+    assert.equal(result.headers.get('x-robots-tag'), null);
+    assert.equal(result.headers.get('x-middleware-request-x-azeemlab-locale'), 'ja');
+  }
+});
+
 test('negotiated redirects preserve query and cannot be cached across visitors', () => {
   const old = process.env.VERCEL;
   try {
