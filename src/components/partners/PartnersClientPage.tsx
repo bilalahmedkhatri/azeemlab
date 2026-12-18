@@ -31,6 +31,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { Input, TextArea, Select } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
+import pageStyles from '@/components/ui/ConversionPage.module.css';
 
 const partnerStats = [
   { value: 40, suffix: "%", label: "Max Referral Commission", icon: <DollarSign /> },
@@ -265,17 +266,17 @@ export default function PartnersClientPage() {
   };
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className={`${pageStyles.page} min-h-screen`}>
 
       {/* Hero */}
-      <section className="relative text-center py-16 md:py-32 overflow-hidden">
+      <section className={`${pageStyles.hero} relative text-center py-16 md:py-32 overflow-hidden`}>
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <span className="inline-block bg-primary/10 text-primary text-xs font-semibold tracking-widest uppercase px-4 py-2 rounded-full mb-6">
+            <span className={pageStyles.kicker}>
               AzeemLab Partner Ecosystem
             </span>
             <h1 className="font-heading text-5xl md:text-7xl font-bold text-foreground mb-6">
@@ -289,13 +290,13 @@ export default function PartnersClientPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
                 href="#apply"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-semibold text-base hover:opacity-90 transition-opacity"
+                className={pageStyles.primaryLink}
               >
                 Apply for Partnership <ArrowUpRight size={18} />
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 border border-border text-foreground px-8 py-4 rounded-full font-semibold text-base hover:bg-muted transition-colors"
+                className={pageStyles.secondaryLink}
               >
                 Schedule Alignment Call
               </Link>
@@ -331,7 +332,7 @@ export default function PartnersClientPage() {
               <motion.div
                 key={track.id}
                 variants={staggerItem}
-                className="bg-card border border-border/70 rounded-xl p-8 hover:shadow-lg transition-shadow flex flex-col"
+                className={`${pageStyles.card} p-8 flex flex-col`}
               >
                 <div className="flex items-start justify-between mb-6">
                   <div className="bg-primary/10 text-primary p-3 rounded-xl">
@@ -361,7 +362,7 @@ export default function PartnersClientPage() {
       </section>
 
       {/* 4-Step Methodology */}
-      <section className="py-20 bg-neutral-light">
+      <section className={`${pageStyles.sectionSoft} py-20`}>
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold font-heading mb-4">How We Work Together</h2>
@@ -377,7 +378,7 @@ export default function PartnersClientPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative bg-card rounded-xl p-6 border border-border/70 hover:shadow-md transition-shadow"
+                className={`${pageStyles.card} relative p-6`}
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="bg-primary/10 text-primary p-2 rounded-lg flex-shrink-0">
@@ -411,7 +412,7 @@ export default function PartnersClientPage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.5 }}
-                className="bg-card p-8 rounded-lg border border-border/70 shadow-sm"
+                className={`${pageStyles.card} p-8`}
               >
                 <div className="text-primary mb-4">{principle.icon}</div>
                 <h3 className="text-2xl font-bold font-heading mb-3">{principle.title}</h3>
@@ -430,7 +431,7 @@ export default function PartnersClientPage() {
       />
 
       {/* Partner Portal Preview */}
-      <section className="py-20 bg-neutral-light">
+      <section className={`${pageStyles.sectionSoft} py-20`}>
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
@@ -447,7 +448,7 @@ export default function PartnersClientPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.5 }}
                   transition={{ duration: 0.4, delay: index * 0.08 }}
-                  className="bg-card border border-border/70 rounded-xl p-6 text-center hover:shadow-md transition-shadow"
+                  className={`${pageStyles.card} p-6 text-center`}
                 >
                   <div className="bg-primary/10 text-primary p-3 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
                     {feature.icon}
@@ -456,7 +457,7 @@ export default function PartnersClientPage() {
                 </motion.div>
               ))}
             </div>
-            <div className="bg-card border border-border/70 rounded-xl p-8 text-center">
+            <div className={`${pageStyles.panel} p-8 text-center`}>
               <HandshakeIcon className="w-12 h-12 text-primary mx-auto mb-4" />
               <h3 className="text-2xl font-bold font-heading mb-3">Ready to access your partner portal?</h3>
               <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
@@ -464,7 +465,7 @@ export default function PartnersClientPage() {
               </p>
               <a
                 href="#apply"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-semibold text-base hover:opacity-90 transition-opacity"
+                className={pageStyles.primaryLink}
               >
                 Apply Now <ArrowUpRight size={18} />
               </a>
@@ -483,7 +484,7 @@ export default function PartnersClientPage() {
                 Tell us about your business and which partnership track interests you. We respond within 24 hours.
               </p>
             </div>
-            <div className="bg-card rounded-xl shadow-lg p-8 md:p-10 border border-border/70">
+            <div className={`${pageStyles.formPanel} p-8 md:p-10`}>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <Input

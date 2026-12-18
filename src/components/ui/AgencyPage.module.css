@@ -1,0 +1,58 @@
+.page { color: #172023; background: radial-gradient(ellipse at 95% 22%, #dcefe8 0, transparent 35%), radial-gradient(ellipse at 4% 75%, #ffe9dc 0, transparent 32%), #f3f3f0; }
+.hero { position: relative; isolation: isolate; overflow: hidden; color: #f6faf6; background: radial-gradient(ellipse at 83% 47%, #1a4a40 0, #102a25 42%, #0b1815 86%); }
+.hero::before { content: ''; position: absolute; z-index: -1; right: -6%; bottom: -24%; width: min(70vw, 900px); height: 95%; border-radius: 50% 0 0 50%; opacity: .5; background: repeating-linear-gradient(180deg, transparent 0 6px, #3184667a 7px 8px, transparent 9px 12px); mask-image: radial-gradient(ellipse at 65% 55%, #000 12%, transparent 75%); pointer-events: none; }
+.hero h1 { color: #f8fcf8; letter-spacing: -.055em; }
+.hero h1 span { color: #ff8c6d; background: none; -webkit-text-fill-color: currentColor; }
+.hero p { color: #d7e4db; }
+.hero :global(.text-primary) { color: #ff9277; }
+.panel { border: 1px solid #d9e3dc; border-radius: 24px; background: linear-gradient(150deg, #fffefa, #f7faf6); box-shadow: inset 0 1px 0 #fff, 0 15px 32px #243a301c; }
+.page a:focus-visible, .page button:focus-visible { outline: 3px solid #ff8063; outline-offset: 4px; }
+.detailPage { overflow: clip; }
+.detailHero { padding-block: clamp(72px, 8vw, 120px); }
+.detailHero::before { right: -8%; bottom: -28%; }
+.detailHeroIcon { display: grid; place-items: center; width: 88px; height: 88px; margin: 0 auto 24px; border: 1px solid #ffb49e8c; border-radius: 24px; color: #ffad95; background: #ffffff18; box-shadow: inset 0 1px 0 #ffffff36, 0 13px 30px #0004; }
+.detailHeroActions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+.visual figure { border: 5px solid #fff; border-radius: 24px; box-shadow: 0 18px 38px #253a302b; }
+.visual > div figure { margin: 0; }
+.visual figcaption { color: #52645b; background: #fffdfa; }
+.techStrip { border-block: 1px solid #d7e2d9; background: #f7faf6; }
+.highlights { background: radial-gradient(ellipse at 90% 20%, #d9ece3, transparent 45%), #f3f3f0; }
+.highlightCard { min-height: 100%; border: 1px solid #d7e2d9; background: linear-gradient(150deg, #fffefa, #f5faf6); }
+.highlightCard svg { color: #bd4f36; }
+.challengeCard, .solutionCard { border-radius: 25px; padding: clamp(26px, 3vw, 42px); box-shadow: inset 0 1px 0 #ffffff8c, 0 14px 30px #243a3025; }
+.challengeCard { border: 1px solid #e9b98e; color: #39291d; background: radial-gradient(circle at 90% 5%, #fff2dc, transparent 49%), linear-gradient(150deg, #f4c995, #f5a860); }
+.challengeCard h2, .challengeCard p { color: inherit; }
+.solutionCard { border: 1px solid #338c70; color: #f5fffa; background: radial-gradient(circle at 90% 10%, #167e68, transparent 55%), linear-gradient(150deg, #075b4a, #073a35); }
+.solutionCard h2, .solutionCard p { color: inherit; }
+.resultsSection { position: relative; isolation: isolate; overflow: hidden; color: #f7fbf7; background: radial-gradient(ellipse at 85% 50%, #0e503d, #152f29 53%, #101b18); }
+.resultsSection::before { content: ''; position: absolute; z-index: -1; right: -8%; bottom: -12%; width: 75%; height: 85%; border-radius: 50% 0 0 50%; opacity: .46; background: repeating-linear-gradient(180deg, transparent 0 6px, #227f588c 7px 8px, transparent 9px 12px); mask-image: radial-gradient(ellipse at 65% 50%, #000 15%, transparent 78%); pointer-events: none; }
+.resultsSection h2, .resultsSection p { color: #f7fbf7; }
+.resultsSection p { opacity: .82; }
+.resultCard { border: 4px solid #ffffffd0; box-shadow: 0 16px 32px #0006; }
+.resultCard h3 { color: white; }
+.resultCard span { color: #ffad95; }
+.leadPanel { border: 1px solid #dfd7c8; border-radius: 28px; background: radial-gradient(ellipse at 90% 10%, #dceee4, transparent 49%), linear-gradient(145deg, #fffdf8, #fff0df); box-shadow: 0 18px 35px #243a301b; }
+.processSection { background: radial-gradient(ellipse at 91% 16%, #ffe7d9, transparent 40%), #f8f7f2; }
+.stepCard { height: 100%; border: 1px solid #d9e2d9; border-radius: 22px; background: linear-gradient(150deg, #fffefa, #f5faf6); box-shadow: 0 9px 22px #243a3019; transition: transform .25s, box-shadow .25s; }
+.stepCard:hover { transform: translateY(-5px); box-shadow: 0 17px 30px #243a302b; }
+.stepCard > div:first-child { background: #bd4f36; }
+.locations a { border-radius: 15px; background: #fffefa; box-shadow: 0 5px 14px #243a3018; transition: transform .2s, background-color .2s, border-color .2s; }
+.locations a:hover { transform: translateY(-2px); border-color: #d58c73; background: #fff1e9; }
+.contextSection { border-top: 1px solid #d9e3da; background: radial-gradient(ellipse at 92% 20%, #e0eee5, transparent 45%), #f6f8f4; }
+.caseHeader { position: relative; isolation: isolate; overflow: hidden; border: 1px solid #34614f; border-radius: 28px; padding: clamp(28px, 4vw, 60px); color: #f7faf7; background: radial-gradient(ellipse at 84% 45%, #1b5745, transparent 60%), #10211c; box-shadow: 0 19px 38px #243a302a; }
+.caseHeader::before { content: ''; position: absolute; z-index: -1; right: -6%; bottom: -28%; width: 70%; height: 100%; border-radius: 50%; opacity: .4; background: repeating-linear-gradient(180deg, transparent 0 6px, #3184667a 7px 8px, transparent 9px 12px); mask-image: radial-gradient(ellipse at 65% 50%, #000 14%, transparent 76%); pointer-events: none; }
+.caseHeader h1, .caseHeader p { color: #f7faf7; }
+.caseHeader p { color: #d8e5dc; }
+.caseHeader > div { color: #c5d8cb; }
+.caseHeader > div > span:first-child { color: #ff9c80; }
+.caseImage { border: 5px solid #fff; border-radius: 25px; box-shadow: 0 18px 36px #243a302a; }
+.caseImage a { border-radius: 14px; color: #172023; box-shadow: 0 8px 18px #0004; transition: background-color .2s, color .2s, transform .2s; }
+.caseImage a:hover { color: white; background: #bd4f36; transform: translateY(-2px); }
+.caseTable { border: 1px solid #d8e3d9; border-radius: 23px; background: #fffefa; box-shadow: 0 11px 26px #243a3019; }
+.caseTable thead { background: #e9f0e9; }
+.caseBody section { border-bottom: 1px solid #d5e0d7; padding: 8px 0 30px; }
+.caseBody h2 { color: #173c34; }
+.caseBody p { color: #4d6055; }
+.caseQuote { border: 1px solid #3b8b72; border-radius: 26px; color: white; background: radial-gradient(ellipse at 88% 10%, #217e66, transparent 56%), #0d4b3e; box-shadow: 0 15px 30px #243a3025; }
+.caseNext { border-color: #cbdcd0; }
+@media (prefers-reduced-motion: reduce) { .page *, .page *::before, .page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }

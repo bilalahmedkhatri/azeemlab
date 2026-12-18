@@ -11,6 +11,7 @@ import { ChatbotLoader } from "@/components/chatbot/ChatbotLoader";
 import Script from "next/script";
 import { siteUrl } from '@/lib/site';
 import AnalyticsScripts from '@/components/AnalyticsScripts';
+import { AgencyThemeProvider } from '@/theme/AgencyThemeProvider';
 
 export const metadata: Metadata = {
   title: {
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
   publisher: "Azeem Lab",
   metadataBase: new URL(siteUrl),
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
-    apple: [{ url: '/apple-icon.svg', type: 'image/svg+xml' }],
+    icon: [{ url: '/icon.png', type: 'image/png' }],
+    apple: [{ url: '/apple-icon.png', type: 'image/png' }],
   },
   openGraph: {
     type: 'website',
@@ -84,14 +85,16 @@ export default function RootLayout({
         <AnalyticsScripts />
       </head>
       <body className="antialiased bg-background text-foreground transition-colors duration-300 overflow-x-hidden">
-        <Header />
-        <main id="main-content" className="min-h-screen flex flex-col">
-          {children}
-        </main>
-        <Footer />
-        <ChatbotLoader />
-        <Analytics />
-        <SpeedInsights />
+        <AgencyThemeProvider>
+          <Header />
+          <main id="main-content" className="min-h-screen flex flex-col">
+            {children}
+          </main>
+          <Footer />
+          <ChatbotLoader />
+          <Analytics />
+          <SpeedInsights />
+        </AgencyThemeProvider>
       </body>
     </html>
   );

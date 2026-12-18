@@ -6,7 +6,7 @@ export const organizationSchema: Organization = {
   '@id': `${siteUrl}/#organization`,
   name: 'AzeemLab',
   url: siteUrl,
-  logo: `${siteUrl}/brand-mark.svg`,
+  logo: `${siteUrl}/brand-mark.png`,
   sameAs: [
     'https://www.linkedin.com/company/azeem-lab/',
     'https://www.facebook.com/azeemlab.0',

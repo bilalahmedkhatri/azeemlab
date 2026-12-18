@@ -90,7 +90,7 @@ export function buildCanadaJobJsonLd(job: CanadaJob) {
           '@id': `${siteUrl}/#organization`,
           name: 'AzeemLab',
           sameAs: siteUrl,
-          logo: `${siteUrl}/brand-mark.svg`,
+          logo: `${siteUrl}/brand-mark.png`,
         },
         jobLocation: {
           '@type': 'Place',

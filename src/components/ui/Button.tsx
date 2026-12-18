@@ -24,13 +24,13 @@ export const Button: React.FC<ButtonProps> = ({
   type = 'button',
   disabled = false,
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center gap-2 font-medium rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600';
+  const baseStyles = 'inline-flex items-center justify-center gap-2 rounded-2xl border font-bold shadow-[0_5px_11px_#243a3024,0_12px_26px_#243a3014] transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-in-out hover:-translate-y-0.5 hover:shadow-[0_9px_18px_#243a302b,0_18px_32px_#243a301a] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)] motion-reduce:transform-none motion-reduce:transition-none';
   
   const variantStyles = {
-    primary: 'bg-accent text-white hover:bg-accent-dark',
-    secondary: 'bg-neutral-dark text-white hover:opacity-90',
-    outline: 'border border-border text-foreground bg-card hover:bg-muted',
-    default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+    primary: 'border-[#a93f2b] bg-primary text-primary-foreground hover:border-[#963820] hover:bg-[#963820]',
+    secondary: 'border-[#0b493e] bg-accent text-accent-foreground hover:border-[#073e34] hover:bg-accent-dark',
+    outline: 'border-border bg-card text-foreground hover:border-[#d98971] hover:bg-[#fff0e9] hover:text-[#963820]',
+    default: 'border-[#a93f2b] bg-primary text-primary-foreground hover:border-[#963820] hover:bg-[#963820]',
   };
   
   const sizeStyles = {
@@ -54,7 +54,7 @@ export const Button: React.FC<ButtonProps> = ({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`${classes} ${disabled ? 'opacity-50 cursor-not-allowed hover:scale-100' : ''}`}
+      className={`${classes} ${disabled ? 'opacity-50 cursor-not-allowed hover:translate-y-0 hover:shadow-none' : ''}`}
     >
       {children}
     </button>

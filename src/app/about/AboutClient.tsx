@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { teamMembers } from '@/lib/data';
 import { motion } from 'framer-motion';
 import { Eye, Lightbulb, Target, Handshake } from 'lucide-react';
+import pageStyles from '@/components/ui/AgencyPage.module.css';
 
 export default function AboutPage() {
   const coreValues = [
@@ -34,9 +35,9 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className={`${pageStyles.page} min-h-screen`}>
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-neutral-light to-white py-20">
+      <section className={`${pageStyles.hero} py-20`}>
         <div className="container mx-auto px-6">
           <div className="max-w-7xl mx-auto text-center">
             <h1 className="font-heading text-5xl md:text-6xl font-bold text-neutral-dark mb-6">

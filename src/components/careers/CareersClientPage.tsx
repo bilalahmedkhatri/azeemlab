@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../ui/Button';
 import { getCanadaJobs } from '@/lib/canada-jobs';
+import pageStyles from '@/components/ui/ConversionPage.module.css';
 import {
     MapPin,
     Clock,
@@ -179,9 +180,9 @@ export default function CareersClientPage() {
     };
 
     return (
-        <main className="min-h-screen bg-background">
+        <main className={`${pageStyles.page} min-h-screen`}>
             {/* Hero Section */}
-            <section className="relative py-20 md:py-30 bg-gradient-to-br from-accent to-accent-dark text-white overflow-hidden">
+            <section className={`${pageStyles.hero} relative py-20 md:py-30 overflow-hidden`}>
                 <div className="absolute inset-0 opacity-10">
                     <div className="absolute top-10 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
                     <div className="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full blur-3xl"></div>
@@ -240,7 +241,7 @@ export default function CareersClientPage() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow"
+                                className={`${pageStyles.card} p-8`}
                             >
                                 <div className="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center text-accent mb-6">
                                     {perk.icon}
@@ -254,7 +255,7 @@ export default function CareersClientPage() {
             </section>
 
             {/* Work Environment Images */}
-            <section className="py-20 bg-gradient-to-b from-neutral-light to-white">
+            <section className={`${pageStyles.sectionSoft} py-20`}>
                 <div className="container mx-auto px-6">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -272,9 +273,9 @@ export default function CareersClientPage() {
 
                     <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
                         {[
-                            { title: 'Collaborative Workspace', gradient: 'from-blue-500 to-purple-600', icon: <Users className="w-12 h-12" /> },
-                            { title: 'Modern Tools & Tech', gradient: 'from-teal-500 to-cyan-600', icon: <Code className="w-12 h-12" /> },
-                            { title: 'Creative Freedom', gradient: 'from-pink-500 to-rose-600', icon: <Palette className="w-12 h-12" /> },
+                            { title: 'Collaborative Workspace', gradient: 'from-[#0b5a4b] to-[#082f2c]', icon: <Users className="w-12 h-12" /> },
+                            { title: 'Modern Tools & Tech', gradient: 'from-[#f9b263] to-[#d96a35]', icon: <Code className="w-12 h-12" /> },
+                            { title: 'Creative Freedom', gradient: 'from-[#0b5559] to-[#123b38]', icon: <Palette className="w-12 h-12" /> },
                         ].map((item, index) => (
                             <motion.div
                                 key={index}
@@ -282,7 +283,7 @@ export default function CareersClientPage() {
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="group relative h-80 rounded-2xl overflow-hidden shadow-xl"
+                                className={`${pageStyles.card} ${pageStyles.visualCard} group relative overflow-hidden`}
                             >
                                 <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-90 group-hover:opacity-100 transition-all duration-500`}></div>
                                 <div className="absolute inset-0 flex flex-col items-center justify-center text-white p-8">
@@ -320,7 +321,7 @@ export default function CareersClientPage() {
                                 <Link
                                     key={job.id}
                                     href={`/careers/${job.slug}`}
-                                    className="group bg-white rounded-xl p-6 md:p-7 border border-slate-200/70 hover:border-sky-500/60 shadow-[12px_18px_38px_-12px_rgba(15,23,42,0.12),0_4px_12px_rgba(15,23,42,0.05)] hover:shadow-[16px_22px_44px_-12px_rgba(15,23,42,0.18),0_6px_16px_rgba(15,23,42,0.07)] transition-all duration-200 flex flex-col justify-between"
+                                    className={`${pageStyles.card} group p-6 md:p-7 flex flex-col justify-between`}
                                 >
                                     <div>
                                         <div className="flex items-center justify-between gap-3 mb-3">
@@ -367,7 +368,7 @@ export default function CareersClientPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: index * 0.1 }}
-                                    className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 border border-gray-100 hover:border-accent/30 hover:-translate-y-1"
+                                    className={`${pageStyles.card} p-8`}
                                 >
                                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
                                         <div>
@@ -407,7 +408,7 @@ export default function CareersClientPage() {
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                className="bg-white rounded-3xl p-10 md:p-14 text-center shadow-lg border border-gray-100"
+                                className={`${pageStyles.empty} p-10 md:p-14 text-center`}
                             >
                                 <div className="w-20 h-20 bg-accent/10 rounded-2xl flex items-center justify-center text-accent mx-auto mb-6">
                                     <Briefcase className="w-10 h-10" />
@@ -447,7 +448,7 @@ export default function CareersClientPage() {
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
                             transition={{ duration: 0.3, ease: "easeOut" }}
-                            className="bg-white rounded-2xl max-w-4xl w-full my-8 max-h-[90vh] overflow-y-auto"
+                        className={`${pageStyles.modal} max-w-4xl w-full my-8 max-h-[90vh] overflow-y-auto`}
                             onClick={(e) => e.stopPropagation()}
                         >
                             <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex justify-between items-start">
@@ -559,7 +560,7 @@ export default function CareersClientPage() {
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
                             transition={{ duration: 0.3, ease: "easeOut" }}
-                            className="bg-white rounded-2xl max-w-3xl w-full my-8 max-h-[90vh] overflow-y-auto"
+                        className={`${pageStyles.modal} max-w-3xl w-full my-8 max-h-[90vh] overflow-y-auto`}
                             onClick={(e) => e.stopPropagation()}
                         >
                             {submitSuccess ? (

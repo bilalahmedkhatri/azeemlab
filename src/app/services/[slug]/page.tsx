@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
+import { AnimatedServiceCard } from '@/components/services/AnimatedServiceCard';
 import { services, pageMetadata, caseStudies } from '@/lib/data';
 import {
   Check, Zap, Shield, Smartphone, Code, Sparkles, TrendingUp,
@@ -13,10 +13,11 @@ import { FAQSection } from '@/components/sections/FAQSection';
 import { CTASection } from '@/components/sections/CTASection';
 import Image from 'next/image';
 import { createPageMetadata, serviceSearchCopy, absoluteUrl } from '@/lib/site';
-import { serviceVisuals } from '@/lib/visuals';
+import { serviceShowcaseVisuals } from '@/lib/visuals';
 import { ContentVisual } from '@/components/ui/ContentVisual';
 import { JSONLD } from '@/components/SEO/JSONLD';
 import { serviceContexts } from '@/lib/service-content';
+import pageStyles from '@/components/ui/AgencyPage.module.css';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!service) return { title: 'Service Not Found' };
 
   const copy = serviceSearchCopy[slug] || { title: `${service.title} | AzeemLab`, description: service.description };
-  return createPageMetadata(`/services/${slug}`, copy.title, copy.description, serviceVisuals[slug]?.src);
+  return createPageMetadata(`/services/${slug}`, copy.title, copy.description, serviceShowcaseVisuals[slug]?.src);
 }
 
 export default async function ServiceDetailPage({ params }: PageProps) {
@@ -62,13 +63,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen pt-20">
-      <JSONLD id="service-schema" data={{ '@context': 'https://schema.org', '@type': 'Service', '@id': absoluteUrl(`/services/${slug}#service`), image: absoluteUrl(serviceVisuals[slug].src), name: service.title, description: service.description, url: absoluteUrl(`/services/${slug}`), provider: { '@id': absoluteUrl('/#organization') }, areaServed: ['United Kingdom', 'United States', 'Worldwide'] }} />
+    <div className={`${pageStyles.page} ${pageStyles.detailPage} min-h-screen`}>
+      <JSONLD id="service-schema" data={{ '@context': 'https://schema.org', '@type': 'Service', '@id': absoluteUrl(`/services/${slug}#service`), image: absoluteUrl(serviceShowcaseVisuals[slug].src), name: service.title, description: service.description, url: absoluteUrl(`/services/${slug}`), provider: { '@id': absoluteUrl('/#organization') }, areaServed: ['United Kingdom', 'United States', 'Worldwide'] }} />
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-neutral-light to-white py-24">
+      <section className={`${pageStyles.hero} ${pageStyles.detailHero}`}>
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="mb-6 text-accent">
+            <div className={pageStyles.detailHeroIcon}>
               <IconComponent className="w-16 h-16 mx-auto" />
             </div>
             <h1 className="font-heading text-5xl md:text-6xl font-bold text-neutral-dark mb-6">
@@ -77,7 +78,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
               {service.description}
             </p>
-            <div className="flex justify-center gap-4">
+            <div className={pageStyles.detailHeroActions}>
               <Button href="/contact" size="lg">
                 Get Started
               </Button>
@@ -91,22 +92,26 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="container mx-auto px-6 max-w-4xl" aria-label={`${service.title} illustration`}>
-        <ContentVisual visual={serviceVisuals[slug]} />
+      <section className={`${pageStyles.visual} container mx-auto px-6 max-w-4xl`} aria-label={`${service.title} illustration`}>
+        <AnimatedServiceCard index={2} className="my-10 p-3">
+          <ContentVisual visual={serviceShowcaseVisuals[slug]} />
+        </AnimatedServiceCard>
       </section>
       {/* Tech Stack Marquee (NEW) */}
       {service.techStack && (
-        <section className="py-12 bg-white border-y border-gray-100 overflow-hidden">
+        <section className={`${pageStyles.techStrip} py-12 overflow-hidden`}>
           <div className="container mx-auto px-6">
             <p className="text-center text-sm font-bold text-gray-400 uppercase tracking-widest mb-8">
               Powered by Industry-Leading Technology
             </p>
-            <div className="flex flex-wrap justify-center gap-8 md:gap-12 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-500">
-              {service.techStack.map((tech) => (
-                <div key={tech} className="flex items-center gap-2">
+            <div className="flex flex-wrap justify-center gap-3 md:gap-4">
+              {service.techStack.map((tech, index) => (
+                <AnimatedServiceCard key={tech} index={index} className="px-5 py-3">
+                  <div className="flex items-center gap-2">
                   <Cpu className="w-5 h-5 text-accent" />
                   <span className="font-bold text-neutral-dark whitespace-nowrap">{tech}</span>
-                </div>
+                  </div>
+                </AnimatedServiceCard>
               ))}
             </div>
           </div>
@@ -115,7 +120,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       {/* Highlights Grid (NEW) */}
       {service.highlights && (
-        <section className="py-24 bg-background">
+        <section className={`${pageStyles.highlights} py-24`}>
           <div className="container mx-auto px-6">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-neutral-dark mb-4">Service Highlights</h2>
@@ -127,11 +132,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               {service.highlights.map((item, idx) => {
                 const HighlightIcon = iconMap[item.icon] || Sparkles;
                 return (
-                  <Card key={idx} className="p-8 hover:shadow-xl transition-shadow border-none bg-neutral-light/30">
+                  <AnimatedServiceCard key={idx} index={idx} className="h-full p-8">
                     <HighlightIcon className="w-10 h-10 text-accent mb-6" />
                     <h3 className="text-xl font-bold mb-4">{item.title}</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
-                  </Card>
+                  </AnimatedServiceCard>
                 );
               })}
             </div>
@@ -144,20 +149,20 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
             <div className="grid md:grid-cols-2 gap-12">
-              <div className="p-10 rounded-3xl bg-red-50 border border-red-100">
-                <h2 className="font-heading text-2xl font-bold text-red-900 mb-6 flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-red-200 flex items-center justify-center text-red-700 text-sm">!</div>
+              <AnimatedServiceCard index={0} className="p-8 md:p-10">
+                <h2 className="font-heading text-2xl font-bold text-neutral-dark mb-6 flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-800 text-sm">!</span>
                   The Challenge
                 </h2>
-                <p className="text-red-800/80 leading-relaxed text-lg">{service.problem}</p>
-              </div>
-              <div className="p-10 rounded-3xl bg-accent text-white shadow-xl shadow-accent/20">
+                <p className="text-gray-700 leading-relaxed text-lg">{service.problem}</p>
+              </AnimatedServiceCard>
+              <AnimatedServiceCard index={1} className="p-8 md:p-10">
                 <h2 className="font-heading text-2xl font-bold mb-6 flex items-center gap-3">
-                  <Check className="w-8 h-8 p-1.5 rounded-full bg-white/20 text-white" />
+                  <Check className="w-8 h-8 p-1.5 rounded-full bg-emerald-100 text-emerald-800" />
                   Our Solution
                 </h2>
-                <p className="text-white/90 leading-relaxed text-lg">{service.solution}</p>
-              </div>
+                <p className="leading-relaxed text-lg">{service.solution}</p>
+              </AnimatedServiceCard>
             </div>
           </div>
         </div>
@@ -165,7 +170,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       {/* Proven Results (Case Study Filter - NEW) */}
       {relatedProjects.length > 0 && (
-        <section className="py-24 bg-neutral-light/50 border-y border-gray-100 overflow-hidden">
+        <section className={`${pageStyles.resultsSection} py-24`}>
           <div className="container mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
               <div className="max-w-2xl">
@@ -180,22 +185,25 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-              {relatedProjects.map((project) => (
-                <Link key={project.id} href={`/portfolio/${project.slug}`} className="group relative block aspect-[4/3] rounded-3xl overflow-hidden">
-                  <Image
-                    src={project.heroImage || '/og-image.png'}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-dark via-neutral-dark/20 to-transparent p-8 flex flex-col justify-end">
-                    <span className="text-accent text-sm font-bold uppercase tracking-widest mb-2">{project.category}</span>
-                    <h3 className="text-2xl font-bold mb-4">{project.title}</h3>
-                    <div className="flex items-center gap-2 text-white font-semibold transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
-                      Read Case Study <ArrowRight className="w-4 h-4" />
+              {relatedProjects.map((project, index) => (
+                <AnimatedServiceCard key={project.id} index={index + 2} className="group h-full">
+                  <Link href={`/portfolio/${project.slug}`} className="block h-full text-neutral-dark">
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <Image
+                        src={project.heroImage || '/og-image.png'}
+                        alt={project.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
                     </div>
-                  </div>
-                </Link>
+                    <div className="p-7">
+                      <span className="text-[#a84f37] text-sm font-bold uppercase tracking-widest mb-2 block">{project.category}</span>
+                      <h3 className="text-2xl font-bold mb-4 text-neutral-dark">{project.title}</h3>
+                      <span className="flex items-center gap-2 font-semibold">Read Case Study <ArrowRight className="w-4 h-4" /></span>
+                    </div>
+                  </Link>
+                </AnimatedServiceCard>
               ))}
             </div>
           </div>
@@ -206,7 +214,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       {service.leadMagnet && (
         <section className="py-24">
           <div className="container mx-auto px-6">
-            <div className="max-w-5xl mx-auto bg-gradient-to-br from-neutral-light to-white p-12 md:p-16 rounded-[3rem] border border-gray-100 flex flex-col md:flex-row items-center gap-12">
+            <AnimatedServiceCard index={4} className="max-w-5xl mx-auto p-8 md:p-16">
+              <div className="flex flex-col md:flex-row items-center gap-12">
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-3xl md:text-4xl font-bold text-neutral-dark mb-6">{service.leadMagnet.title}</h2>
                 <p className="text-xl text-gray-600 mb-8 leading-relaxed">
@@ -217,20 +226,20 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 </Button>
               </div>
               <div className="w-full md:w-1/3 aspect-[3/4] bg-neutral-dark rounded-2xl flex items-center justify-center p-8 text-center relative overflow-hidden shadow-2xl">
-                <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
                 <div className="relative z-10">
                   <IconComponent className="w-16 h-16 text-accent mx-auto mb-4" />
                   <span className="text-white font-bold tracking-widest uppercase text-xs block mb-2">Exclusive Guide</span>
                   <span className="text-white/60 text-sm">2026 EDITION</span>
                 </div>
               </div>
-            </div>
+              </div>
+            </AnimatedServiceCard>
           </div>
         </section>
       )}
 
       {/* Process Section */}
-      <section className="py-24 bg-neutral-light/50">
+      <section className={`${pageStyles.processSection} py-24`}>
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-neutral-dark mb-4">Our {service.title} Process</h2>
@@ -240,15 +249,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
             {service.process.map((step, index) => (
-              <div key={index} className="relative p-8 bg-white rounded-3xl shadow-sm hover:shadow-md transition-shadow">
-                <div className="absolute -top-4 -left-4 w-12 h-12 bg-accent text-white rounded-2xl flex items-center justify-center text-xl font-black shadow-lg shadow-accent/30">
+              <AnimatedServiceCard key={index} index={index + 1} className="h-full p-8">
+                <div className="mb-6 w-12 h-12 bg-[#bd4f36] text-white rounded-2xl flex items-center justify-center text-xl font-black shadow-lg shadow-accent/30">
                   {index + 1}
                 </div>
                 <h3 className="font-heading text-xl font-bold text-neutral-dark mb-4 mt-2">
                   {step.title}
                 </h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{step.description}</p>
-              </div>
+              </AnimatedServiceCard>
             ))}
           </div>
         </div>
@@ -256,7 +265,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       {/* Location Links (NEW) */}
       {(service.locationPages?.length || ['web-design', 'ai-automation', 'ai-integrations', 'seo', 'ecommerce', 'branding'].includes(slug)) && (
-        <section id="locations" className="py-24 border-t border-gray-100">
+        <section id="locations" className={`${pageStyles.locations} py-24 border-t border-border`}>
           <div className="container mx-auto px-6 text-center">
             <h2 className="text-3xl font-bold mb-12">Available in Your City</h2>
             <div className="flex flex-wrap justify-center gap-4">
@@ -303,19 +312,19 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       )}
 
       {context && (
-        <section className="py-24 bg-neutral-light/40 border-t border-gray-100" aria-labelledby="service-context-title">
+        <section className={`${pageStyles.contextSection} py-24`} aria-labelledby="service-context-title">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="max-w-5xl mb-14">
               <span className="text-xs font-bold tracking-[0.18em] text-gray-500 uppercase">A practical guide</span>
               <h2 id="service-context-title" className="text-3xl md:text-5xl font-bold text-neutral-dark mt-4 mb-6">How {service.title} works for your business</h2>
               <p className="text-lg leading-relaxed text-gray-600">This guide explains the decisions, evidence and handover behind the service. It is written to help you compare scope, ask better questions and choose a useful next step.</p>
             </div>
-            <div className="space-y-12">
-              {context.sections.map(([heading, text]) => (
-                <article key={heading} className="max-w-none border-b border-gray-200 pb-10 last:border-b-0">
+            <div className="grid gap-6 md:grid-cols-2">
+              {context.sections.map(([heading, text], index) => (
+                <AnimatedServiceCard key={heading} index={index} className="h-full p-7 md:p-9">
                   <h3 className="text-2xl md:text-3xl font-bold text-neutral-dark mb-4">{heading}</h3>
                   <p className="text-gray-700 leading-[1.9] text-[1.05rem]">{text}</p>
-                </article>
+                </AnimatedServiceCard>
               ))}
             </div>
           </div>

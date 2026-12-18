@@ -13,6 +13,7 @@ import { ContentVisual } from '@/components/ui/ContentVisual';
 import { JSONLD } from '@/components/SEO/JSONLD';
 import { Button } from '@/components/ui/Button';
 import { Calendar, Clock, ArrowUpRight } from 'lucide-react';
+import pageStyles from '@/components/ui/ContentPage.module.css';
 
 interface PageProps { params: Promise<{ slug: string }> }
 
@@ -37,14 +38,14 @@ export default async function DatabaseBlogPost({ params }: PageProps) {
   const authorInitials = post.author_name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
 
   return (
-    <article className="min-h-screen bg-background py-15">
+    <article className={`${pageStyles.page} ${pageStyles.article} min-h-screen bg-background py-15`}>
       <JSONLD id="article-schema" data={structuredData} />
       <div className="container mx-auto w-full max-w-7xl px-6">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_19rem] gap-12 xl:gap-20 items-start">
           <main className="relative min-w-0">
             <BlogShareLinks locale={post.locale} slug={post.slug} title={post.title} />
             <header className="max-w-4xl mb-10">
-              <h1 className="font-heading text-4xl sm:text-sm md:text-6xl font-bold tracking-tight text-neutral-dark leading-[1.08] mb-7">{post.title}</h1>
+              <h1 className="font-heading text-4xl md:text-6xl font-bold tracking-tight text-neutral-dark leading-[1.08] mb-7">{post.title}</h1>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500 mb-6">
                 <span className="inline-flex items-center gap-2"><Calendar className="w-4 h-4" /><time dateTime={post.publishDate}>{new Date(post.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</time></span>
                 <span className="inline-flex items-center gap-2"><Clock className="w-4 h-4" />{post.readTime}</span>

@@ -21,6 +21,7 @@ import {
 import { createPageMetadata, absoluteUrl } from '@/lib/site';
 import { JSONLD } from '@/components/SEO/JSONLD';
 import { CanadaJobApplyCard } from '@/components/careers/CanadaJobApplyCard';
+import pageStyles from '@/components/ui/ConversionPage.module.css';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -106,11 +107,11 @@ export default async function CareerDetailPage({ params }: PageProps) {
   const shareMail = `mailto:?subject=${encodeURIComponent(job.title)}&body=${encodeURIComponent(shareUrl)}`;
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] pt-20">
+    <div className={`${pageStyles.page} min-h-screen`}>
       <JSONLD id={`job-schema-${job.slug}`} data={jsonLd} />
 
       {/* Light professional header */}
-      <section className="border-b border-slate-200 bg-white">
+      <section className={pageStyles.jobHeader}>
         <div className="container mx-auto max-w-6xl px-6 py-8 md:py-12">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -166,14 +167,14 @@ export default async function CareerDetailPage({ params }: PageProps) {
             <div className="flex shrink-0 flex-col gap-3 md:items-end">
               <a
                 href="#apply"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-700"
+                className={pageStyles.primaryLink}
               >
                 Apply Now
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <Link
                 href="/careers"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900"
+                className={pageStyles.secondaryLink}
               >
                 <ArrowLeft className="h-4 w-4" />
                 All openings
@@ -202,7 +203,7 @@ export default async function CareerDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <main className="bg-white">
+      <main className={pageStyles.jobBody}>
         <div className="container mx-auto max-w-6xl px-6 py-10 md:py-14">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Flowing content column */}

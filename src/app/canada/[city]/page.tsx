@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { canadaCities, getCanadaCity } from '@/lib/canada-cities';
 import { CityHubContent } from '@/components/canada/CityHubContent';
+import { MonctonContent } from '@/components/canada/MonctonContent';
 import { createPageMetadata } from '@/lib/site';
 
 type PageProps = {
@@ -17,6 +18,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const city = getCanadaCity(slug);
   if (!city) return { title: 'Page Not Found' };
 
+  if (city.slug === 'moncton') return createPageMetadata(
+    '/canada/moncton',
+    'Moncton Web Design & Development | AzeemLab',
+    'Remote web design, e-commerce and workflow automation for Moncton businesses. Explore CAD pricing, bilingual planning and practical project guidance.'
+  );
+
   return createPageMetadata(
     `/canada/${city.slug}`,
     `Web Development, AI and Software for ${city.name}, ${city.provinceAbbr} | AzeemLab`,
@@ -29,5 +36,5 @@ export default async function CityPage({ params }: PageProps) {
   const city = getCanadaCity(slug);
   if (!city) notFound();
 
-  return <CityHubContent city={city} />;
+  return city.slug === 'moncton' ? <MonctonContent /> : <CityHubContent city={city} />;
 }

@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
+  // Allow isolated local UI review without sharing another dev server's cache.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
+  async headers() {
+    return [{ source: '/new-ui-page', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }] }];
+  },
   // Complete generateMetadata's published-post lookup before any loading UI
   // commits HTTP 200; missing articles must retain their HTTP 404 status.
   htmlLimitedBots: /.*/,

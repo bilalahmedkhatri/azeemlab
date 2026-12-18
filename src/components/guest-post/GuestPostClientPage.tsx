@@ -27,6 +27,7 @@ import {
 import { staggerContainer, staggerItem, fadeInUp } from "@/lib/animations";
 import { CTASection } from "@/components/sections/CTASection";
 import { Card } from "@/components/ui/Card";
+import pageStyles from '@/components/ui/ConversionPage.module.css';
 
 const benefits = [
   {
@@ -190,9 +191,9 @@ export default function GuestPostClientPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`${pageStyles.page} min-h-screen`}>
       {/* Hero */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-neutral-dark via-primary to-accent/80 relative overflow-hidden">
+      <section className={`${pageStyles.hero} pt-24 pb-20 relative overflow-hidden`}>
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl" />
           <div className="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full blur-3xl" />
@@ -204,8 +205,7 @@ export default function GuestPostClientPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-2 rounded-full text-sm font-medium mb-6 border border-white/20">
-              <PenLine className="w-4 h-4" />
+            <div className={`${pageStyles.kicker} inline-flex items-center gap-2`}>
               Write for AzeemLab
             </div>
             <h1 className="font-heading text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
@@ -260,7 +260,7 @@ export default function GuestPostClientPage() {
           >
             {benefits.map((b, i) => (
               <motion.div key={i} variants={staggerItem}>
-                <Card className="p-6 h-full border border-gray-100 hover:border-accent/30 hover:shadow-lg transition-all duration-300">
+                <Card className={`${pageStyles.card} p-6`}>
                   <div className="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4">
                     {b.icon}
                   </div>
@@ -276,7 +276,7 @@ export default function GuestPostClientPage() {
       </section>
 
       {/* Topic Categories */}
-      <section className="py-20 bg-gray-50">
+      <section className={`${pageStyles.sectionSoft} py-20`}>
         <div className="container mx-auto px-6">
           <motion.div
             className="text-center mb-14"
@@ -285,7 +285,7 @@ export default function GuestPostClientPage() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <div className="inline-flex items-center gap-2 bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium mb-4">
+            <div className={`${pageStyles.kicker} ${pageStyles.kickerLight} inline-flex items-center gap-2`}>
               <Lightbulb className="w-4 h-4" />
               Topic Ideas
             </div>
@@ -306,7 +306,7 @@ export default function GuestPostClientPage() {
           >
             {topicCategories.map((cat, i) => (
               <motion.div key={i} variants={staggerItem}>
-                <Card className="p-6 h-full border border-gray-100 hover:shadow-md transition-all duration-300">
+                <Card className={`${pageStyles.card} p-6`}>
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-11 h-11 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
                       {cat.icon}
@@ -398,7 +398,7 @@ export default function GuestPostClientPage() {
       </section>
 
       {/* Process */}
-      <section className="py-20 bg-neutral-dark">
+      <section className={`${pageStyles.sectionDark} py-20`}>
         <div className="container mx-auto px-6">
           <motion.div
             className="text-center mb-14"
@@ -459,7 +459,7 @@ export default function GuestPostClientPage() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <div className="inline-flex items-center gap-2 bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium mb-4">
+            <div className={`${pageStyles.kicker} ${pageStyles.kickerLight} inline-flex items-center gap-2`}>
               <Mail className="w-4 h-4" />
               Direct Editorial Desk
             </div>
@@ -478,7 +478,7 @@ export default function GuestPostClientPage() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <div className="grid lg:grid-cols-5 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <div className={`${pageStyles.panel} ${pageStyles.submitPanel} grid lg:grid-cols-5 overflow-hidden`}>
               {/* Primary Email Action Panel */}
               <div className="lg:col-span-3 p-8 sm:p-10 flex flex-col justify-between">
                 <div>

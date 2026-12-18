@@ -1266,7 +1266,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: '20',
     slug: 'genzee-ai-content-studio',
-    title: 'GenZee | AI Voice & Content Automation Studio',
+    title: 'GenZee Video | AI Voice & Content Studio',
     client: 'GenZee',
     url: 'https://genzee.video',
     category: 'AI Content Automation',
@@ -1400,19 +1400,19 @@ export const pageMetadata = {
   },
 
   portfolio: {
-    title: 'Portfolio -Success Stories & Case Studies',
+    title: 'AzeemLab Portfolio | Websites, Automation & AI Case Studies',
     description:
-      'Explore our proven results: +160% engagement, +267% mobile conversions, +180% revenue growth. See how we help businesses thrive with real case studies.',
+      'Explore AzeemLab projects, including the GenZee AI video content studio, websites, automation and e-commerce work. Read the challenge and implementation behind each case study.',
     keywords:
-      'portfolio, case studies, success stories, client work, responsive web design examples, AI projects, e-commerce results',
+      'AzeemLab portfolio, AzeemLab case studies, GenZee video, web design projects, AI automation projects, e-commerce projects',
   },
 
   pricing: {
-    title: 'Pricing Plans -Starter, Business & Enterprise Packages',
+    title: 'AzeemLab Prices & Business Service Starting Rates',
     description:
-      'Transparent pricing from $500–$2000+. Choose Starter (3 pages), Business (10 pages + AI), or Enterprise (unlimited + full AI suite). No hidden fees.',
+      'Compare current AzeemLab starting rates in USD for web design, branding, SEO, e-commerce and AI work. Final quotes depend on agreed scope and requirements.',
     keywords:
-      'web design pricing, package plans, affordable websites, business pricing, enterprise solutions, transparent costs',
+      'AzeemLab prices, AzeemLab pricing, business website cost, web design starting rates, SEO audit price, AI integration price',
   },
 
   careers: {

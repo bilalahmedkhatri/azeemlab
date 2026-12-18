@@ -13,6 +13,22 @@ export const serviceVisuals: Record<string, SiteVisual> = {
   'ai-integrations': visual('ai-chatbot-knowledge-flow', 'Diagram showing knowledge documents connected to an AI assistant and a website chat conversation', 'An AI website assistant connects approved knowledge with customer questions; scope includes human handoff.'),
   'ai-automation': visual('business-workflow-automation', 'Diagram of an incoming task connected to a processing step, approval and linked business tools', 'Connect inputs, business tools and review steps in a practical automation workflow.'),
 };
+export const serviceShowcaseVisuals: Record<string, SiteVisual> = Object.fromEntries(
+  Object.entries(serviceVisuals).map(([slug, visual]) => [slug, {
+    ...visual,
+    src: `/images/new-ui/services-v2/${slug}.webp`,
+    width: 1448,
+    height: 1086,
+    alt: ({
+      'web-design': 'Colorful 3D illustration of a responsive website on a desktop monitor and phone',
+      branding: 'Colorful 3D brand identity display with a palette, graphic mark and packaging',
+      seo: 'Colorful 3D illustration of search results, analytics charts and rising traffic',
+      ecommerce: 'Colorful 3D online store with product grid, shopping cart and payment screen',
+      'ai-integrations': 'Colorful 3D AI assistant connected to a website chat, knowledge cards and human support',
+      'ai-automation': 'Colorful 3D workflow connecting incoming tasks, processing, approval and reports',
+    } as Record<string, string>)[slug],
+  }])
+);
 export const articleVisuals: Record<string, SiteVisual> = {
   'responsive-web-design-basics-guide': serviceVisuals['web-design'],
   'responsive-web-design-techniques': visual('responsive-layout-techniques', 'Diagram comparing a two-column desktop layout with a stacked mobile layout', 'Flexible layouts reorganize the same content as the available screen space changes.'),

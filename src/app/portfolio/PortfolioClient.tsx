@@ -9,12 +9,21 @@ import { caseStudies } from '@/lib/data';
 import { stripPortfolioLinks } from '@/lib/portfolio-content';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
 import { ArrowRight, TrendingUp, Award, ExternalLink } from 'lucide-react';
+import pageStyles from '@/components/ui/AgencyPage.module.css';
+
+const recentWebsiteWork = [
+  { src: '/images/new-ui/profile-image-1.jpg', title: 'Electric mobility', alt: 'Electric moped website project preview' },
+  { src: '/images/new-ui/profile-image-2.jpg', title: 'Engineering and technology', alt: 'Industrial technology website project preview' },
+  { src: '/images/new-ui/profile-image-3.jpg', title: 'AI transformation', alt: 'AI operations website project preview' },
+  { src: '/images/new-ui/profile-image-4.jpg', title: 'International logistics', alt: 'International shipping website project preview' },
+  { src: '/images/new-ui/profile-image-5.jpg', title: 'Freight and transport', alt: 'Freight transport website project preview' },
+];
 
 export default function PortfolioPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-cyan-50">
+    <div className={`${pageStyles.page} min-h-screen`}>
       {/* Hero Section */}
-      <section className="py-24 relative overflow-hidden">
+      <section className={`${pageStyles.hero} py-24 relative overflow-hidden`}>
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl"></div>
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
@@ -27,7 +36,7 @@ export default function PortfolioPage() {
             variants={staggerContainer}
             className="max-w-4xl mx-auto text-center"
           >
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-6">
+            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 text-[#ff9678] text-sm font-semibold mb-6">
               <Award className="w-4 h-4" />
               <span>Our Success Stories</span>
             </motion.div>
@@ -49,6 +58,30 @@ export default function PortfolioPage() {
               Real projects. Real results. Discover how we've helped businesses achieve remarkable growth through innovative digital solutions.
             </motion.p>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="py-12 md:py-20" aria-labelledby="recent-website-work">
+        <div className="container mx-auto px-6">
+          <div className="mb-8 md:mb-10">
+            <h2 id="recent-website-work" className="font-heading text-3xl md:text-5xl font-bold text-foreground">Recent website work</h2>
+            <p className="mt-3 text-muted-foreground">A closer look at digital experiences across different industries.</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+            {recentWebsiteWork.map((project) => (
+              <Card key={project.src} padding="none" className="group overflow-hidden rounded-2xl border border-border/60">
+                <a href={project.src} target="_blank" rel="noopener noreferrer" className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label={`View full ${project.title} website preview`}>
+                  <div className="relative aspect-[3/4] overflow-hidden bg-neutral-950">
+                    <Image src={project.src} alt={project.alt} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, (max-width: 1280px) 30vw, 18vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.035]" />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-4">
+                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">{project.title}</h3>
+                    <ExternalLink className="w-4 h-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  </div>
+                </a>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 

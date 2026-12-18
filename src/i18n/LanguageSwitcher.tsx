@@ -71,7 +71,7 @@ export function LanguageSwitcher() {
           background: 'transparent',
           border: 'none',
           padding: '4px 0',
-          color: '#191b20',
+          color: 'inherit',
           fontSize: '13px',
           fontWeight: 500,
           cursor: busy ? 'wait' : 'pointer',

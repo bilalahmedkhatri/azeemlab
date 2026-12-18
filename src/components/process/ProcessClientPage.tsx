@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import React from "react";
+import pageStyles from '@/components/ui/AgencyPage.module.css';
 
 const processStats = [
   { value: 98, suffix: "%", label: "Client Satisfaction", icon: <HeartHandshake /> },
@@ -119,9 +120,9 @@ const processFAQs = [
 
 export default function ProcessClientPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className={`${pageStyles.page} min-h-screen`}>
       {/* Hero Section */}
-      <section className="relative text-center py-15 md:py-32 overflow-hidden">
+      <section className={`${pageStyles.hero} relative text-center py-15 md:py-32 overflow-hidden`}>
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -140,7 +141,7 @@ export default function ProcessClientPage() {
       </section>
 
       {/* 4-Step Process */}
-      <section className="pb-20">
+      <section className="pt-20 pb-20">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((step, index) => (

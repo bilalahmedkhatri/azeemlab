@@ -11,6 +11,7 @@ import { JSONLD } from '@/components/SEO/JSONLD';
 import { Button } from '@/components/ui/Button';
 import LatestBlogPosts from '@/components/blog/LatestBlogPosts';
 import { Calendar, Clock, ArrowUpRight } from 'lucide-react';
+import pageStyles from '@/components/ui/ContentPage.module.css';
 
 interface PageProps { params: Promise<{ slug: string }> }
 
@@ -47,7 +48,7 @@ export default async function StaticBlogPost({ params }: PageProps) {
   const readMinutes = Math.max(1, Math.ceil(([content?.summary || post.excerpt, ...sections.map(section => `${section.heading} ${section.text}`)].join(' ').split(/\s+/).length) / 200));
 
   return (
-    <article className="min-h-screen bg-background py-15">
+    <article className={`${pageStyles.page} ${pageStyles.article} min-h-screen bg-background py-15`}>
       <JSONLD id="article-schema" data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': absoluteUrl(`/blog/${slug}#article`), headline: post.title, description: content?.summary || post.excerpt, image: [absoluteUrl(visual.src)], datePublished: post.publishDate, dateModified: articleDateModified, mainEntityOfPage: absoluteUrl(`/blog/${slug}`), author: { '@type': 'Organization', '@id': absoluteUrl('/#organization'), name: 'AzeemLab editorial team', url: absoluteUrl('/about') }, publisher: { '@id': absoluteUrl('/#organization') }, keywords: post.relatedKeywords }} />
       <div className="container mx-auto w-full max-w-7xl px-6">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_19rem] gap-12 xl:gap-20 items-start">

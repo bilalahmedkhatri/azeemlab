@@ -14,6 +14,8 @@ import {
   Wrench,
 } from 'lucide-react';
 import { createPageMetadata, absoluteUrl } from '@/lib/site';
+import base from '@/app/canada/page.module.css';
+import styles from '@/components/canada/CanadaRegional.module.css';
 import { ReginaArchitectureTabs } from '@/components/canada/ReginaArchitectureTabs';
 import { ModernizationRoadmap } from '@/components/canada/ModernizationRoadmap';
 
@@ -151,7 +153,7 @@ export default function ReginaLegacyModernizationPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#111827]">
+    <div className={`${base.page} ${styles.legacy}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -168,7 +170,7 @@ export default function ReginaLegacyModernizationPage() {
             <span className="text-[#0D9488] font-semibold">Regina / Legacy System Modernization</span>
           </nav>
 
-          <div className="rounded-3xl bg-gradient-to-br from-[#F4EBFF] via-[#F7F3FF] to-[#FCE7F3] p-8 md:p-12 border border-purple-100">
+          <div className={styles.legacyHero}>
             <div className="grid gap-10 lg:grid-cols-12 items-center">
               <div className="lg:col-span-8">
                 <h1 className="font-heading text-3xl md:text-5xl font-extrabold tracking-tight text-[#111827] leading-[1.12] mb-5">
@@ -280,7 +282,7 @@ export default function ReginaLegacyModernizationPage() {
 
           <div className="grid gap-5 md:grid-cols-3">
             <div className="rounded-2xl bg-[#FDF8E8] p-6">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1 text-[11px] font-semibold text-white mb-4">
+              <div className={styles.legacyLabel}>
                 <AlertTriangle className="w-3.5 h-3.5" />
                 <span>01 / PROBLEM</span>
               </div>
@@ -293,7 +295,7 @@ export default function ReginaLegacyModernizationPage() {
             </div>
 
             <div className="rounded-2xl bg-[#FFF1F2] p-6">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E11D48] px-3 py-1 text-[11px] font-semibold text-white mb-4">
+              <div className={styles.legacyLabel}>
                 <ShieldAlert className="w-3.5 h-3.5" />
                 <span>02 / AGITATION</span>
               </div>
@@ -306,7 +308,7 @@ export default function ReginaLegacyModernizationPage() {
             </div>
 
             <div className="rounded-2xl bg-[#ECFDF5] p-6">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0D9488] px-3 py-1 text-[11px] font-semibold text-white mb-4">
+              <div className={styles.legacyLabel}>
                 <Database className="w-3.5 h-3.5" />
                 <span>03 / SOLUTION</span>
               </div>
@@ -428,14 +430,14 @@ export default function ReginaLegacyModernizationPage() {
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Build vs. Buy Comparison">
+              <table className="w-full text-left text-sm"><caption className={base.srOnly}>Pricing Guidance (Estimate) &amp; Build vs. Buy Comparison</caption>
                 <thead className="bg-[#F5F6F8] text-xs font-bold uppercase text-slate-600 border-b border-slate-200">
                   <tr>
-                    <th className="px-5 py-3.5">Criterion</th>
-                    <th className="px-5 py-3.5">AzeemLab Phased Build</th>
-                    <th className="px-5 py-3.5">Enterprise SaaS ERP</th>
-                    <th className="px-5 py-3.5">In-House Hire</th>
+                    <th scope="col" className="px-5 py-3.5">Criterion</th>
+                    <th scope="col" className="px-5 py-3.5">AzeemLab Phased Build</th>
+                    <th scope="col" className="px-5 py-3.5">Enterprise SaaS ERP</th>
+                    <th scope="col" className="px-5 py-3.5">In-House Hire</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 text-slate-700">
@@ -545,7 +547,7 @@ export default function ReginaLegacyModernizationPage() {
       {/* 9. Pastel Lavender-Blue Support / CTA Banner + E-E-A-T Footer */}
       <section className="py-12 pb-20 px-4 sm:px-6">
         <div className="container mx-auto max-w-6xl">
-          <div className="rounded-3xl bg-gradient-to-r from-[#F3E8FF] via-[#EDE9FE] to-[#E0E7FF] p- flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          <div className={styles.legacyCta}>
             <div className="max-w-2xl">
               <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-2">
                 AzeemLab Technical Scoping / 48h Turnaround

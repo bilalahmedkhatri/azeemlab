@@ -32,6 +32,10 @@ export function getPortfolioSections(caseStudy: CaseStudy): PortfolioSection[] {
   const resultText = caseStudy.results.map(result => `${result.metric}: ${result.value} (${result.description})`).join(' ');
   return [
     ['Project overview', identity],
+    ...(caseStudy.slug === 'genzee-ai-content-studio' ? [[
+      'What is GenZee Video?',
+      'GenZee Video is an AI content studio for planning, scripting, voicing and scheduling social video posts. It brings campaign calendars, hooks, scripts, neural voiceovers and publishing previews into one workflow. The case study below describes the AzeemLab implementation; it does not claim that every creator platform or publishing channel is supported.',
+    ] as PortfolioSection] : []),
     ['Results at a glance', `The recorded results for this case study are ${resultText} These figures are presented as project evidence supplied for this portfolio entry. They should be interpreted with the original scope, measurement period and baseline in mind. A result is most useful when a future client can understand what was measured, who owned the measurement and which changes contributed to it. We recommend confirming the baseline and attribution before using any figure in a proposal or public campaign.`],
     ...sharedBlocks,
     ['Lessons for a similar project', `A similar project should begin by clarifying the task, the audience, the available evidence and the owner after launch. The best implementation may be smaller than the first idea if a focused release can answer the most important question sooner. It may also need additional discovery when the challenge touches data quality, permissions, accessibility, content ownership or a legacy integration. ${caseStudy.title} provides a concrete starting point for that conversation, while the final scope should be shaped around the next client’s actual constraints.`],

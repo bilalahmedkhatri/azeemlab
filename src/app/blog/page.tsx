@@ -15,6 +15,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { Card } from '@/components/ui/Card';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
+import pageStyles from '@/components/ui/ContentPage.module.css';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/blog' },
@@ -51,7 +52,7 @@ export default async function BlogListingPage({ searchParams }: { searchParams?:
     return { ...postView(post), key: `database:${post.id}`, href: blogPath(locale, post.slug) };
   }).filter(post => post !== null);
   return (
-    <div className="min-h-screen bg-background pt-32 pb-20">
+    <div className={`${pageStyles.page} ${pageStyles.blogListing} min-h-screen bg-background pt-32 pb-20`}>
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center mb-16">
           <h1 className="font-heading text-5xl md:text-6xl font-bold text-neutral-dark mb-6">
@@ -65,7 +66,7 @@ export default async function BlogListingPage({ searchParams }: { searchParams?:
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {posts.map((post, index) => (
             <Link key={post.key} href={post.href} className="group">
-              <Card padding="none" className="h-full hover:shadow-2xl transition-all duration-300 border-none bg-white overflow-hidden flex flex-col">
+              <Card padding="none" className={`${pageStyles.blogCard} h-full overflow-hidden flex flex-col`}>
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
                   <Image
                     src={post.visual?.src || '/og-image.png'}

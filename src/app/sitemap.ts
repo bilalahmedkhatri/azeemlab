@@ -5,7 +5,7 @@ import { canadaCityPaths } from '@/lib/canada-cities';
 import { availablePublishedIndex } from '@/lib/blog/queries';
 import { blogUrl } from '@/lib/blog/config';
 import { absoluteUrl } from '@/lib/site';
-import { agencyVisual, serviceVisuals, articleVisuals } from '@/lib/visuals';
+import { agencyVisual, serviceShowcaseVisuals, articleVisuals } from '@/lib/visuals';
 import { locales, localizedPath } from '@/i18n/config';
 import { languageAlternates } from '@/i18n/urls';
 
@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const slug = path.split('/').pop() || '';
     const image = path === '/' ? agencyVisual.src
       : path.startsWith('/blog/') ? articleVisuals[slug]?.src
-      : /^\/services\/[^/]+$/.test(path) ? serviceVisuals[slug]?.src
+      : /^\/services\/[^/]+$/.test(path) ? serviceShowcaseVisuals[slug]?.src
       : path.startsWith('/portfolio/') ? caseStudies.find(project => project.slug === slug)?.heroImage
       : undefined;
     return { url: absoluteUrl(localizedPath(locale, path)), alternates: { languages: languageAlternates(path) }, ...(image ? { images: [absoluteUrl(image)] } : {}) };

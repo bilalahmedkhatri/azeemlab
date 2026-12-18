@@ -20,6 +20,8 @@ const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.
 const files = walk(src).filter(f => {
   const rel = path.relative(src, f).replaceAll('\\', '/');
   if (rel.startsWith('app/') && locales.includes(rel.split('/')[1])) return false;
+  // The standalone design preview has one canonical, unlocalized URL.
+  if (rel.startsWith('app/new-ui-page/')) return false;
   return /\.(tsx?|css)$/.test(f) && (rel.startsWith('components/') || rel.startsWith('contexts/') || rel.startsWith('hooks/') || rel.startsWith('types/') || (rel.startsWith('lib/') && contentLibs.has(path.basename(f))) || (rel.startsWith('app/') && !rel.startsWith('app/api/') && !rel.startsWith('app/[locale]/') && !/\/(sitemap|robots)\.ts$/.test(rel) && !rel.includes('llms.txt/') && !rel.includes('page_old')));
 });
 const readSource = f => {

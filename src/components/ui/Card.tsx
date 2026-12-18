@@ -23,10 +23,10 @@ export const Card: React.FC<CardProps> = ({
   };
 
   const hoverClasses = hover 
-    ? 'transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl' 
+    ? 'hover:-translate-y-1 hover:border-[#c8d9ce] hover:shadow-[0_18px_36px_#243a3029]'
     : '';
 
-  const baseClasses = `bg-white rounded-xl shadow-lg ${paddingStyles[padding]} ${hoverClasses} ${className}`;
+  const baseClasses = `rounded-[22px] border border-border bg-card text-card-foreground shadow-[inset_0_1px_0_#fff,0_7px_18px_#243a301a] transition-[border-color,box-shadow,transform] duration-300 motion-reduce:transform-none motion-reduce:transition-none ${paddingStyles[padding]} ${hoverClasses} ${className}`;
 
   return <div className={baseClasses}>{children}</div>;
 };

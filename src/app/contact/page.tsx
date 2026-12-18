@@ -2,16 +2,17 @@ import React from 'react';
 import { ProjectLinks } from '@/components/sections/ProjectLinks';
 import ContactForm from './ContactForm';
 import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaLinkedin, FaFacebook, FaInstagram } from 'react-icons/fa';
+import pageStyles from '@/components/ui/AgencyPage.module.css';
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-background py-20">
+    <div className={`${pageStyles.page} min-h-screen py-20`}>
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           <h1 className="font-heading text-4xl md:text-6xl font-bold mb-12">Let’s talk about your project</h1>
           <div className="grid md:grid-cols-2 gap-12 items-start">
             {/* Left Column - Contact Form */}
-            <div className="bg-card rounded-xl shadow-lg p-8 md:p-10">
+            <div className={`${pageStyles.panel} p-8 md:p-10`}>
               <h2 className="font-heading text-3xl font-bold text-foreground mb-4">
                 Let&apos;s Start Your Project
               </h2>

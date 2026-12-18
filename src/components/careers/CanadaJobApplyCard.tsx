@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { CheckCircle2, Send, AlertCircle, Mail } from 'lucide-react';
+import pageStyles from '@/components/ui/ConversionPage.module.css';
 
 interface CanadaJobApplyCardProps {
   jobTitle: string;
@@ -84,7 +85,7 @@ export function CanadaJobApplyCard({
   return (
     <div
       id="apply"
-      className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+      className={`${pageStyles.formPanel} p-6`}
     >
       <div className="mb-5">
         <h2 className="font-heading text-base font-bold text-slate-900">
