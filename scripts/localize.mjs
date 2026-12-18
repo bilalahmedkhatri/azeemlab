@@ -11,7 +11,7 @@ const out = path.join(src, 'generated');
 const catalogDir = path.join(root, 'translations');
 const locales = ['en', 'ru', 'nl', 'fr', 'es', 'pt-BR', 'zh-Hans', 'ko', 'ja'];
 const targetLanguages = { ru: 'ru', nl: 'nl', fr: 'fr', es: 'es', 'pt-BR': 'pt', 'zh-Hans': 'zh-CN', ko: 'ko', ja: 'ja' };
-const glossary = ['AzeemLab', 'Azeem Lab', 'azeemlab', 'Next.js', 'GreenLife', 'SmartConcierge', 'QuantumLeap', 'AI Letter Generator', 'LinkedIn', 'Facebook', 'Instagram', 'WhatsApp', 'OpenAI', 'ChatGPT', 'Gemini', 'Perplexity'];
+const glossary = ['AzeemLab', 'Azeem Lab', 'azeemlab', 'GenZee', 'Next.js', 'GreenLife', 'SmartConcierge', 'QuantumLeap', 'AI Letter Generator', 'LinkedIn', 'Facebook', 'Instagram', 'WhatsApp', 'OpenAI', 'ChatGPT', 'Gemini', 'Perplexity'];
 const protectedTokens = text => [...glossary.filter(term => text.includes(term)), ...(text.match(/\/services\/[a-z0-9-]+/gi) || []), ...(text.match(/\b\d{1,2}(?:am|pm)\b/gi) || []), ...(text.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || [])].sort((a, b) => b.length - a.length);
 const numericPattern = /\d+(?:[.,]\d+|[ \u00a0\u202f]\d{3}(?!\d))*(?:\s*%|\+)?/g;
 const numbers = text => text.replace(/XQH\d+QX/g, '').match(numericPattern)?.map(n => n.replace(/\s/g, '')) || [];
