@@ -148,7 +148,7 @@ export default function TermsPage() {
                 For questions about these Terms of Service, please contact us at:
               </p>
               <p className="text-accent font-semibold mt-4">
-                Email: legal@testweb.com<br />
+                Email: bilal.azeemlab@gmail.com<br />
                 Phone: +92 (321) 300 93 21
               </p>
             </section>
