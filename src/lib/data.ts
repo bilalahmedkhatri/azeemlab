@@ -1293,7 +1293,7 @@ export const teamMembers: TeamMember[] = [
     name: 'Sergei Sokolov',
     position: 'Founder, COO & CEO',
     bio: 'Sergei Sokolov is a visionary leader driving business growth through innovation and data-driven strategies. He champions digital transformation, builds high-performing teams, and delivers impactful business solutions.',
-    image: '/images/team/sergei-sokolov.jpg',
+    image: 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/creators/azeemlab/sergei-sokolov-40525673919a0094.svg',
     social: {
       linkedin: 'https://linkedin.com/in/sergei-sokolov',
       twitter: 'https://twitter.com/AzeemLab',
@@ -1304,7 +1304,7 @@ export const teamMembers: TeamMember[] = [
     name: 'Bilal Ahmed',
     position: 'CTO',
     bio: 'Visionary leader with 4+ years of experience in digital innovation and strategic business development. Passionate about transforming ideas into successful digital products.',
-    image: '/images/team/azeem.jpg',
+    image: 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/authors/1/6b15bdb52de861e33225cb645f2324e4042b4183a6276dbe3e725e6d3729b0f4.webp',
     social: {
       linkedin: 'https://linkedin.com/in/muhammedazeem',
       twitter: 'https://twitter.com/AzeemLab',
@@ -1315,7 +1315,7 @@ export const teamMembers: TeamMember[] = [
     name: 'Usman Ghani',
     position: 'Project Manager',
     bio: 'Organised, detail-oriented project manager who keeps teams on track and clients delighted. Ensures every project is delivered on time and exceeds expectations.',
-    image: '/images/team/jessica.jpg',
+    image: 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/creators/azeemlab/usman-ghani-9b0f0d65d0d9885e.svg',
     social: {
       linkedin: 'https://linkedin.com/in/jessicawilliams',
     },
@@ -1324,7 +1324,7 @@ export const teamMembers: TeamMember[] = [
     name: 'Muhammad Talat',
     position: 'UI/UX Designer',
     bio: 'Award-winning designer with a keen eye for detail and user-centred design principles. Creates beautiful, intuitive interfaces that users love.',
-    image: '/images/team/david.jpg',
+    image: 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/creators/azeemlab/muhammad-talat-cf4a33c3cf10ee91.svg',
     social: {
       linkedin: 'https://linkedin.com/in/davidchen',
       twitter: 'https://twitter.com/davidchen',
