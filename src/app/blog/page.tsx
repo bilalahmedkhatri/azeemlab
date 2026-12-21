@@ -2,6 +2,9 @@ import React from 'react';
 import Image from 'next/image';
 import { getLocale } from 'next-intl/server';
 import { listBlogPage } from '@/lib/blog/queries';
+import { listCategories } from '@/lib/blog/categories';
+import BlogCategoryFilter, { categoryFilterLabels } from '@/lib/blog/category-filter';
+import { staticPostsForCategory } from '@/lib/blog/static-categories';
 import { postView } from '@/lib/blog/adapter';
 import { blogConfig, blogPath } from '@/lib/blog/config';
 import { normalizeBlogPage } from '@/lib/blog/pagination';
@@ -27,14 +30,19 @@ export default async function BlogListingPage({ searchParams }: { searchParams?:
   const locale = await getLocale();
   const query = await searchParams || {};
   const page = typeof query.page === 'string' && /^\d{1,5}$/.test(query.page) ? Number(query.page) : 1;
-  const category = typeof query.category === 'string' ? query.category : undefined;
+  const category = typeof query.category === 'string' && query.category.trim() ? query.category.trim().slice(0, 160) : undefined;
+  const categories = await listCategories().catch(error => {
+    if (!(error instanceof BlogUnavailableError)) throw error;
+    return [];
+  });
+  const seeds = staticPostsForCategory(blogPosts, category);
   let unavailable = false;
-  const result = await listBlogPage(locale, page, blogPosts, category).catch(error => {
+  const result = await listBlogPage(locale, page, seeds, category).catch(error => {
     if (!(error instanceof BlogUnavailableError)) throw error;
     unavailable = true;
     const safePage = normalizeBlogPage(page);
     const size = blogConfig.pageSize;
-    const ordered = [...blogPosts].sort((a, b) => Date.parse(b.publishDate) - Date.parse(a.publishDate) || a.slug.localeCompare(b.slug));
+    const ordered = [...seeds].sort((a, b) => Date.parse(b.publishDate) - Date.parse(a.publishDate) || a.slug.localeCompare(b.slug));
     const offset = (safePage - 1) * size;
     const selected = ordered.slice(offset, offset + size + 1);
     return { references: selected.slice(0, size).map(post => ({ source: 'static' as const, key: post.slug })), posts: [], page: safePage, hasNext: selected.length > size && safePage < blogConfig.maxPage };
@@ -63,6 +71,7 @@ export default async function BlogListingPage({ searchParams }: { searchParams?:
           </p>
         </div>
 
+        <div className="mx-auto max-w-7xl"><BlogCategoryFilter action={blogPath(locale)} categories={categories} selected={category} labels={categoryFilterLabels(locale)} /></div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {posts.map((post, index) => (
             <Link key={post.key} href={post.href} className="group">
