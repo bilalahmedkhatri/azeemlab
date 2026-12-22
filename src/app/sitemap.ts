@@ -14,8 +14,10 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     '/', '/about', '/services', '/portfolio', '/blog', '/careers', '/process', '/partners', '/guest-post', '/contact', '/privacy', '/terms', '/pricing/plan_detail/business',
-    '/canada', '/canada/regina/legacy-system-modernization',
+    '/canada', '/canada/oshawa', '/canada/winnipeg', '/canada/regina/legacy-system-modernization',
     ...canadaCityPaths(),
+    '/services/lead-follow-up-automation', '/services/analytics-setup',
+    '/services/legacy-system-modernization', '/services/nonprofit-web-design',
     ...services.map(service => `/services/${service.slug}`),
     ...services.flatMap(service => (service.locationPages || []).map(location => `/services/${service.slug}/${location.slug}`)),
     ...caseStudies.map(project => `/portfolio/${project.slug}`),

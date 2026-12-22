@@ -93,5 +93,5 @@ export function BlogContent({ document, assets }: { document: DocNode | null; as
     else return null;
     return <figure key={key} className="my-8 overflow-hidden rounded-2xl border border-gray-200 bg-white">{media}{(caption || attribution) && <figcaption className="px-5 py-4 text-sm leading-relaxed text-gray-600">{caption}{attribution && <span className={caption ? 'mt-1 block' : 'block'}>{renderChildren(attribution)}</span>}</figcaption>}</figure>;
   }
-  return <div className="max-w-4xl break-words">{render(document, 0)}</div>;
+  return <div className="w-full min-w-0 break-words">{render(document, 0)}</div>;
 }

@@ -9,8 +9,8 @@ const city = getCanadaCity('regina');
 export const metadata: Metadata = city
   ? createPageMetadata(
       '/canada/regina',
-      `Web Development, AI and Software for ${city.name}, ${city.provinceAbbr} | AzeemLab`,
-      `${city.intro} CAD pricing, ${city.tax} ${city.taxDetail} and ${city.privacy} alignment.`
+      city.metaTitle,
+      city.metaDescription
     )
   : { title: 'Page Not Found' };
 

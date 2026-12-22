@@ -29,7 +29,7 @@ export default async function LatestBlogPosts({ currentSlug, source }: { current
   ], currentHref);
   if (!cards.length) return null;
 
-  return <section aria-labelledby="latest-blog-heading" className="mt-12 max-w-4xl border-t border-gray-200 pt-10">
+  return <section aria-labelledby="latest-blog-heading" className="mt-12 border-t border-gray-200 pt-10">
     <h2 id="latest-blog-heading" className="mb-6 text-2xl font-bold text-neutral-dark">Latest articles</h2>
     <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
       {cards.map(card => <li key={card.href} className="min-w-0">

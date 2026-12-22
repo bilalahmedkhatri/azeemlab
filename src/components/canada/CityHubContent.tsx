@@ -103,7 +103,7 @@ export function CityHubContent({ city }: { city: CanadaCity }) {
                 Canada · {city.province}
               </div>
               <h1>
-                Software, AI and web development for {city.name} businesses
+                {city.headline}
               </h1>
               <p>{city.intro}</p>
               <div className={base.actions}>

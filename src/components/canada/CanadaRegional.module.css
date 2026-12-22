@@ -376,7 +376,7 @@
 .legacy > section > div,
 .legacy > section > div:global(.container) {
   width: 100%;
-  max-width: var(--site-content-width, 1536px);
+  max-width: var(--site-content-width, 1420px);
   margin-inline: auto;
   padding-inline: 24px;
 }

@@ -7,6 +7,8 @@ import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, X } from 'lucide-react';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Button, ButtonBase, Card, CardActionArea, Container, Drawer, Grow, IconButton, Stack, Tab, Tabs, Typography, useMediaQuery } from '@mui/material';
 import styles from './NewUiHome.module.css';
+import { Snowfall } from '@/components/layout/Snowfall';
+import { SnowboardRider } from '@/components/layout/SnowboardRider';
 
 type Service = { slug: string; title: string; description: string; image: string };
 type Project = { slug: string; client: string; category: string; summary?: string };
@@ -45,8 +47,9 @@ export function NewUiHome({ services, projects, faqs, embedded = false, heroImag
       {!embedded && <>
       <div className={styles.announcement}><span>Design that works. Technology that moves you forward.</span><Link href="/contact">Start a conversation <ArrowRight size={15} /></Link></div>
       <header className={styles.header}>
-        <Container maxWidth="xl" className={styles.headerInner}>
-          <Link href="/" className={styles.brand} aria-label="AzeemLab home"><span className={styles.brandMark}><Image src="/brand-mark.png" alt="" width={42} height={42} /></span><span>azeemlab<span className={styles.brandDot}>.</span></span></Link>
+        <Snowfall variant="header" onDark />
+        <Container maxWidth="lg" className={styles.headerInner}>
+          <Link href="/" className={styles.brand} aria-label="AzeemLab home"><span className={styles.brandMark}><Image src="/brand-mark.png" alt="" width={42} height={42} /></span><SnowboardRider onDark /><span className={styles.brandWord}>azeemlab<span className={styles.brandDot}>.</span></span></Link>
           <nav className={styles.desktopNav} aria-label="Preview navigation">{nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
           <Button component={Link} href="/contact" variant="contained" endIcon={<ArrowUpRight size={17} />} className={styles.headerCta}>Let’s talk</Button>
           <IconButton className={styles.mobileMenu} onClick={() => setMenuOpen(true)} aria-label="Open navigation"><Menu size={25} /></IconButton>
@@ -144,6 +147,7 @@ export function NewUiHome({ services, projects, faqs, embedded = false, heroImag
         <section className={styles.cta} aria-labelledby="cta-heading"><Container maxWidth="xl"><Typography component="p" className={styles.sectionKicker}>YOUR NEXT CHAPTER STARTS HERE</Typography><Typography component="h2" id="cta-heading">Have something<br /><em>great in mind?</em></Typography><div><Typography component="p">Let’s give it the digital presence it deserves.</Typography><Button component={Link} href="/contact" variant="contained" endIcon={<ArrowUpRight size={18} />}>Tell us about your project</Button></div></Container></section>
       </main>
       {!embedded && <footer className={styles.footer}>
+        <Snowfall variant="footer" />
         <Container maxWidth="xl">
           <div className={styles.footerLead}>
             <div>
@@ -154,7 +158,7 @@ export function NewUiHome({ services, projects, faqs, embedded = false, heroImag
           </div>
           <div className={styles.footerGrid}>
             <div className={styles.footerBrand}>
-              <Link href="/" className={styles.brand} aria-label="AzeemLab home"><span className={styles.brandMark}><Image src="/brand-mark.png" alt="" width={42} height={42} /></span><span>azeemlab<span className={styles.brandDot}>.</span></span></Link>
+              <Link href="/" className={styles.brand} aria-label="AzeemLab home"><span className={styles.brandMark}><Image src="/brand-mark.png" alt="" width={42} height={42} /></span><SnowboardRider onDark /><span className={styles.brandWord}>azeemlab<span className={styles.brandDot}>.</span></span></Link>
               <p>Thoughtful design, dependable development, and practical AI for businesses ready to move forward.</p>
             </div>
             <nav className={styles.footerNav} aria-label="Footer navigation">

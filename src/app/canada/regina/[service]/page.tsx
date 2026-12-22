@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return createPageMetadata(
     `/canada/${city.slug}/${angle.slug}`,
-    `${angle.title} in ${city.name}, ${city.provinceAbbr} | AzeemLab`,
-    `${angle.outcome} Starting from CAD pricing, ${city.tax} ${city.taxDetail} and ${city.privacy} alignment.`
+    angle.slug === 'seo' ? `SEO Services in ${city.name}, ${city.provinceAbbr} | AzeemLab` : `${angle.title} in ${city.name}, ${city.provinceAbbr} | AzeemLab`,
+    angle.outcome
   );
 }
 

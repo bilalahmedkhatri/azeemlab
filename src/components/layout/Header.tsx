@@ -8,9 +8,12 @@ import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { navLinks } from '@/lib/navigation';
 import styles from './SiteLayout.module.css';
 import { stripLocale } from '@/i18n/config';
+import { Snowfall } from './Snowfall';
+import { SnowboardRider } from './SnowboardRider';
 
 export const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = stripLocale(usePathname());
   const menuButton = useRef<HTMLButtonElement>(null);
   const navigation = useRef<HTMLElement>(null);
@@ -19,6 +22,12 @@ export const Header = () => {
     setIsOpen(false);
     navigation.current?.querySelectorAll('details[open]').forEach(detail => detail.removeAttribute('open'));
   };
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -42,9 +51,10 @@ export const Header = () => {
   }, []);
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${isScrolled ? styles.headerCompact : ''}`}>
+      <Snowfall variant="header" />
       <nav className={`container ${styles.nav}`} aria-label="Main navigation" ref={navigation}>
-        <Link href="/" className={styles.logo} aria-label="AzeemLab home" onClick={closeMenus}><span className={styles.logoMark}><Image src="/brand-mark.png" alt="" width={42} height={42} priority /></span>azeemlab<span className={styles.logoDot}>.</span></Link>
+        <Link href="/" className={styles.logo} aria-label="AzeemLab home" onClick={closeMenus}><span className={styles.logoMark}><Image src="/brand-mark.png" alt="" width={42} height={42} priority /></span><SnowboardRider /><span className={styles.logoWord}>azeemlab<span className={styles.logoDot}>.</span></span></Link>
         <button ref={menuButton} className={styles.menuButton} type="button" onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen} aria-controls="site-navigation" aria-label={isOpen ? 'Close navigation' : 'Open navigation'}>{isOpen ? <X size={22} /> : <Menu size={22} />}</button>
         <div id="site-navigation" className={`${styles.links} ${isOpen ? styles.linksOpen : ''}`}>
           {navLinks.filter(link => link.href !== '/contact').map(link => link.children ? (

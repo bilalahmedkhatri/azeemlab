@@ -7,6 +7,7 @@ import { serviceBands, formatCad } from "@/lib/pricing";
 import { absoluteUrl } from "@/lib/site";
 import base from "@/app/canada/page.module.css";
 import styles from "./CanadaRegional.module.css";
+import { SeoServiceSections, seoServiceFaqs } from "./SeoServiceSections";
 import {
   RegionalDelivery,
   RegionalFAQ,
@@ -24,14 +25,15 @@ export function CityServiceContent({
   const band =
     serviceBands.find((item) => item.slug === angle.slug) ?? serviceBands[0];
   const deliverables = serviceDeliverables[angle.slug] ?? [];
-  const faqs = [...city.faqs, ...sharedFaqs];
+  const isSeo = angle.slug === "seo";
+  const faqs = isSeo ? seoServiceFaqs(city) : [...city.faqs, ...sharedFaqs];
   const pageUrl = absoluteUrl(`/en/canada/${city.slug}/${angle.slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Service",
-        name: `${angle.title} in ${city.name}, ${city.provinceAbbr}`,
+        name: isSeo ? `SEO services in ${city.name}, ${city.provinceAbbr}` : `${angle.title} in ${city.name}, ${city.provinceAbbr}`,
         serviceType: angle.title,
         provider: {
           "@type": "Organization",
@@ -184,7 +186,7 @@ export function CityServiceContent({
               ))}
             </ul>
           </div>
-          <div className={styles.marketGrid}>
+          {!isSeo && <div className={styles.marketGrid}>
             {city.marketPoints.map((point) => (
               <div key={point.label} className={styles.marketCard}>
                 <strong>{point.stat}</strong>
@@ -192,24 +194,26 @@ export function CityServiceContent({
                 <small>{point.source}</small>
               </div>
             ))}
-          </div>
+          </div>}
         </div>
       </section>
-      <RegionalWorkflow />
-      <RegionalPricing includeCare />
-      <RegionalDelivery city={city} />
+      {isSeo ? <SeoServiceSections city={city} /> : <>
+        <RegionalWorkflow />
+        <RegionalPricing includeCare />
+        <RegionalDelivery city={city} />
+      </>}
       <RegionalFAQ title={`${angle.title} FAQs for ${city.name}`} faqs={faqs} />
       <section className={base.contact}>
         <div className={base.wrap}>
           <div className={base.cta}>
             <div>
               <h2>
-                Get a fixed-scope {angle.title.toLowerCase()} plan for{" "}
+                Get a fixed-scope {isSeo ? "SEO" : angle.title.toLowerCase()} plan for{" "}
                 {city.name}.
               </h2>
               <p>
                 We review your current setup and return a written, CAD-priced
-                milestone plan. No open-ended retainer, no seat fees.
+                milestone plan with agreed deliverables and review points.
               </p>
             </div>
             <div className={base.ctaActions}>

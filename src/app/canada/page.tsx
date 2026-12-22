@@ -34,8 +34,8 @@ import {
 
 export const metadata: Metadata = createPageMetadata(
   '/canada',
-  'Custom Software, AI Automation and Web Development in Canada | AzeemLab',
-  'Remote-first responsive web design, front end development, AI workflow automation, custom AI development, e-commerce, and legacy modernization for Canadian SMBs.'
+  'Custom Software & AI Automation for Canadian SMBs | AzeemLab',
+  'Custom software development, AI workflow automation and CRM/ERP integrations for Canadian small and mid-sized businesses. Remote delivery and CAD quotes.'
 );
 
 const compactServices = [
@@ -146,6 +146,21 @@ const expansionCmas = [
 ];
 
 const faqs = [
+  {
+    question: 'How do we choose an IT service provider for a Canadian small business?',
+    answer:
+      'Start with the work you need covered. For day-to-day device support, network monitoring or an enterprise service desk, compare managed IT providers on coverage, response times and escalation. For custom software, AI workflow automation or CRM/ERP integration, compare development teams on scope, system access, testing, handover and ongoing costs. AzeemLab focuses on the development and integration work, delivered remotely.',
+  },
+  {
+    question: 'Can you modernize legacy software alongside our managed IT provider?',
+    answer:
+      'Yes. We can scope a portal, API integration or workflow around your existing software while your IT provider retains its agreed infrastructure responsibilities. Start with one workflow, document access and dependencies, test migration and rollback, and agree who handles application issues after launch.',
+  },
+  {
+    question: 'Can you build cloud-connected applications for Canadian businesses?',
+    answer:
+      'We develop web applications and integrations in an agreed cloud environment. Before choosing a platform, identify the systems to connect, data location requirements, account ownership, backup responsibilities and running costs. Your proposal defines application deployment and support responsibilities.',
+  },
   {
     question: 'Does AzeemLab have a physical office in Canada?',
     answer:
@@ -328,7 +343,7 @@ export default function CanadaHubPage() {
             </Link>
             <Link href="/services/ai-automation" className={styles.serviceCard}>
               <div className={styles.cardTop}><span className={`${styles.iconDisc} ${styles.blueIcon}`}><Zap aria-hidden="true" size={30} /></span><ArrowUpRight aria-hidden="true" size={21} /></div>
-              <h3>AI Workflow Automation for Business</h3>
+              <h3>AI Workflow Automation for Canadian Small Businesses</h3>
               <p>Connect CRM, ERP, and accounting tools to automate lead management, bill-of-lading document processing, and invoice routing across Canadian operations.</p>
               <div className={styles.cardFooter}><span>custom AI workflow automation · OCR</span><ArrowUpRight aria-hidden="true" size={18} /></div>
             </Link>
@@ -339,6 +354,19 @@ export default function CanadaHubPage() {
               <h3>{svc.title}</h3><p>{svc.desc}</p><div className={styles.cardFooter}>{svc.keyword}</div>
             </Link>
           ); })}</div>
+          <div className={styles.mainServices}>
+            <Link href="/canada/regina/legacy-system-modernization" className={styles.serviceCard}>
+              <h3>Legacy system modernization for Canadian manufacturers</h3>
+              <p>Connect an older ERP to a dealer portal, order dashboard or document workflow. Start with one module, map dependencies, and plan testing and rollback before migration.</p>
+              <div className={styles.cardFooter}><span>Explore the Regina modernization blueprint</span><ArrowUpRight aria-hidden="true" size={18} /></div>
+            </Link>
+            <Link href="/canada/moncton/ai-integrations" className={styles.serviceCard}>
+              <h3>Bilingual AI chatbot and CRM integration</h3>
+              <p>Plan English and French answers from approved business content, with human handoff and a connection to your existing CRM. Define language review and data access before launch.</p>
+              <div className={styles.cardFooter}><span>Explore AI chatbot integration in Moncton</span><ArrowUpRight aria-hidden="true" size={18} /></div>
+            </Link>
+          </div>
+          <p>Looking for help with search visibility? Explore <Link href="/canada/halifax/seo" className={styles.textLink}>SEO services in Halifax</Link> and <Link href="/canada/victoria/seo" className={styles.textLink}>SEO services in Victoria, BC</Link>. For custom applications, see <Link href="/canada/kelowna" className={styles.textLink}>full-stack web development in Kelowna</Link>.</p>
         </div>
       </section>
 
@@ -374,6 +402,11 @@ export default function CanadaHubPage() {
             </div>
             <div className={styles.tableHint}><ArrowLeftRight aria-hidden="true" size={16} /><span>Scroll to compare</span></div>
           </div>
+          <div className={styles.subHead}><h3>Focused software and automation services</h3><p>Two more ways to start with a defined business problem.</p></div>
+          <div className={styles.mainServices}>
+            <Link href="/canada/oshawa" className={styles.serviceCard}><h3>AI workflow automation in Oshawa</h3><p>Connect website enquiries, CRM follow-up and document handoffs. Explore a sample workflow and plan a focused first build.</p><div className={styles.cardFooter}><span>Explore Oshawa automation services</span><ArrowUpRight size={18} aria-hidden="true" /></div></Link>
+            <Link href="/canada/winnipeg" className={styles.serviceCard}><h3>Custom AI software in Winnipeg</h3><p>Plan a knowledge assistant, document workflow or integration around your existing systems, with clear access and review steps.</p><div className={styles.cardFooter}><span>Explore Winnipeg AI development</span><ArrowUpRight size={18} aria-hidden="true" /></div></Link>
+          </div>
           <div className={styles.subHead}><h3>Additional mid-sized Canadian CMAs</h3><p>Phase 2 expansion · 100k to 500k population · StatCan 2021</p></div>
           <div className={styles.tableShell}>
             <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="Additional mid-sized Canadian CMAs">
@@ -398,7 +431,7 @@ export default function CanadaHubPage() {
           ); })}</ol>
           <div className={styles.deliveryBottom}>
             <div className={styles.commitments}><div className={styles.panelHeading}><FileCheck2 aria-hidden="true" size={25} /><h3>Delivery SLA</h3></div><dl>{slaRows.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.val}</dd></div>)}</dl></div>
-            <div className={styles.ownership}><span className={styles.iconDisc}><ShieldCheck aria-hidden="true" size={30} /></span><h3>100% client ownership</h3><p>{faqs[4].answer}</p><div className={styles.stack}><span>Core stack</span><p>Next.js 15 · TypeScript · PostgreSQL · Tailwind CSS · Framer Motion · OpenAI API · Vercel · AWS S3</p></div></div>
+            <div className={styles.ownership}><span className={styles.iconDisc}><ShieldCheck aria-hidden="true" size={30} /></span><h3>100% client ownership</h3><p>{faqs.find((faq) => faq.question === 'Do Canadian clients own 100% of the source code?')?.answer}</p><div className={styles.stack}><span>Core stack</span><p>Next.js 15 · TypeScript · PostgreSQL · Tailwind CSS · Framer Motion · OpenAI API · Vercel · AWS S3</p></div></div>
           </div>
         </div>
       </section>

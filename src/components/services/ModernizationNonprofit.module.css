@@ -1,0 +1,62 @@
+.legacyPage { background: #f4f7fb; color: #172944; }
+.legacyOpening { color: #f1f5fb; background: #152741; padding-bottom: clamp(2.2rem, 6vw, 5rem); }
+.legacyHero { padding-block: clamp(2.6rem, 7vw, 6rem); }
+.legacyHero h1 { max-width: 20ch; }
+.legacyHero > div { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.5rem; }
+.legacyHero p { color: #dbe5f2; margin: 0; max-width: 60ch; }
+.legacyOpening a.legacyCta { background: #cee0ff; color: #152741; }
+.legacyOpening a.legacyCta:hover { background: #ecf3ff; }
+.legacyOpening a:focus-visible { outline-color: #ffe09c; }
+.systemMap { margin: 0; border: 1px solid #7187a5; }
+.systemMap figcaption { padding: .85rem 1.2rem; color: #dbe5f2; font-size: .9rem; border-bottom: 1px solid #7187a5; }
+.systemMap ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.systemMap li { padding: clamp(1.1rem, 3vw, 2rem); }
+.systemMap li + li { border-inline-start: 1px solid #7187a5; }
+.systemMap strong, .systemMap span { display: block; }
+.systemMap span { color: #dbe5f2; margin-top: .55rem; }
+.legacyChoices { margin: 0; }
+.legacyChoices > div { padding: 1rem 0; border-top: 1px solid #b9cadf; }
+.legacyChoices dt { font-weight: 700; }
+.legacyChoices dd { margin: .4rem 0 0; }
+.legacyExample { background: #e2eaf6; }
+.legacyExample li + li { margin-top: .6rem; }
+.migrationSteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding-inline-start: 1.4rem; margin: 2rem 0 0; }
+.migrationSteps li { padding-top: 1rem; border-top: 2px solid #6987bb; }
+
+.serviceMatrix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #b9cadf; margin-top: 2rem; }
+.serviceMatrix article { padding: 1.5rem; display: flex; flex-direction: column; }
+.serviceMatrix article + article { border-inline-start: 1px solid #b9cadf; }
+.serviceMatrix article p:last-child { margin: auto 0 0; padding-top: 1rem; border-top: 1px dashed #91a7c4; font-size: .94rem; }
+.decision { padding-top: clamp(2.8rem, 6vw, 5rem); }
+.decision p { color: #dbe5f2; }
+.decision p + h3, .story dt { margin-top: 1.5rem; }
+.legacyPage, .nonprofitPage { overflow-wrap: anywhere; }
+
+.nonprofitPage { background: #fbf7eb; color: #273b30; }
+.nonprofitHero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 6rem); align-items: center; padding-block: clamp(3rem, 8vw, 7rem); }
+.nonprofitPage .nonprofitHero h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.65rem, 6.3vw, 5.5rem); }
+.journeyNav { background: #f2e2ba; padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 1.2rem 1.2rem 1.2rem .2rem; }
+.nonprofitPage .journeyNav h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+.journeyNav a { display: block; margin-top: .65rem; padding: .65rem 0; border-bottom: 1px solid #a8956c; }
+.journeys { background: #efe6cb; padding-block: clamp(2.8rem, 6vw, 5rem); }
+.journeys article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem; align-items: baseline; padding-block: 1.45rem; border-bottom: 1px solid #ac9a75; }
+.journeys article:first-of-type { margin-top: 1rem; }
+.journeys article p { margin: 0; }
+.nonprofitDemo { background: #f4e9cd; padding: clamp(1rem, 3vw, 1.75rem); border-radius: .8rem; }
+.editorialBand { background: #e0ead8; }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+.story aside { padding: clamp(1.3rem, 4vw, 3rem); background: #273b30; color: #fbf7eb; border-radius: 2rem 2rem 2rem .2rem; }
+.story aside h3 { font: 400 1.8rem/1.2 Georgia, serif; }
+.story dt { color: #f2d495; font-weight: 700; }
+.story dd { margin: .3rem 0 0; }
+.story dl { margin: 0; }
+
+@media (max-width: 760px) {
+  .story, .serviceMatrix { grid-template-columns: minmax(0, 1fr); }
+  .serviceMatrix article { padding-inline: 0; }
+  .serviceMatrix article + article { border-inline-start: 0; border-top: 1px solid #b9cadf; }
+  .systemMap ol, .nonprofitHero, .journeys article, .migrationSteps { grid-template-columns: 1fr; }
+  .systemMap li + li { border-inline-start: 0; border-top: 1px solid #7187a5; }
+  .journeys article { gap: .65rem; }
+  .migrationSteps { gap: .7rem; }
+}

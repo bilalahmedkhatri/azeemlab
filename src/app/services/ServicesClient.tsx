@@ -82,6 +82,15 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <section className="container pb-16" aria-labelledby="focused-services-heading">
+        <h2 id="focused-services-heading" className="mb-5 text-3xl font-semibold">Specialised services</h2>
+        <div className="flex flex-wrap gap-4">
+          <Button href="/services/lead-follow-up-automation">Lead follow-up automation</Button>
+          <Button href="/services/analytics-setup">GA4 and conversion tracking setup</Button>
+          <Button href="/services/legacy-system-modernization">Legacy system modernization</Button>
+          <Button href="/services/nonprofit-web-design">Nonprofit web design</Button>
+        </div>
+      </section>
       <CTASection />
     </div>
   );

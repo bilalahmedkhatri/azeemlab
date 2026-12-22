@@ -9,7 +9,7 @@ html:lang(zh-Hans) body, html:lang(ko) body, html:lang(ja) body {
 
 /* ---------- LIGHT MODE ---------- */
 :root {
-  --site-content-width: 1536px;
+  --site-content-width: 1420px;
   --type-12: clamp(13px, calc(12.6px + 0.1vw), 14px);
   --type-13: clamp(14px, calc(13.6px + 0.1vw), 15px);
   --type-14: clamp(15px, calc(14.6px + 0.1vw), 16px);

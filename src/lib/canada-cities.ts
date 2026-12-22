@@ -28,6 +28,9 @@ export type CanadaCity = {
   taxDetail: string;
   privacy: string;
   languages: string;
+  metaTitle: string;
+  metaDescription: string;
+  headline: string;
   intro: string;
   marketPoints: CityMarketPoint[];
   serviceAngles: CityServiceAngle[];
@@ -37,6 +40,9 @@ export type CanadaCity = {
 export const canadaCities: CanadaCity[] = [
   {
     slug: 'regina',
+    metaTitle: 'Custom Web App Development in Regina, SK | AzeemLab',
+    metaDescription: 'Custom web apps, dealer portals and ERP workflow automation for Regina businesses. Remote delivery, CAD quotes and source-code handover.',
+    headline: 'Custom web app development for Regina businesses',
     name: 'Regina',
     province: 'Saskatchewan',
     provinceAbbr: 'SK',
@@ -70,8 +76,8 @@ export const canadaCities: CanadaCity[] = [
       },
       {
         slug: 'seo',
-        title: 'Ag-tech and B2B search visibility',
-        headline: 'Be found when Prairie buyers search for your products',
+        title: 'SEO services for Regina businesses',
+        headline: 'SEO services for Regina manufacturers and B2B teams',
         problem: 'Technical sites bury product and service pages, so regional buyers cannot find them in search.',
         outcome: 'Technical SEO, structured data and regional content architecture built for B2B discovery.',
       },
@@ -96,6 +102,9 @@ export const canadaCities: CanadaCity[] = [
   },
   {
     slug: 'moncton',
+    metaTitle: 'Moncton Web Design & Small Business Automation | AzeemLab',
+    metaDescription: 'Web design, custom development and small business automation for Moncton. Plan English/French content, CRM integrations and a CAD-priced project.',
+    headline: 'Web design and small business automation in Moncton',
     name: 'Moncton',
     province: 'New Brunswick',
     provinceAbbr: 'NB',
@@ -115,8 +124,8 @@ export const canadaCities: CanadaCity[] = [
     serviceAngles: [
       {
         slug: 'ai-integrations',
-        title: 'Bilingual AI customer support',
-        headline: 'Answer English and French questions without doubling your team',
+        title: 'Bilingual AI chatbot integration',
+        headline: 'English and French AI chatbot integration for Moncton businesses',
         problem: 'Insurance, finance and 3PL teams answer the same questions twice, in two languages, across email and phone.',
         outcome: 'A guardrailed assistant with language detection, knowledge search and CRM sync, with human handoff for edge cases.',
       },
@@ -155,6 +164,9 @@ export const canadaCities: CanadaCity[] = [
   },
   {
     slug: 'kelowna',
+    metaTitle: 'Full-Stack Web Development in Kelowna, BC | AzeemLab',
+    metaDescription: 'Full-stack web development for Kelowna businesses. Custom booking sites, customer portals, inventory integrations and seasonal workflow automation.',
+    headline: 'Full-stack web development for Kelowna businesses',
     name: 'Kelowna',
     province: 'British Columbia',
     provinceAbbr: 'BC',
@@ -188,10 +200,10 @@ export const canadaCities: CanadaCity[] = [
       },
       {
         slug: 'ai-automation',
-        title: 'Seasonal operations automation',
-        headline: 'Keep harvest, staffing and orders moving in peak season',
+        title: 'Small business workflow automation',
+        headline: 'Marketing and operations automation for Kelowna businesses',
         problem: 'Seasonal staffing, purchase orders and fulfilment are coordinated manually across tools.',
-        outcome: 'Automated scheduling, document handling and order routing that scales up and down with the season.',
+        outcome: 'Connect enquiry forms to your CRM, route follow-up tasks to your team, and automate document handling and order updates around seasonal demand.',
       },
     ],
     faqs: [
@@ -214,6 +226,9 @@ export const canadaCities: CanadaCity[] = [
   },
   {
     slug: 'halifax',
+    metaTitle: 'Halifax Web Development & Business Automation | AzeemLab',
+    metaDescription: 'Custom web development and small business automation for Halifax teams. Connect portals, documents and existing systems with remote delivery and CAD quotes.',
+    headline: 'Web development and small business automation in Halifax',
     name: 'Halifax',
     province: 'Nova Scotia',
     provinceAbbr: 'NS',
@@ -247,10 +262,10 @@ export const canadaCities: CanadaCity[] = [
       },
       {
         slug: 'seo',
-        title: 'Tech and SaaS search visibility',
-        headline: 'Compete for North American search traffic from Halifax',
+        title: 'SEO services in Halifax',
+        headline: 'SEO services for Halifax businesses',
         problem: 'Strong products are invisible because the site lacks technical structure and content depth.',
-        outcome: 'Technical SEO, structured data and a content architecture built around buyer intent.',
+        outcome: 'Technical SEO, service-page content and internal linking for Halifax businesses, including tech and SaaS teams. Start with crawl and index checks, then prioritise fixes using Search Console.',
       },
     ],
     faqs: [
@@ -273,6 +288,9 @@ export const canadaCities: CanadaCity[] = [
   },
   {
     slug: 'victoria',
+    metaTitle: 'Custom Web Development in Victoria, BC | AzeemLab',
+    metaDescription: 'Custom web development for Victoria businesses. Plan accessible customer portals, booking workflows and integrations with your existing business tools.',
+    headline: 'Custom web development for Victoria businesses',
     name: 'Victoria',
     province: 'British Columbia',
     provinceAbbr: 'BC',
@@ -306,10 +324,10 @@ export const canadaCities: CanadaCity[] = [
       },
       {
         slug: 'seo',
-        title: 'Tourism and SaaS discovery',
-        headline: 'Win search demand in a crowded coastal market',
+        title: 'SEO services in Victoria, BC',
+        headline: 'SEO services for Victoria, BC businesses',
         problem: 'Seasonal tourism and competitive SaaS keywords are expensive without a strong technical foundation.',
-        outcome: 'Technical SEO, local content and structured data that improve qualified organic traffic.',
+        outcome: 'Technical SEO, local service-page content and structured data for Victoria tourism and SaaS businesses. Use crawl checks and Search Console reporting to prioritise work.',
       },
     ],
     faqs: [

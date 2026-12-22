@@ -41,10 +41,10 @@ export default async function DatabaseBlogPost({ params }: PageProps) {
     <article className={`${pageStyles.page} ${pageStyles.article} min-h-screen bg-background py-15`}>
       <JSONLD id="article-schema" data={structuredData} />
       <div className="container mx-auto w-full max-w-7xl px-6">
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_19rem] gap-12 xl:gap-20 items-start">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_19rem] gap-8 items-start">
           <main className="relative min-w-0">
             <BlogShareLinks locale={post.locale} slug={post.slug} title={post.title} />
-            <header className="max-w-4xl mb-10">
+            <header className="mb-10">
               <h1 className="font-heading text-4xl md:text-6xl font-bold tracking-tight text-neutral-dark leading-[1.08] mb-7">{post.title}</h1>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500 mb-6">
                 <span className="inline-flex items-center gap-2"><Calendar className="w-4 h-4" /><time dateTime={post.publishDate}>{new Date(post.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</time></span>
@@ -56,13 +56,13 @@ export default async function DatabaseBlogPost({ params }: PageProps) {
 
             {visual && <ContentVisual visual={visual} priority />}
 
-            <div className="space-y-10 max-w-4xl">
+            <div className="space-y-10">
               <BlogContent document={result.document} assets={result.assets} />
             </div>
 
-            <section className="mt-16 pt-10 border-t border-gray-200 max-w-4xl"><h2 className="text-2xl font-bold text-neutral-dark mb-5">Explore related services</h2><ul className="grid sm:grid-cols-2 gap-3">{post.internalLinks.map(link => <li key={link.href}><Link href={link.href} className="group flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-dark hover:border-accent hover:text-accent"><span>{link.text}</span><ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link></li>)}</ul></section>
+            <section className="mt-16 pt-10 border-t border-gray-200"><h2 className="text-2xl font-bold text-neutral-dark mb-5">Explore related services</h2><ul className="grid sm:grid-cols-2 gap-3">{post.internalLinks.map(link => <li key={link.href}><Link href={link.href} className="group flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-dark hover:border-accent hover:text-accent"><span>{link.text}</span><ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link></li>)}</ul></section>
 
-            <section aria-labelledby="article-author-name" className="mt-10 max-w-4xl rounded-2xl border border-gray-200 bg-white p-6 md:p-8">
+            <section aria-labelledby="article-author-name" className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 md:p-8">
               <div className="flex flex-col sm:flex-row items-start gap-5">
                 {authorImage ? <img src={authorImage} alt={post.author_name} width={80} height={80} loading="lazy" decoding="async" className="h-20 w-20 shrink-0 rounded-full object-cover" /> : <span aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-neutral-light text-2xl font-bold text-neutral-dark">{authorInitials}</span>}
                 <div className="min-w-0">

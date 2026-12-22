@@ -18,16 +18,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const city = getCanadaCity(slug);
   if (!city) return { title: 'Page Not Found' };
 
-  if (city.slug === 'moncton') return createPageMetadata(
-    '/canada/moncton',
-    'Moncton Web Design & Development | AzeemLab',
-    'Remote web design, e-commerce and workflow automation for Moncton businesses. Explore CAD pricing, bilingual planning and practical project guidance.'
-  );
-
   return createPageMetadata(
     `/canada/${city.slug}`,
-    `Web Development, AI and Software for ${city.name}, ${city.provinceAbbr} | AzeemLab`,
-    `${city.intro} CAD pricing, ${city.tax} ${city.taxDetail} and ${city.privacy} alignment.`
+    city.metaTitle,
+    city.metaDescription
   );
 }
 

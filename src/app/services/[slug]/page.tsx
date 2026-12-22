@@ -332,6 +332,27 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       )}
 
       {/* CTA Section */}
+      {slug === 'ai-automation' && (
+        <section className="container pb-14">
+          <h2 className="mb-3 text-2xl font-semibold">Start with lead follow-up</h2>
+          <p className="mb-4">Connect website enquiries to your CRM, assign an owner and queue a reply for staff review.</p>
+          <Link className="underline underline-offset-4" href="/services/lead-follow-up-automation">Explore lead follow-up automation</Link>
+        </section>
+      )}
+      {slug === 'seo' && (
+        <section className="container pb-14">
+          <h2 className="mb-3 text-2xl font-semibold">Measure what visitors do after they arrive</h2>
+          <p className="mb-4">Set up tracking for completed forms, bookings or purchases on your existing website.</p>
+          <Link className="underline underline-offset-4" href="/services/analytics-setup">Explore GA4 and conversion tracking setup</Link>
+        </section>
+      )}
+      {slug === 'web-design' && (
+        <section className="container pb-14">
+          <h2 className="mb-3 text-2xl font-semibold">Websites for Canadian nonprofits</h2>
+          <p className="mb-4">Plan donation, volunteer and program pages with English and French content your team can manage.</p>
+          <Link className="underline underline-offset-4" href="/services/nonprofit-web-design">Explore nonprofit web design</Link>
+        </section>
+      )}
       <CTASection />
     </div>
   );
