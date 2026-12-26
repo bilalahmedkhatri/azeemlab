@@ -24,7 +24,7 @@ export const packageTiers: PackageTier[] = [
       'CMS and blog setup',
       'On-page and technical SEO',
       'Contact and lead forms',
-      'Two revision rounds',
+      'Three revision rounds',
       'Launch handover',
     ],
   },
@@ -40,7 +40,7 @@ export const packageTiers: PackageTier[] = [
       'Technical SEO and schema',
       'One scoped AI feature',
       'Analytics and conversion tracking',
-      'Five revision rounds',
+      'Three revision rounds',
     ],
   },
   {

@@ -27,13 +27,13 @@ export default async function BusinessPricingPage() {
     'web-design': {
       title: t("Web design & development"), price: 1200, label: t("Business website package"),
       description: t("A professional website with room for your business to grow."),
-      included: [t("Up to 10 responsive pages"), t("CMS integration and blog setup"), t("On-page and technical SEO setup"), t("AI feature scoped during discovery"), t("Up to 5 revision rounds"), t("Website handover and launch guidance")],
+      included: [t("Up to 10 responsive pages"), t("CMS integration and blog setup"), t("On-page and technical SEO setup"), t("AI feature scoped during discovery"), t("3 in-scope revision rounds within 3 months of accepted delivery; separate 30-day defect support."), t("Website handover and launch guidance")],
       extras: t("Extra pages, custom dashboards, multilingual content, advanced integrations and additional revisions increase the quote."),
     },
     branding: {
       title: t("Branding & visual identity"), price: 250, label: t("One-time starter identity project"),
       description: t("A clear, consistent visual identity for your business."),
-      included: [t("Brand discovery and one visual direction"), t("One logo concept and final export files"), t("Colour palette and typography selection"), t("Essential brand usage sheet and 2 revision rounds")],
+      included: [t("Brand discovery and one visual direction"), t("One logo concept and final export files"), t("Colour palette and typography selection"), t("Essential brand usage sheet and 3 revision rounds")],
       extras: t("Additional concepts, packaging, print collateral, social templates and extra revisions are scoped separately."),
     },
     seo: {
@@ -45,7 +45,7 @@ export default async function BusinessPricingPage() {
     ecommerce: {
       title: t("E-commerce development"), price: 900, label: t("One-time starter store setup"),
       description: t("An online store built around a clear buying journey."),
-      included: [t("Theme-based storefront with up to 5 pages"), t("Up to 20 client-supplied products and 3 categories"), t("One standard payment gateway and basic shipping setup"), t("Checkout testing, 2 revision rounds and handover")],
+      included: [t("Theme-based storefront with up to 5 pages"), t("Up to 20 client-supplied products and 3 categories"), t("One standard payment gateway and basic shipping setup"), t("Checkout testing, 3 revision rounds and handover")],
       extras: t("Product volume, custom filters, subscriptions, stock sync and additional payment or shipping integrations affect the price."),
     },
     'ai-integrations': {
@@ -68,7 +68,7 @@ export default async function BusinessPricingPage() {
     '@graph': [
       {
         '@type': 'WebPage', '@id': `${url}#webpage`, url,
-        name: t("Business Service Pricing & Starting Rates | AzeemLab"), inLanguage: locale,
+        name: t("AzeemLab Prices & Business Service Starting Rates"), inLanguage: locale,
         isPartOf: { '@id': `${siteUrl}/#website` },
         about: { '@id': `${siteUrl}/#organization` },
         mainEntity: { '@id': `${url}#services` },
@@ -162,7 +162,7 @@ export default async function BusinessPricingPage() {
           <details open><summary>{t("How is my final price decided?")}</summary><p>{t("Share your goals, required pages or workflows, integrations, content and preferred deadline. We review the requirements and provide a quote with an agreed scope. Additional requests can increase the price and are agreed before the extra work starts.")}</p></details>
           <details><summary>{t("Are there any separate running costs?")}</summary><p>{t("Domains, hosting, paid themes or plugins, third-party subscriptions, payment processing, advertising and AI/API usage are separate unless explicitly included in your proposal. Any applicable taxes and billing schedule are confirmed in the quote.")}</p></details>
           <details><summary>{t("Can I combine more than one service?")}</summary><p>{t("Yes. Tell us which services you need and we will prepare a combined proposal. The website starting price does not include a separate branding project, SEO campaign, online store or automation project.")}</p></details>
-          <details><summary>{t("What happens after I enquire?")}</summary><p>{t("We clarify your requirements, confirm deliverables, pricing and milestones, and share a proposal for your approval. Sending an enquiry does not start paid work.")}</p></details>
+          <details><summary>{t("What happens after I enquire?")}</summary><p>{t("We clarify your requirements, confirm deliverables, pricing and milestones, and share a proposal for your approval. Sending an enquiry does not start paid work.")}</p><p>{t("For new projects, the approved quote specifies 10–20% kickoff advance, 50% at the demo milestone, and the remaining balance upon final delivery. Existing signed agreements remain unchanged. Any exceptions must be agreed in the written quote or partner agreement. 3 in-scope revision rounds within 3 months of accepted delivery; separate 30-day defect support.")}</p></details>
         </div>
       </section>
 

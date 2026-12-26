@@ -42,7 +42,7 @@ Contact: ${canonical('/contact')}
 About the team: ${canonical('/about')}
 Our process: ${canonical('/process')}
 Partner program: ${canonical('/partners')}
-Write for us / Guest posts: ${canonical('/guest-post')}
+Write for us / Guest posts: ${canonical('/guest-post')} — original editorial contributions; relevant links reviewed case by case, no ranking or link guarantee. Paid placements must be disclosed and paid links must use rel="sponsored".
 Careers: ${canonical('/careers')}
 Portfolio: ${canonical('/portfolio')}
 Insights & blog: ${canonical('/blog')}

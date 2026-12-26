@@ -1442,7 +1442,7 @@ export const pageMetadata = {
   partners: {
     title: 'Partner Program - Agency White-Label and Referral Collaboration | AzeemLab',
     description:
-      'Join the AzeemLab Partner Ecosystem. Agency white-label dev fulfillment, up to 40% referral revenue share, and technology integrations with guaranteed zero channel conflict.',
+      'Join the AzeemLab Partner Ecosystem. Agency white-label dev fulfillment, 10–15% referral commission on eligible cleared receipts, and technology integrations with guaranteed zero channel conflict.',
     keywords:
       'agency partner program, white label web development, referral commission, development partner, tech partner, next.js agency partner, affiliate program',
   },

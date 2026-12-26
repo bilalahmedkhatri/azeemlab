@@ -34,10 +34,10 @@ import Link from "next/link";
 import pageStyles from '@/components/ui/ConversionPage.module.css';
 
 const partnerStats = [
-  { value: 40, suffix: "%", label: "Max Referral Commission", icon: <DollarSign /> },
-  { value: 100, suffix: "%", label: "White-Label and NDA Protected", icon: <Lock /> },
-  { value: 24, suffix: "h", label: "Discovery Turnaround", icon: <ClipboardCheck /> },
-  { value: 4, suffix: "+", label: "Years Delivering Results", icon: <Star /> },
+  { title: "10–15%", label: "Referral commission", icon: <DollarSign /> },
+  { title: "NDA", label: "White-label collaboration", icon: <Lock /> },
+  { title: "Discovery", label: "Project alignment and written scope", icon: <ClipboardCheck /> },
+  { title: "Handover", label: "Code repository and staging previews", icon: <Star /> },
 ];
 
 const tracks = [
@@ -47,7 +47,7 @@ const tracks = [
     number: "01",
     title: "Agency and White-Label Partner",
     target: "Design studios, marketing agencies, and freelance teams lacking in-house development capacity.",
-    how: "You handle the client relationship and project direction. We deliver complete web and AI development under your brand with full NDA protection.",
+    how: "White-label work uses separate wholesale pricing agreed in writing; no double referral reward.",
     benefits: [
       "Fixed sprint pricing and transparent scopes",
       "Dedicated project manager on every engagement",
@@ -62,9 +62,9 @@ const tracks = [
     number: "02",
     title: "Referral and Affiliate Partner",
     target: "Business consultants, advisors, startup founders, and connectors who encounter businesses needing web or AI development.",
-    how: "Introduce a qualified lead to AzeemLab. When the project contract is signed, you earn up to 40% of the project value as a milestone commission.",
+    how: "Standard referral: 10% of eligible cleared project receipts; qualified partners receive 15% on future new projects after 5 approved paid clients. The commission cap is USD $1,000 per first project unless separately agreed in writing.",
     benefits: [
-      "Up to 40% commission on signed contracts",
+      "Commission on eligible cleared receipts",
       "No sales skills required, we handle proposals",
       "Real-time milestone notifications",
       "Transparent accounting per contract",
@@ -95,7 +95,7 @@ const methodologySteps = [
     title: "Application and Alignment",
     duration: "Day 1",
     description:
-      "Fill out our partner form or schedule a direct introductory call. We run a 20-minute alignment session to confirm shared values, tech expectations, and collaboration standards before moving forward.",
+      "Fill out our partner form or request an introductory call. We run a 20-minute alignment session to confirm shared values, tech expectations, and collaboration standards before moving forward.",
   },
   {
     icon: <FileText className="w-7 h-7" />,
@@ -119,7 +119,7 @@ const methodologySteps = [
     title: "Joint Execution and Payouts",
     duration: "Ongoing",
     description:
-      "Projects kick off seamlessly or referral leads are introduced. You receive milestone progress updates, transparent accounting, and prompt commission disbursement on every signed contract.",
+      "Commission is accrued only on eligible cleared receipts; payout timing and eligibility are agreed in writing.",
   },
 ];
 
@@ -146,7 +146,7 @@ const principles = [
     icon: <TrendingUp className="w-7 h-7" />,
     title: "Transparent Accounting",
     description:
-      "Itemized milestone breakdowns, no hidden fees, and on-time commission disbursement every time.",
+      "Itemized milestone breakdowns and transparent commission accounting under agreed terms.",
   },
 ];
 
@@ -180,7 +180,7 @@ const partnerTestimonials = [
 const portalFeatures = [
   { icon: <Slack className="w-5 h-5" />, label: "Dedicated Slack Channel" },
   { icon: <FileText className="w-5 h-5" />, label: "Partner Capability Deck" },
-  { icon: <BarChart3 className="w-5 h-5" />, label: "Commission Dashboard" },
+  { icon: <BarChart3 className="w-5 h-5" />, label: "Commission accounting" },
   { icon: <Headphones className="w-5 h-5" />, label: "Priority Support SLA" },
 ];
 
@@ -198,7 +198,7 @@ const partnerFaqs = [
   {
     question: "What are the payout terms for referral partners?",
     answer:
-      "Referral commissions of up to 40% are disbursed on signed contract milestones. You receive a notification when each milestone is invoiced and payment is processed within 5 business days of collection.",
+      "Standard referral: 10% of eligible cleared project receipts; qualified partners receive 15% on future new projects after 5 approved paid clients. The commission cap is USD $1,000 per first project unless separately agreed in writing. Existing signed agreements remain unchanged. Any exceptions must be agreed in the written quote or partner agreement.",
   },
   {
     question: "Can AzeemLab join client pitch calls as part of our internal team?",
@@ -298,7 +298,7 @@ export default function PartnersClientPage() {
                 href="/contact"
                 className={pageStyles.secondaryLink}
               >
-                Schedule Alignment Call
+                Request an introductory call
               </Link>
             </div>
           </motion.div>
@@ -435,9 +435,9 @@ export default function PartnersClientPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold font-heading mb-4">Your Partner Portal</h2>
+              <h2 className="text-4xl font-bold font-heading mb-4">Partner resources</h2>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                After onboarding, every partner receives a dedicated set of resources and tools to start collaborating immediately.
+                Partner resources and reporting arrangements are agreed during onboarding.
               </p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
@@ -459,9 +459,9 @@ export default function PartnersClientPage() {
             </div>
             <div className={`${pageStyles.panel} p-8 text-center`}>
               <HandshakeIcon className="w-12 h-12 text-primary mx-auto mb-4" />
-              <h3 className="text-2xl font-bold font-heading mb-3">Ready to access your partner portal?</h3>
+              <h3 className="text-2xl font-bold font-heading mb-3">Ready to become a partner?</h3>
               <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-                Complete the application form below. Approved partners receive portal access within 24 hours of agreement signing.
+                Complete the application form below. Access and reporting are arranged after approval.
               </p>
               <a
                 href="#apply"
@@ -548,7 +548,7 @@ export default function PartnersClientPage() {
                 >
                   <option value="">Select a partnership track...</option>
                   <option value="agency-white-label">Agency and White-Label Fulfillment</option>
-                  <option value="referral-affiliate">Referral and Affiliate Partner (up to 40%)</option>
+                  <option value="referral-affiliate">Referral and Affiliate Partner (10–15%)</option>
                   <option value="tech-integration">Technology and Integration Partner</option>
                 </Select>
                 <Input

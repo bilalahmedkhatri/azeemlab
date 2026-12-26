@@ -38,15 +38,15 @@ const benefits = [
   },
   {
     icon: <Link2 className="w-6 h-6" />,
-    title: "Earn a Dofollow Backlink",
+    title: "Relevant Editorial Links",
     description:
-      "Every accepted post includes one contextual dofollow link back to your site, directly supporting your domain authority and organic rankings.",
+      "Accepted contributions include an author bio. Editors decide which links are useful to readers; no link or ranking benefit is guaranteed. Paid placements must be disclosed and paid links must use rel=\"sponsored\".",
   },
   {
     icon: <TrendingUp className="w-6 h-6" />,
     title: "Grow Your Authority",
     description:
-      "Publishing under the AzeemLab brand signals credibility to your audience and search engines alike.",
+      "Share practical expertise through useful, original contributions.",
   },
   {
     icon: <Globe className="w-6 h-6" />,
@@ -162,7 +162,7 @@ const processSteps = [
     icon: <Globe className="w-6 h-6" />,
     title: "Published",
     description:
-      "Your article goes live on AzeemLab with your author profile, bio, and dofollow backlink.",
+      "Your approved article goes live on AzeemLab with your author profile and bio. Relevant links are reviewed by the editor.",
   },
 ];
 
@@ -213,7 +213,7 @@ export default function GuestPostClientPage() {
               <span className="text-white">Submit a Guest Post.</span>
             </h1>
             <p className="text-xl text-white/80 mb-8 leading-relaxed">
-              Share original insights on web development, Next.js, AI automation, technical SEO, digital marketing, SaaS, and e-commerce. Earn a dofollow backlink and reach a global audience of founders and decision-makers.
+              Share original insights on web development, Next.js, AI automation, technical SEO, digital marketing, SaaS, and e-commerce. Reach a global audience of founders and decision-makers with useful, original work.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-6 text-white/70 text-sm">
               <span className="flex items-center gap-2">
@@ -222,7 +222,7 @@ export default function GuestPostClientPage() {
               </span>
               <span className="flex items-center gap-2">
                 <Link2 className="w-4 h-4" />
-                Dofollow backlink included
+                Editorial links reviewed
               </span>
               <span className="flex items-center gap-2">
                 <Globe className="w-4 h-4" />
@@ -247,7 +247,7 @@ export default function GuestPostClientPage() {
               Why Write for <span className="text-accent">AzeemLab</span>?
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Beyond a backlink - contributing here positions you as a trusted voice in the digital industry.
+              Contributing here is an opportunity to share useful expertise with readers.
             </p>
           </motion.div>
 
@@ -547,9 +547,9 @@ export default function GuestPostClientPage() {
                   </div>
                   <div>
                     <div className="font-heading font-bold text-neutral-dark text-base sm:text-lg tabular-nums">
-                      1 Link
+                      Case by case
                     </div>
-                    <div className="text-xs text-slate-500">Dofollow Credit</div>
+                    <div className="text-xs text-slate-500">Editorial Link Review</div>
                   </div>
                 </div>
               </div>

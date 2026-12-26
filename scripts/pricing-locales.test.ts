@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { locales } from '../src/i18n/config';
 import { pricingMessages, pricingTranslator } from '../src/i18n/pricing/messages';
 import sitemap from '../src/app/sitemap';
+import { readFileSync } from 'node:fs';
 
 test('pricing catalogs cover every source message without silent English fallbacks', () => {
   const source = pricingMessages.en;
@@ -38,5 +39,12 @@ test('pricing sitemap lists exactly nine canonical routes with reciprocal altern
     assert.ok(entry, locale);
     assert.equal(Object.keys(entry.alternates?.languages || {}).length, locales.length + 1);
     assert.equal(entry.alternates?.languages?.[locale], entry.url);
+  }
+});
+
+test('all rendered pricing copy and schema keys have translations', () => {
+  const page = readFileSync('src/i18n/pricing/Page.tsx', 'utf8');
+  for (const [, key] of page.matchAll(/t\("([^"]+)"\)/g)) for (const locale of locales) {
+    assert.ok(pricingTranslator(locale)(key), locale + ': ' + key);
   }
 });

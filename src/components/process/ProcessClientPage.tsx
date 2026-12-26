@@ -27,11 +27,13 @@ import { motion } from "framer-motion";
 import React from "react";
 import pageStyles from '@/components/ui/AgencyPage.module.css';
 
+const processStatsIntro = { description: "Clear steps from discovery to launch." };
+
 const processStats = [
-  { value: 98, suffix: "%", label: "Client Satisfaction", icon: <HeartHandshake /> },
-  { value: 4, label: "Week Average Turnaround", icon: <Timer /> },
-  { value: 100, suffix: "%", label: "On-Time Delivery", icon: <Rocket /> },
-  { value: 4, suffix: "+", label: "Years Combined Experience", icon: <Users /> },
+  { title: "Discovery", label: "Business goals and project scope", icon: <HeartHandshake /> },
+  { title: "Design", label: "Review wireframes and mockups", icon: <Timer /> },
+  { title: "Testing", label: "Quality and cross-device checks", icon: <Rocket /> },
+  { title: "Handover", label: "Launch and documentation", icon: <Users /> },
 ];
 
 const processSteps = [
@@ -110,7 +112,7 @@ const processFAQs = [
   { question: "Do you work with startups?", answer: "Yes, we love working with startups! We can adapt our process to be more lean and agile, focusing on getting a Minimum Viable Product (MVP) to market quickly so you can start gathering user feedback and iterating." },
   { question: "How do you ensure the quality of your work?", answer: "Quality is built into our process. It includes peer code reviews, automated testing, manual QA across different devices and browsers, and adherence to strict coding standards and accessibility guidelines (WCAG)." },
   { question: "Can you integrate with our existing systems?", answer: "Yes. We have extensive experience with API integrations, connecting with third-party services like CRMs (e.g., Salesforce, HubSpot), payment gateways (e.g., Stripe, PayPal), and other marketing or analytics tools." },
-  { question: "What's the first step to start a project?", answer: "The first step is to schedule a free, no-obligation discovery call with us. You can do this through our contact page. We'll discuss your ideas, goals, and see if we're a good fit to work together." },
+  { question: "What's the first step to start a project?", answer: "The first step is to request a free, no-obligation discovery call with us. You can do this through our contact page. We'll discuss your ideas, goals, and see if we're a good fit to work together." },
   { question: "Do you provide content or do we need to supply it?", answer: "We can work either way. We recommend you provide the final content, but we also have content strategists and copywriters who can help you craft compelling messaging as an add-on service." },
   { question: "Will my website be SEO-friendly?", answer: "Absolutely. We build all our websites with SEO best practices in mind from the start. This includes clean code, fast load times, mobile-first design, and proper use of HTML tags. We also offer advanced SEO services for ongoing optimization." },
   { question: "What kind of analytics will I have?", answer: "We typically integrate Google Analytics 4 (GA4) and can set up custom event tracking and dashboards to monitor key performance indicators (KPIs) that are important to your business." },
@@ -169,8 +171,8 @@ export default function ProcessClientPage() {
       {/* Stats */}
       <StatsCounter
         stats={processStats}
-        title="Our Track Record"
-        subtitle="Numbers that speak to our commitment to excellence"
+        title="How We Deliver"
+        subtitle={processStatsIntro.description}
       />
 
       {/* Methodology */}

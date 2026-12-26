@@ -63,8 +63,8 @@ export default function TermsPage() {
                 Payment terms are as follows:
               </p>
               <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li>50% deposit required to begin work</li>
-                <li>Remaining balance due upon project completion</li>
+                <li>For new projects, the approved quote specifies 10–20% kickoff advance, 50% at the demo milestone, and the remaining balance upon final delivery.</li>
+                <li>Existing signed agreements remain unchanged. Any exceptions must be agreed in the written quote or partner agreement.</li>
                 <li>Invoices are payable within 15 days of receipt</li>
                 <li>Late payments may incur additional fees</li>
                 <li>All fees are non-refundable unless otherwise stated</li>
@@ -100,7 +100,7 @@ export default function TermsPage() {
                 7. Revisions and Changes
               </h2>
               <p className="text-gray-600">
-                Each project includes a specified number of revision rounds. Additional revisions beyond the agreed scope may incur extra charges. Major scope changes will require a new quote and timeline.
+                3 in-scope revision rounds within 3 months of accepted delivery; separate 30-day defect support. Existing signed agreements remain unchanged. Any exceptions must be agreed in the written quote or partner agreement. Additional revisions beyond the agreed scope may incur extra charges. Major scope changes will require a new quote and timeline.
               </p>
             </section>
 
