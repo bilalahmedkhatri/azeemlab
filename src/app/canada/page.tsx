@@ -189,7 +189,7 @@ const faqs = [
   {
     question: 'How much does a website or AI project cost in Canada?',
     answer:
-      'Websites start at CAD $3,900 for up to 5 pages and CAD $7,900 for a 10-page site with CMS, SEO and one AI feature. Custom portals and legacy modernization start at CAD $18,000. AI integrations and workflow automation start at CAD $2,500. Ongoing care plans start at CAD $500/month. Every quote is confirmed in writing before work begins; hosting, third-party tools and AI usage are separate.',
+      'Websites start at CAD $3,200 for up to 5 pages and CAD $6,500 for a 10-page site with CMS, SEO and one AI feature. Custom portals and legacy modernization start at CAD $16,000. AI integrations and workflow automation start at CAD $2,200. Ongoing care plans start at CAD $400/month. Every quote is confirmed in writing before work begins; third-party tools and AI usage are separate.',
   },
 ];
 

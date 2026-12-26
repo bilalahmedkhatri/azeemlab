@@ -17,7 +17,7 @@ export const packageTiers: PackageTier[] = [
   {
     name: 'Launch',
     tagline: 'A focused, fast site for a growing Canadian business.',
-    price: 3900,
+    price: 3200,
     priceLabel: 'Starting from',
     includes: [
       'Up to 5 responsive pages',
@@ -31,7 +31,7 @@ export const packageTiers: PackageTier[] = [
   {
     name: 'Growth',
     tagline: 'A fuller site with search and one AI feature built in.',
-    price: 7900,
+    price: 6500,
     priceLabel: 'Starting from',
     featured: true,
     includes: [
@@ -46,7 +46,7 @@ export const packageTiers: PackageTier[] = [
   {
     name: 'Scale',
     tagline: 'Custom platforms, portals and legacy modernization.',
-    price: 18000,
+    price: 16000,
     priceLabel: 'Custom, from',
     includes: [
       'Custom web apps and client portals',
@@ -71,15 +71,15 @@ export const serviceBands: ServiceBand[] = [
   {
     slug: 'web-design',
     label: 'Web design & development',
-    starter: 3900,
-    range: 'CAD $3,900–$18,000',
+    starter: 3200,
+    range: 'CAD $3,200–$18,000',
     note: '5–10 pages, CMS, SEO setup',
   },
   {
     slug: 'ecommerce',
     label: 'E-commerce development',
-    starter: 3500,
-    range: 'CAD $3,500–$25,000',
+    starter: 3200,
+    range: 'CAD $3,200–$25,000',
     note: 'Theme or custom store, payments',
   },
   {
@@ -99,24 +99,24 @@ export const serviceBands: ServiceBand[] = [
   {
     slug: 'ai-integrations',
     label: 'AI integrations',
-    starter: 2500,
-    range: 'CAD $2,500–$15,000',
+    starter: 2200,
+    range: 'CAD $2,200–$15,000',
     note: 'Chatbots, RAG, assistants',
   },
   {
     slug: 'ai-automation',
     label: 'AI workflow automation',
-    starter: 2500,
-    range: 'CAD $2,500–$12,000',
+    starter: 2200,
+    range: 'CAD $2,200–$12,000',
     note: 'Integrations and pipelines',
   },
 ];
 
 export const carePlan = {
   label: 'Care & support plan',
-  price: 500,
-  note: 'Hosting, monitoring, fixes and small changes.',
+  price: 400,
+  note: 'Hosting and monitoring, plus up to one hour of minor fixes or content changes per month.',
 };
 
 export const pricingFootnote =
-  'Starting prices in CAD, before tax. Hosting, third-party subscriptions, ad spend and AI usage are separate. Final scope and price are confirmed in writing before work begins.';
+  'Starting prices in CAD, before tax. Hosting is separate unless included in a care plan. Third-party subscriptions, ad spend and AI usage are separate. Final scope and price are confirmed in writing before work begins.';
